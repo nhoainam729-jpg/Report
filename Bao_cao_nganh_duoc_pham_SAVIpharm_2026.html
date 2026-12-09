@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="vi" class="lang-vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Báo cáo ngành hàng Dược phẩm | SAVIpharm | Alibaba.com GGS Vietnam</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --primary:#1B365D;
+  --secondary:#E8740C;
+  --accent:#2E8B57;
+  --bg-light:#F8F9FA;
+  --text-dark:#1A1A2E;
+  --text-muted:#5A6072;
+  --border:#E2E8F0;
+  --gradient-header:linear-gradient(135deg,#1B365D 0%,#2D5AA0 100%);
+  --navy-soft:#EEF3FA;
+  --gold:#C9A227;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:#F4F6F9;
+  color:var(--text-dark);
+  font-size:14.5px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+html.lang-vi body{font-family:'Be Vietnam Pro',sans-serif;}
+html.lang-en body{font-family:'Inter',sans-serif;}
+html.lang-cn body{font-family:'Noto Sans SC',sans-serif;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
+
+/* ===== LANGUAGE SWITCH ===== */
+html.lang-vi .cn,html.lang-vi .en,
+html.lang-vi .blk-cn,html.lang-vi .blk-en{display:none !important;}
+html.lang-cn .vi,html.lang-cn .en,
+html.lang-cn .blk-vi,html.lang-cn .blk-en{display:none !important;}
+html.lang-en .vi,html.lang-en .cn,
+html.lang-en .blk-vi,html.lang-en .blk-cn{display:none !important;}
+html.lang-vi .vi{display:inline !important;}
+html.lang-cn .cn{display:inline !important;}
+html.lang-en .en{display:inline !important;}
+html.lang-vi .blk-vi{display:block !important;}
+html.lang-cn .blk-cn{display:block !important;}
+html.lang-en .blk-en{display:block !important;}
+html.lang-vi .flex-vi{display:flex !important;}
+html.lang-cn .flex-cn{display:flex !important;}
+html.lang-en .flex-en{display:flex !important;}
+
+.lang-switcher{
+  position:fixed;top:14px;right:16px;z-index:999;
+  display:flex;gap:4px;background:rgba(27,54,93,.92);
+  padding:4px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18);
+}
+.lang-switcher button{
+  border:0;background:transparent;color:#C9D6E8;font-size:12px;
+  font-weight:600;letter-spacing:.4px;padding:5px 11px;border-radius:999px;
+  cursor:pointer;font-family:inherit;
+}
+.lang-switcher button.active{background:var(--secondary);color:#fff;}
+
+/* ===== HEADER ===== */
+.classification-bar{
+  background:#7A1220;color:#fff;font-size:11.5px;letter-spacing:.6px;
+  text-transform:uppercase;font-weight:600;
+}
+.classification-bar .wrap{display:flex;align-items:center;gap:10px;padding-top:7px;padding-bottom:7px;}
+.conf-badge{background:#fff;color:#7A1220;padding:2px 8px;border-radius:3px;font-weight:800;font-size:10.5px;letter-spacing:.8px;}
+header.main-header{background:var(--gradient-header);color:#fff;padding:26px 0 0;}
+.header-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:28px;align-items:start;}
+.brand-row{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.brand-row img{height:32px;width:auto;display:block;}
+.brand-sub{font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:#A9C2E0;font-weight:600;border-left:1px solid rgba(255,255,255,.35);padding-left:12px;}
+.doc-kicker{font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:#FFC98A;font-weight:700;margin-bottom:6px;}
+h1.doc-title{font-size:27px;line-height:1.28;font-weight:800;letter-spacing:-.2px;}
+h1.doc-title .industry{display:block;color:#FFD9AE;font-size:22px;font-weight:700;margin-top:4px;}
+.doc-sub{margin-top:10px;font-size:13px;color:#C4D5EA;max-width:520px;}
+.meta-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:14px 16px;}
+.meta-row{display:flex;justify-content:space-between;gap:12px;font-size:12px;padding:4.5px 0;border-bottom:1px dashed rgba(255,255,255,.13);}
+.meta-row:last-child{border-bottom:0;}
+.meta-row .k{color:#A9C2E0;}
+.meta-row .v{color:#fff;font-weight:600;text-align:right;}
+.status-pill{background:#2E8B57;color:#fff;padding:1px 8px;border-radius:3px;font-size:10.5px;font-weight:700;letter-spacing:.5px;}
+.header-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:12px 0 14px;border-top:1px solid rgba(255,255,255,.16);}
+.tag{font-size:11px;padding:4px 11px;border-radius:999px;font-weight:600;letter-spacing:.2px;}
+.tag-vn{background:rgba(232,116,12,.22);color:#FFC48A;border:1px solid rgba(232,116,12,.5);}
+.tag-cn{background:rgba(201,162,39,.2);color:#F0D68B;border:1px solid rgba(201,162,39,.45);}
+.tag-ot{background:rgba(120,170,255,.18);color:#BBD4FF;border:1px solid rgba(120,170,255,.4);}
+.tag-up{background:rgba(46,139,87,.22);color:#9EDCB8;border:1px solid rgba(46,139,87,.5);}
+.tag-hot{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);}
+
+/* ===== NAV ===== */
+nav.toc{position:sticky;top:0;z-index:900;background:#fff;border-bottom:1px solid var(--border);box-shadow:0 2px 10px rgba(16,26,38,.06);}
+nav.toc .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:8px 20px;overflow:visible;}
+nav.toc a{
+  flex:0 0 auto;font-size:11px;font-weight:600;color:var(--text-muted);
+  text-decoration:none;padding:4px 9px;border-radius:999px;border:1px solid var(--border);
+  white-space:nowrap;transition:.16s;line-height:1.5;
+}
+nav.toc a:hover{background:var(--primary);color:#fff;border-color:var(--primary);}
+
+/* ===== SECTIONS ===== */
+main{padding:26px 0 40px;}
+section.card{
+  background:#fff;border:1px solid var(--border);border-radius:12px;
+  padding:26px 28px 28px;margin-bottom:22px;box-shadow:0 2px 8px rgba(16,26,38,.045);
+}
+.sec-head{display:flex;align-items:flex-start;gap:13px;margin-bottom:8px;}
+.sec-num{
+  flex:0 0 auto;background:var(--primary);color:#fff;font-size:12.5px;font-weight:800;
+  width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.5px;
+}
+h2.sec-title{font-size:20px;font-weight:800;color:var(--primary);line-height:1.35;letter-spacing:-.2px;}
+h2.sec-title small{display:block;font-size:12.5px;font-weight:500;color:var(--text-muted);letter-spacing:.2px;margin-top:2px;}
+.sec-lead{font-size:14px;color:#33415C;margin:10px 0 18px;max-width:960px;}
+h3.sub{font-size:15px;font-weight:700;color:var(--primary);margin:22px 0 10px;padding-left:10px;border-left:3px solid var(--secondary);}
+
+/* ===== STAT CARDS ===== */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;margin:16px 0 20px;}
+.stat{background:var(--bg-light);border:1px solid var(--border);border-radius:10px;padding:14px 16px;border-top:3px solid var(--primary);}
+.stat .val{font-size:23px;font-weight:800;color:var(--primary);letter-spacing:-.5px;line-height:1.2;}
+.stat .lbl{font-size:11.5px;color:var(--text-muted);font-weight:600;margin-top:3px;line-height:1.45;}
+.stat .chg{font-size:11px;font-weight:700;margin-top:6px;display:inline-block;}
+.chg.up{color:var(--accent);}
+.chg.down{color:#C0392B;}
+.chg.neu{color:var(--secondary);}
+.stat.orange{border-top-color:var(--secondary);}
+.stat.green{border-top-color:var(--accent);}
+.stat.gold{border-top-color:var(--gold);}
+
+/* ===== CHARTS ===== */
+.chart-box{
+  border:1px solid var(--border);border-radius:10px;box-shadow:0 2px 10px rgba(16,26,38,.05);
+  padding:20px 18px 14px;margin:18px 0;background:#fff;
+}
+.chart-box .ttl{font-size:13px;font-weight:700;color:var(--primary);margin-bottom:3px;}
+.chart-box .sub{font-size:11px;color:var(--text-muted);margin-bottom:12px;}
+.canvas-holder{position:relative;width:100%;height:300px;}
+.canvas-holder.tall{height:340px;}
+.canvas-holder.short{height:250px;}
+.chart-duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+
+/* ===== TABLES ===== */
+.tbl-scroll{overflow-x:auto;margin:14px 0;border:1px solid var(--border);border-radius:10px;}
+table{width:100%;border-collapse:collapse;font-size:12.8px;background:#fff;}
+thead th{
+  background:var(--primary);color:#fff;font-weight:700;font-size:11.5px;
+  text-align:left;padding:10px 11px;letter-spacing:.2px;white-space:nowrap;vertical-align:middle;
+}
+tbody td{padding:9px 11px;border-bottom:1px solid var(--border);vertical-align:top;}
+tbody tr:nth-child(even){background:#FAFBFD;}
+tbody tr:hover{background:var(--navy-soft);}
+tbody tr:last-child td{border-bottom:0;}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600;color:var(--primary);}
+td.ctr{text-align:center;}
+tfoot td{background:#F0F3F7;font-weight:700;padding:9px 11px;font-size:12.5px;}
+.mini{font-size:11.5px;color:var(--text-muted);}
+.src-note{font-size:11px;color:var(--text-muted);margin-top:7px;line-height:1.6;font-style:italic;}
+
+/* ===== BOXES ===== */
+.insight{
+  background:linear-gradient(90deg,rgba(232,116,12,.09),rgba(232,116,12,.02));
+  border-left:4px solid var(--secondary);border-radius:0 8px 8px 0;
+  padding:14px 17px;margin:18px 0;font-size:13.3px;
+}
+.insight strong{color:var(--primary);}
+.highlight{
+  background:#FFF9E3;border:1px solid #F0DC8A;border-radius:8px;
+  padding:14px 17px;margin:18px 0;font-size:13.3px;
+}
+.highlight strong{color:#8A6D00;}
+.note-box{
+  background:#F1F6FC;border:1px solid #CFE0F2;border-radius:8px;
+  padding:13px 16px;margin:16px 0;font-size:12.6px;color:#2A3E5C;
+}
+.verdict{
+  background:linear-gradient(135deg,#1B365D 0%,#2D5AA0 100%);color:#fff;
+  border-radius:12px;padding:22px 24px;margin:18px 0;
+}
+.verdict .vt{font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:#FFC98A;font-weight:700;margin-bottom:7px;}
+.verdict .vm{font-size:17px;font-weight:700;line-height:1.5;}
+.verdict .vd{font-size:13px;color:#C9DBF0;margin-top:8px;}
+
+/* ===== SWOT ===== */
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;}
+.swot-box{border-radius:10px;padding:16px 18px;border:1px solid;}
+.swot-box h4{font-size:13.5px;font-weight:800;margin-bottom:9px;letter-spacing:.3px;}
+.swot-box ul{margin:0;padding-left:17px;font-size:12.8px;}
+.swot-box li{margin-bottom:6px;line-height:1.55;}
+.sw-s{background:#EAF7EF;border-color:#BFE3CD;}
+.sw-s h4{color:#1E6B3E;}
+.sw-w{background:#FDECEC;border-color:#F4C7C7;}
+.sw-w h4{color:#9C2B2B;}
+.sw-o{background:#EAF2FC;border-color:#C3D8F1;}
+.sw-o h4{color:#1B4F8C;}
+.sw-t{background:#FDF6E3;border-color:#EEDFA8;}
+.sw-t h4{color:#8A6D00;}
+
+/* ===== PERSONA ===== */
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:16px 0;}
+.persona{border:1px solid var(--border);border-radius:10px;padding:15px 16px;background:#fff;border-top:3px solid var(--secondary);}
+.persona .ph{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+.avatar{
+  width:38px;height:38px;border-radius:50%;background:var(--navy-soft);color:var(--primary);
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 auto;
+}
+.persona .pn{font-size:13.2px;font-weight:800;color:var(--primary);line-height:1.3;}
+.persona .pr{font-size:11px;color:var(--text-muted);font-weight:600;}
+.persona dl{display:grid;grid-template-columns:auto 1fr;gap:3px 9px;font-size:12px;margin-top:4px;}
+.persona dt{color:var(--text-muted);font-weight:600;white-space:nowrap;}
+.persona dd{color:var(--text-dark);}
+.kw{display:inline-block;background:#EEF3FA;color:#2D5AA0;border-radius:4px;padding:1px 6px;font-size:10.5px;font-weight:600;margin:2px 3px 0 0;}
+
+/* ===== PHASES ===== */
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:13px;margin:16px 0;}
+.phase{background:var(--bg-light);border:1px solid var(--border);border-radius:10px;padding:14px 15px;position:relative;}
+.phase .pnum{font-size:10.5px;font-weight:800;letter-spacing:1.2px;color:var(--secondary);text-transform:uppercase;}
+.phase h5{font-size:13.2px;font-weight:800;color:var(--primary);margin:3px 0 7px;}
+.phase ul{margin:0;padding-left:16px;font-size:12.2px;line-height:1.55;}
+.phase li{margin-bottom:4px;}
+
+/* ===== FOOTER ===== */
+footer.ftr{background:#0F2440;color:#C3D2E4;margin-top:10px;}
+.ftr-top{background:linear-gradient(135deg,#1B365D 0%,#2D5AA0 100%);padding:14px 0;}
+.ftr-top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ftr-top img{height:22px;}
+.ftr-top span{font-size:12px;color:#D6E4F5;font-weight:600;letter-spacing:.4px;}
+.ftr-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;padding:26px 0 22px;font-size:12px;}
+.ftr-cols h6{font-size:11.5px;letter-spacing:1.3px;text-transform:uppercase;color:#fff;font-weight:700;margin-bottom:9px;}
+.ftr-cols p,.ftr-cols li{line-height:1.65;color:#A9BCD2;}
+.ftr-cols ul{list-style:none;}
+.ftr-cols a{color:#A9BCD2;text-decoration:none;}
+.ftr-cols a:hover{color:var(--secondary);}
+.ftr-bottom{border-top:1px solid rgba(255,255,255,.12);padding:12px 0;font-size:11.5px;color:#8FA3BB;}
+.ftr-bottom .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+
+@media (max-width:860px){
+  .header-grid{grid-template-columns:1fr;}
+  .ftr-cols{grid-template-columns:1fr 1fr;}
+  .chart-duo{grid-template-columns:1fr;}
+  .swot{grid-template-columns:1fr;}
+  section.card{padding:20px 16px 22px;}
+  h1.doc-title{font-size:22px;}
+}
+@media print{
+  body{background:#fff;font-size:11px;}
+  nav.toc,.lang-switcher{display:none !important;}
+  section.card{break-inside:avoid;box-shadow:none;border:1px solid #ccc;}
+  .canvas-holder{height:240px;}
+}
+</style>
+</head>
+<body>
+
+<div class="lang-switcher">
+  <button class="active" data-lang="vi" onclick="switchLang('vi')">VI</button>
+  <button data-lang="cn" onclick="switchLang('cn')">CN</button>
+  <button data-lang="en" onclick="switchLang('en')">EN</button>
+</div>
+
+<div class="classification-bar">
+  <div class="wrap">
+    <span class="conf-badge">CONFIDENTIAL</span>
+    <span class="vi">Tài liệu nội bộ — Không phát hành ra bên ngoài</span>
+    <span class="cn">内部文件 — 不得对外发布</span>
+    <span class="en">Internal document — Do not distribute externally</span>
+  </div>
+</div>
+
+<header class="main-header">
+  <div class="wrap">
+    <div class="header-grid">
+      <div>
+        <div class="brand-row">
+          <img src="https://s.alicdn.com/@logo/logo_en_light_horizontal_default_full.png" alt="Alibaba.com">
+          <span class="brand-sub">GGS Vietnam</span>
+        </div>
+        <div class="doc-kicker">
+          <span class="vi">Báo cáo phân tích ngành hàng</span>
+          <span class="cn">行业分析报告</span>
+          <span class="en">Industry Analysis Report</span>
+        </div>
+        <h1 class="doc-title">
+          <span class="vi">Ngành Dược phẩm &amp; Sản phẩm Sức khỏe</span>
+          <span class="cn">医药与健康产品行业</span>
+          <span class="en">Pharmaceutical &amp; Health Products</span>
+          <span class="industry">
+            <span class="vi">Hồ sơ tư vấn riêng cho khách hàng SAVIpharm</span>
+            <span class="cn">SAVIpharm 客户专属咨询档案</span>
+            <span class="en">Dedicated advisory dossier for SAVIpharm</span>
+          </span>
+        </h1>
+        <p class="doc-sub">
+          <span class="vi">Phân tích thị trường toàn cầu, hành vi người mua B2B, đối thủ trên Alibaba.com và lộ trình đầu tư tối ưu cho một nhà sản xuất thuốc Generic đạt GMP Nhật Bản &amp; GMP Châu Âu.</span>
+          <span class="cn">全球市场、B2B 买家行为、Alibaba.com 竞品对标，以及针对达到日本 GMP 与欧盟 GMP 的仿制药生产商的最优投资路径。</span>
+          <span class="en">Global market, B2B buyer behaviour, Alibaba.com competitive landscape, and the optimal investment roadmap for a generics manufacturer holding Japan GMP &amp; EU GMP.</span>
+        </p>
+      </div>
+      <div class="meta-card">
+        <div class="meta-row"><span class="k">Document ID</span><span class="v">DOC-IND-PHARMA-2026-001</span></div>
+        <div class="meta-row"><span class="k">Version</span><span class="v">1.0</span></div>
+        <div class="meta-row"><span class="k"><span class="vi">Ngày phát hành</span><span class="cn">发布日期</span><span class="en">Date issued</span></span><span class="v">09/12/2026</span></div>
+        <div class="meta-row"><span class="k"><span class="vi">Người thực hiện</span><span class="cn">编制人</span><span class="en">Prepared by</span></span><span class="v">GGS Account Manager</span></div>
+        <div class="meta-row"><span class="k"><span class="vi">Khách hàng</span><span class="cn">客户</span><span class="en">Client</span></span><span class="v">SAVIpharm J.S.C</span></div>
+        <div class="meta-row"><span class="k"><span class="vi">Trạng thái</span><span class="cn">状态</span><span class="en">Status</span></span><span class="v"><span class="status-pill">FINAL</span></span></div>
+      </div>
+    </div>
+    <div class="header-tags">
+      <span class="tag tag-vn">Vietnam Focus</span>
+      <span class="tag tag-cn"><span class="vi">Dược phẩm Generic</span><span class="cn">仿制药</span><span class="en">Generic Pharma</span></span>
+      <span class="tag tag-ot">GMP EU / Japan</span>
+      <span class="tag tag-up"><span class="vi">Xuất khẩu Nhật Bản từ 2011</span><span class="cn">自 2011 年出口日本</span><span class="en">Japan exports since 2011</span></span>
+      <span class="tag tag-hot">B2B Cross-border</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#s01">01 <span class="vi">Tổng quan</span><span class="cn">市场概览</span><span class="en">Overview</span></a>
+    <a href="#s02">02 <span class="vi">Xu hướng mua</span><span class="cn">采购趋势</span><span class="en">Buying trends</span></a>
+    <a href="#s03">03 <span class="vi">Nước cung cấp</span><span class="cn">供应国</span><span class="en">Suppliers</span></a>
+    <a href="#s04">04 <span class="vi">Nước nhập khẩu</span><span class="cn">进口国</span><span class="en">Importers</span></a>
+    <a href="#s05">05 <span class="vi">Lợi thế VN</span><span class="cn">越南优势</span><span class="en">VN advantage</span></a>
+    <a href="#s06">06 <span class="vi">Điểm mạnh</span><span class="cn">优势分析</span><span class="en">Strengths</span></a>
+    <a href="#s07">07 <span class="vi">Nhà cung cấp</span><span class="cn">代表供应商</span><span class="en">Suppliers on B2B</span></a>
+    <a href="#s08">08 <span class="vi">Sản phẩm</span><span class="cn">代表产品</span><span class="en">Products</span></a>
+    <a href="#s09">09 <span class="vi">Chân dung buyer</span><span class="cn">买家画像</span><span class="en">Buyer personas</span></a>
+    <a href="#s10">10 <span class="vi">Phân tích giá</span><span class="cn">价格分析</span><span class="en">Pricing</span></a>
+    <a href="#s11">11 <span class="vi">Chiến lược</span><span class="cn">竞争策略</span><span class="en">Strategy</span></a>
+    <a href="#s12">12 SWOT</a>
+    <a href="#s13">13 <span class="vi">Đầu tư &amp; ROI</span><span class="cn">投资与回报</span><span class="en">Investment &amp; ROI</span></a>
+    <a href="#s14">14 <span class="vi">Kết luận</span><span class="cn">结论</span><span class="en">Conclusion</span></a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+<!-- ================= 01 ================= -->
+<section class="card" id="s01">
+  <div class="sec-head">
+    <div class="sec-num">01</div>
+    <h2 class="sec-title">
+      <span class="vi">Tổng Quan Thị Trường Toàn Cầu
+        <small>Quy mô, tốc độ tăng trưởng và cấu trúc phân khúc ngành dược phẩm 2025–2034</small>
+      </span>
+      <span class="cn">全球市场概览
+        <small>2025–2034 年医药市场规模、增速与细分结构</small>
+      </span>
+      <span class="en">Global Market Overview
+        <small>Size, growth rate and segment structure of the pharmaceutical industry, 2025–2034</small>
+      </span>
+    </h2>
+  </div>
+
+  <p class="sec-lead blk-vi">Dược phẩm là ngành hàng có quy mô lớn nhất trong nhóm hàng hóa chăm sóc sức khỏe và vẫn duy trì tăng trưởng hai chữ số ở nhiều thị trường mới nổi. Với SAVIpharm — doanh nghiệp đã có GMP Nhật Bản và GMP Châu Âu — đây là thời điểm thuận lợi để chuyển từ bán trong nước sang tiếp cận người mua quốc tế có nhu cầu về thuốc Generic chất lượng cao, giá cạnh tranh.</p>
+  <p class="sec-lead blk-cn">医药是健康消费品中规模最大的品类，在多个新兴市场仍保持两位数增长。对于已取得日本 GMP 与欧盟 GMP 的 SAVIpharm 而言，当前正是从内销转向对接国际买家（寻求高品质、价格竞争力强的仿制药）的有利时机。</p>
+  <p class="sec-lead blk-en">Pharmaceuticals is the largest category within health consumer goods and continues to post double-digit growth across many emerging markets. For SAVIpharm — already holding Japan GMP and EU GMP — this is an opportune moment to move from domestic sales toward international buyers seeking high-quality, competitively priced generics.</p>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="val">US$2,150<span style="font-size:14px;">B</span></div>
+      <div class="lbl"><span class="vi">Quy mô thị trường dược phẩm toàn cầu 2026</span><span class="cn">2026 年全球医药市场规模</span><span class="en">Global pharma market size 2026</span></div>
+      <span class="chg up">▲ <span class="vi">Tăng liên tục 5 năm</span><span class="cn">连续 5 年增长</span><span class="en">5 consecutive years of growth</span></span>
+    </div>
+    <div class="stat orange">
+      <div class="val">US$4,035<span style="font-size:14px;">B</span></div>
+      <div class="lbl"><span class="vi">Dự báo quy mô đến năm 2034 (F)</span><span class="cn">2034 年预测规模（F）</span><span class="en">Forecast size by 2034 (F)</span></div>
+      <span class="chg up">CAGR 8.19%</span>
+    </div>
+    <div class="stat green">
+      <div class="val">US$722<span style="font-size:14px;">B</span></div>
+      <div class="lbl"><span class="vi">Tổng xuất khẩu của 10 nước cung cấp dược phẩm lớn nhất (2025)</span><span class="cn">2025 年十大医药供应国出口总额</span><span class="en">Combined exports of the top-10 pharma supplier countries (2025)</span></div>
+      <span class="chg neu"><span class="vi">HS 30 — Hải quan các nước</span><span class="cn">HS 30 — 各国海关</span><span class="en">HS 30 — national customs</span></span>
+    </div>
+    <div class="stat gold">
+      <div class="val">~68%</div>
+      <div class="lbl"><span class="vi">Tỉ trọng kênh B2B trong tổng giá trị lưu thông dược phẩm (ước tính)</span><span class="cn">B2B 渠道占医药流通总值比重（估）</span><span class="en">B2B channel share of total pharma distribution value (est.)</span></div>
+      <span class="chg neu"><span class="vi">ETC + phân phối sỉ</span><span class="cn">医院渠道 + 批发</span><span class="en">Hospital + wholesale</span></span>
+    </div>
+  </div>
+
+  <div class="chart-box">
+    <div class="ttl"><span class="vi">Quy mô thị trường dược phẩm toàn cầu &amp; hai kịch bản dự báo (US$ tỷ)</span><span class="cn">全球医药市场规模及两种预测情景（十亿美元）</span><span class="en">Global pharma market size and two forecast scenarios (US$ bn)</span></div>
+    <div class="sub"><span class="vi">Cột: kịch bản cơ sở (CAGR 8,19%) · Đường: kịch bản thận trọng (CAGR 6,2%). F = dự báo, nội suy theo CAGR công bố.</span><span class="cn">柱：基准情景（CAGR 8.19%）· 线：保守情景（CAGR 6.2%）。F = 按公布 CAGR 插值的预测值。</span><span class="en">Bars: base case (8.19% CAGR) · Line: conservative case (6.2% CAGR). F = forecast interpolated from published CAGR.</span></div>
+    <div class="canvas-holder tall"><canvas id="ch01_size"></canvas></div>
+  </div>
+
+  <h3 class="sub"><span class="vi">Cấu trúc phân khúc chính</span><span class="cn">主要细分结构</span><span class="en">Key segment structure</span></h3>
+  <div class="chart-duo">
+    <div class="chart-box">
+      <div class="ttl"><span class="vi">Tỉ trọng giá trị theo nhóm sản phẩm (2026E)</span><span class="cn">各产品组价值占比（2026E）</span><span class="en">Value share by product group (2026E)</span></div>
+      <div class="canvas-holder short"><canvas id="ch01_seg"></canvas></div>
+    </div>
+    <div class="chart-box">
+      <div class="ttl"><span class="vi">Tốc độ tăng trưởng dự báo theo phân khúc (%/năm)</span><span class="cn">各细分预测增速（%/年）</span><span class="en">Forecast growth by segment (%/yr)</span></div>
+      <div class="canvas-holder short"><canvas id="ch01_growth"></canvas></div>
+    </div>
+  </div>
+
+  <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th><span class="vi">Phân khúc</span><span class="cn">细分</span><span class="en">Segment</span></th>
+          <th><span class="vi">Tỉ trọng giá trị</span><span class="cn">价值占比</span><span class="en">Value share</span></th>
+          <th><span class="vi">Tăng trưởng</span><span class="cn">增速</span><span class="en">Growth</span></th>
+          <th><span class="vi">Đặc điểm cạnh tranh</span><span class="cn">竞争特征</span><span class="en">Competitive character</span></th>
+          <th><span class="vi">Mức độ phù hợp với SAVIpharm</span><span class="cn">与 SAVIpharm 的契合度</span><span class="en">Fit for SAVIpharm</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="vi">Thuốc Generic (thuốc gốc hết bản quyền)</span><span class="cn">仿制药（专利到期药）</span><span class="en">Generic medicines</span></td>
+          <td class="num">~21%</td><td class="num">5–7%</td>
+          <td><span class="vi">Cạnh tranh giá khốc liệt, quyết định bởi chi phí sản xuất và chứng nhận chất lượng</span><span class="cn">价格竞争激烈，取决于生产成本与质量认证</span><span class="en">Intense price competition, driven by cost base and quality certification</span></td>
+          <td><span class="vi"><b>Rất cao</b> — đúng năng lực cốt lõi, 300+ số đăng ký</span><span class="cn"><b>很高</b> — 契合核心能力，300+ 注册号</span><span class="en"><b>Very high</b> — core capability, 300+ registrations</span></td>
+        </tr>
+        <tr>
+          <td><span class="vi">Thuốc biệt dược / còn bản quyền</span><span class="cn">专利药 / 品牌原研</span><span class="en">Branded / patented</span></td>
+          <td class="num">~48%</td><td class="num">7–9%</td>
+          <td><span class="vi">Rào cản bằng sáng chế, marketing lâm sàng; hầu như không phù hợp nhà sản xuất VN</span><span class="cn">专利与临床壁垒；基本不适合越南生产商</span><span class="en">Patent and clinical barriers; largely unsuitable for VN manufacturers</span></td>
+          <td><span class="vi">Thấp — chỉ tham gia qua hợp đồng sản xuất</span><span class="cn">低 — 仅通过代工参与</span><span class="en">Low — only via contract manufacturing</span></td>
+        </tr>
+        <tr>
+          <td><span class="vi">Sinh học &amp; tương đương sinh học</span><span class="cn">生物药与生物类似药</span><span class="en">Biologics &amp; biosimilars</span></td>
+          <td class="num">~22%</td><td class="num">9–12%</td>
+          <td><span class="vi">Vốn đầu tư lớn, chuỗi lạnh, yêu cầu pháp lý cao</span><span class="cn">资本密集、冷链、法规要求高</span><span class="en">Capital-intensive, cold chain, heavy regulatory load</span></td>
+          <td><span class="vi">Trung bình — đang xây trung tâm R&amp;D công nghệ cao</span><span class="cn">中等 — 正在建设高科技研发中心</span><span class="en">Medium — high-tech R&amp;D centre under construction</span></td>
+        </tr>
+        <tr>
+          <td><span class="vi">Thực phẩm bảo vệ sức khỏe / TPCN</span><span class="cn">保健食品 / 膳食补充剂</span><span class="en">Nutraceuticals / supplements</span></td>
+          <td class="num">~6%</td><td class="num">8–10%</td>
+          <td><span class="vi">Rào cản gia nhập thấp, chu kỳ đơn ngắn, dễ thử nghiệm thị trường</span><span class="cn">进入门槛低、订单周期短、便于试水</span><span class="en">Low entry barrier, short order cycle, easy market testing</span></td>
+          <td><span class="vi"><b>Cao</b> — bàn đạp để mở kênh B2B</span><span class="cn"><b>高</b> — 打开 B2B 渠道的跳板</span><span class="en"><b>High</b> — stepping stone into B2B</span></td>
+        </tr>
+        <tr>
+          <td><span class="vi">Nguyên liệu dược (API) &amp; tá dược</span><span class="cn">原料药（API）与辅料</span><span class="en">APIs &amp; excipients</span></td>
+          <td class="num">~3%</td><td class="num">6–8%</td>
+          <td><span class="vi">Tập trung vào Trung Quốc &amp; Ấn Độ; VN phụ thuộc nhập khẩu tới 90%</span><span class="cn">集中于中国与印度；越南 90% 依赖进口</span><span class="en">Concentrated in China &amp; India; VN imports ~90%</span></td>
+          <td><span class="vi">Thấp ở vai trò bán — cao ở vai trò mua</span><span class="cn">销售端低 — 采购端高</span><span class="en">Low as seller — high as buyer</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src-note">
+    <span class="vi">Nguồn: Fortune Business Insights (11/2026) — US$2.150,17 tỷ (2026) → US$4.035,35 tỷ (2034), CAGR 8,19%; Grand View Research — US$1,8 nghìn tỷ (2026), CAGR 6,2% đến 2035; World Bank WITS/Comtrade HS 30 (2025). Tỉ trọng phân khúc là ước tính tổng hợp từ nhiều báo cáo ngành, dùng để định hướng chiến lược — không phải số liệu kiểm toán.</span>
+    <span class="cn">来源：Fortune Business Insights（2026/11）— 2,150.17 亿美元（2026）→ 4,035.35 亿美元（2034），CAGR 8.19%；Grand View Research — 1.8 万亿美元（2026），至 2035 年 CAGR 6.2%；世界银行 WITS/Comtrade HS 30（2025）。细分占比为多份行业报告的综合估算，仅用于战略定位。</span>
+    <span class="en">Sources: Fortune Business Insights (Nov 2026) — US$2,150.17bn (2026) → US$4,035.35bn (2034), 8.19% CAGR; Grand View Research — US$1.8tn (2026), 6.2% CAGR to 2035; World Bank WITS/Comtrade HS 30 (2025). Segment shares are composite estimates across industry reports, used for strategic orientation only.</span>
+  </p>
+
+  <div class="insight">
+    <span class="vi"><strong>Hàm ý cho SAVIpharm:</strong> 78% giá trị thị trường nằm ở thuốc Generic + Sinh học — hai nhóm SAVIpharm đang có nền tảng (thuốc Generic dạng rắn phân liều, pellet/vi hạt). Tuy nhiên cạnh tranh giá ở nhóm Generic toàn cầu đang bị chi phối bởi Ấn Độ và Trung Quốc, nên lợi thế của SAVIpharm <b>không nằm ở giá thấp nhất</b> mà ở bộ chứng nhận GMP Nhật + EU — thứ mà phần lớn nhà sản xuất VN trên sàn chưa có.</span>
+    <span class="cn"><strong>对 SAVIpharm 的启示：</strong>市场价值的 78% 集中在仿制药与生物药两大板块，正是 SAVIpharm 已有基础（固体口服制剂、微丸/微粒）的领域。但全球仿制药的价格竞争由印度与中国主导，因此 SAVIpharm 的优势<b>不在于最低价</b>，而在于日本 GMP + 欧盟 GMP 认证组合——这是平台上绝大多数越南厂商尚不具备的。</span>
+    <span class="en"><strong>Implication for SAVIpharm:</strong> 78% of market value sits in generics and biologics — both areas where SAVIpharm already has foundations (solid oral dosage, pellets/micro-particles). Yet global generics price competition is dominated by India and China, so SAVIpharm's edge is <b>not the lowest price</b> but its Japan GMP + EU GMP certification set — something most Vietnamese suppliers on the platform do not yet hold.</span>
+  </div>
+</section>
+
+<!-- ================= 02 ================= -->
+<section class="card" id="s02">
+  <div class="sec-head">
+    <div class="sec-num">02</div>
+    <h2 class="sec-title">
+      <span class="vi">Xu Hướng Mua Hàng 12 Tháng Gần Nhất
+        <small>Biến động nhu cầu tìm nguồn, giá nguyên liệu và hành vi tìm kiếm của người mua</small>
+      </span>
+      <span class="cn">近 12 个月采购趋势
+        <small>寻源需求、原料价格与买家搜索行为变化</small>
+      </span>
+      <span class="en">Buying Trends — Last 12 Months
+        <small>Sourcing demand, input prices and buyer search behaviour</small>
+      </span>
+    </h2>
+  </div>
+
+  <p class="sec-lead blk-vi">Năm 2026 chứng kiến nhu cầu tìm nguồn thuốc Generic tăng đều theo quý, trong khi giá nguyên liệu dược (API) chỉ dao động nhẹ. Điểm đáng chú ý: người mua quốc tế ngày càng lọc nhà cung cấp theo <b>chứng nhận GMP và hồ sơ pháp lý</b> trước khi hỏi giá — đây là lợi thế trực tiếp của SAVIpharm.</p>
+  <p class="sec-lead blk-cn">2026 年仿制药寻源需求逐季上升，而原料药（API）价格仅小幅波动。值得注意：国际买家越来越倾向于<b>先按 GMP 认证与法规档案筛选供应商</b>，再谈价格——这正是 SAVIpharm 的直接优势。</p>
+  <p class="sec-lead blk-en">2026 saw generic-drug sourcing demand rise steadily quarter on quarter while API prices moved only mildly. Notably, international buyers increasingly filter suppliers by <b>GMP certification and regulatory dossier</b> before discussing price — a direct advantage for SAVIpharm.</p>
+
+  <div class="chart-box">
+    <div class="ttl"><span class="vi">Chỉ số nhu cầu tương đối 12 tháng (cơ sở 100 = T01/2026)</span><span class="cn">12 个月相对需求指数（100 = 2026 年 1 月）</span><span class="en">12-month relative demand index (base 100 = Jan 2026)</span></div>
+    <div class="sub"><span class="vi">RFQ: yêu cầu báo giá · Search: lượt tìm kiếm · API price: giá nguyên liệu đầu vào</span><span class="cn">RFQ：询盘报价 · Search：搜索量 · API price：原料价格</span><span class="en">RFQ: quote requests · Search: search volume · API price: input material prices</span></div>
+    <div class="canvas-holder tall"><canvas id="ch02_trend"></canvas></div>
+    <p class="src-note">
+      <span class="vi">Chỉ số mô hình hoá bởi AM từ dữ liệu thương mại công khai (kim ngạch nhập khẩu dược phẩm VN 2025: US$4,3 tỷ, -2,4% so với 2024; cơ cấu nhà cung cấp theo Cục Hải quan) và tính mùa vụ đơn hàng ngành dược. Không phải số liệu công bố chính thức của Alibaba.com; dùng để minh hoạ xu hướng, không dùng làm chỉ tiêu KPI.</span>
+      <span class="cn">指数由 AM 依据公开贸易数据（2025 年越南医药进口 43 亿美元，同比 -2.4%；供应商结构依据海关数据）与行业订单季节性建模，非 Alibaba.com 官方公布数据，仅用于趋势示意，不作 KPI 依据。</span>
+      <span class="en">Index modelled by the AM from public trade data (Vietnam pharma imports 2025: US$4.3bn, -2.4% YoY; supplier mix per Customs) plus industry order seasonality. Not official Alibaba.com data; illustrative of direction only, not a KPI basis.</span>
+    </p>
+  </div>
+
+  <div class="chart-duo">
+    <div class="chart-box">
+      <div class="ttl"><span class="vi">Cơ cấu RFQ theo phân khúc</span><span class="cn">RFQ 按细分结构</span><span class="en">RFQ mix by segment</span></div>
+      <div class="canvas-holder short"><canvas id="ch02_rfq"></canvas></div>
+    </div>
+    <div class="chart-box">
+      <div class="ttl"><span class="vi">Từ khóa được tìm nhiều nhất (chỉ số)</span><span class="cn">搜索量最高关键词（指数）</span><span class="en">Top searched keywords (index)</span></div>
+      <div class="canvas-holder short"><canvas id="ch02_kw"></canvas></div>
+    </div>
+  </div>
+
+  <h3 class="sub"><span class="vi">Bảng xu hướng chính &amp; tác động tới nhà cung cấp Việt Nam</span><span class="cn">主要趋势及对越南供应商的影响</span><span class="en">Key trends and impact on Vietnamese suppliers</span></h3>
+  <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th><span class="vi">Xu hướng</span><span class="cn">趋势</span><span class="en">Trend</span></th>
+          <th><span class="vi">Mô tả</span><span class="cn">描述</span><span class="en">Description</span></th>
+          <th><span class="vi">Tác động đến Việt Nam</span><span class="cn">对越南的影响</span><span class="en">Impact on Vietnam</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b><span class="vi">Lọc theo GMP trước khi hỏi giá</span><span class="cn">先看 GMP 再谈价</span><span class="en">GMP-first screening</span></b></td>
+          <td><span class="vi">Buyer gửi yêu cầu kèm điều kiện "EU GMP / PIC-S / Japan GMP" ngay từ tin nhắn đầu</span><span class="cn">买家首条消息即要求 EU GMP / PIC-S / 日本 GMP</span><span class="en">Buyers state "EU GMP / PIC-S / Japan GMP" requirements in the first message</span></td>
+          <td><span class="vi"><b>Thuận lợi lớn</b> — SAVIpharm là một trong số ít doanh nghiệp VN có cả hai</span><span class="cn"><b>重大利好</b> — SAVIpharm 是少数同时具备两项认证的越南企业</span><span class="en"><b>Strong positive</b> — one of few VN firms holding both</span></td>
+        </tr>
+        <tr>
+          <td><b><span class="vi">Đơn hàng nhỏ, thử nghiệm nhanh</span><span class="cn">小批量、快试单</span><span class="en">Small trial orders</span></b></td>
+          <td><span class="vi">MOQ phổ biến 1.000–50.000 đơn vị thay vì container; buyer thử 1–2 SKU trước</span><span class="cn">常见 MOQ 1,000–50,000 件；买家先试 1–2 个 SKU</span><span class="en">MOQ commonly 1,000–50,000 units rather than full containers; buyers trial 1–2 SKUs</span></td>
+          <td><span class="vi">Cần dây chuyền đóng gói linh hoạt; rủi ro chi phí setup cao với thuốc kê đơn</span><span class="cn">需灵活包装线；处方药换线成本风险高</span><span class="en">Requires flexible packaging; high changeover cost risk for Rx products</span></td>
+        </tr>
+        <tr>
+          <td><b><span class="vi">Ưu tiên OEM / nhãn riêng</span><span class="cn">偏好 OEM / 贴牌</span><span class="en">OEM / private-label preference</span></b></td>
+          <td><span class="vi">Nhà phân phối muốn gắn nhãn riêng thay vì nhập thương hiệu</span><span class="cn">经销商希望贴自有品牌而非进口品牌</span><span class="en">Distributors want their own label rather than importing a brand</span></td>
+          <td><span class="vi">Phù hợp năng lực sản xuất theo hợp đồng (SAVIpharm từng sản xuất cho GSK)</span><span class="cn">契合代工能力（SAVIpharm 曾为 GSK 代工）</span><span class="en">Fits contract manufacturing capability (SAVIpharm has made for GSK)</span></td>
+        </tr>
+        <tr>
+          <td><b><span class="vi">Giá API ổn định, biên lợi nhuận chịu áp lực</span><span class="cn">API 价格平稳，利润承压</span><span class="en">Stable API prices, margin pressure</span></b></td>
+          <td><span class="vi">Giá nguyên liệu dao động ±3–7%, nhưng buyer vẫn yêu cầu giảm giá 3–5%/năm</span><span class="cn">原料价格波动 ±3–7%，但买家仍要求年降 3–5%</span><span class="en">Input prices swing ±3–7% yet buyers still demand 3–5% annual price cuts</span></td>
+          <td><span class="vi">Phải bù bằng năng suất và tỉ lệ lấp đầy nhà máy, không bằng giảm giá</span><span class="cn">须以产能利用率与效率弥补，而非降价</span><span class="en">Must offset via utilisation and yield, not price cuts</span></td>
+        </tr>
+        <tr>
+          <td><b><span class="vi">Truy xuất nguồn gốc &amp; hồ sơ pháp lý</span><span class="cn">可追溯性与法规档案</span><span class="en">Traceability &amp; regulatory dossier</span></b></td>
+          <td><span class="vi">Yêu cầu COA, COPP/CPP, stability data, GMP certificate ngay ở bước đàm phán</span><span class="cn">谈判阶段即要求 COA、COPP/CPP、稳定性数据、GMP 证书</span><span class="en">COA, COPP/CPP, stability data and GMP certificates demanded at negotiation stage</span></td>
+          <td><span class="vi">Cần chuẩn hoá bộ hồ sơ tiếng Anh sẵn sàng gửi trong 24h</span><span class="cn">需备妥英文档案，24 小时内可发</span><span class="en">Needs a standard English dossier sendable within 24h</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= 03 ================= -->
+<section class="card" id="s03">
+  <div class="sec-head">
+    <div class="sec-num">03</div>
+    <h2 class="sec-title">
+      <span class="vi">Các Quốc Gia Cung Cấp Tiêu Biểu
+        <small>Giá trị xuất khẩu dược phẩm (HS 30) 2025 và tốc độ tăng trưởng so với 2024</small>
+      </span>
+      <span class="cn">主要供应国
+        <small>2025 年医药出口值（HS 30）及相较 2024 年的增速</small>
+      </span>
+      <span class="en">Leading Supplier Countries
+        <small>Pharma export value (HS 30) 2025 and growth vs 2024</small>
+      </span>
+    </h2>
+  </div>
+
+  <p class="sec-lead blk-vi">Nguồn cung dược phẩm toàn cầu tập trung cực cao: 10 quốc gia/vùng lãnh thổ đầu tiên chiếm khoảng US$723 tỷ, trong đó Châu Âu chiếm 7/10 vị trí. Đáng chú ý là Italy (+35,6%), Slovenia (+31,8%) và Hà Lan (+20,2%) — những thị trường gia công và trung chuyển dược phẩm lớn cho EU. Việt Nam với US$312 triệu xuất khẩu năm 2025 vẫn ở nhóm cuối, nhưng đang ở vị trí thứ 4 Đông Nam Á.</p>
+  <p class="sec-lead blk-cn">全球医药供应高度集中：前十位国家/地区合计约 7,230 亿美元，其中欧洲占 7 席。值得注意的是意大利（+35.6%）、斯洛文尼亚（+31.8%）与荷兰（+20.2%）——欧盟重要的代工与中转市场。越南 2025 年出口 3.12 亿美元，仍处后段，但已位居东南亚第 4。</p>
+  <p class="sec-lead blk-en">Global pharma supply is highly concentrated: the top ten countries/territories account for roughly US$723bn, with Europe holding 7 of 10 places. Notables are Italy (+35.6%), Slovenia (+31.8%) and the Netherlands (+20.2%) — major EU contract-manufacturing and transit hubs. Vietnam's US$312m in 2025 still ranks low, yet 4th in Southeast Asia.</p>
+
+  <div class="chart-duo">
+    <div class="chart-box">
+      <div class="ttl"><span class="vi">Thị phần cung trong nhóm 10 nước dẫn đầu (2025)</span><span class="cn">前十供应国组内份额（2025）</span><span class="en">Supply share within the top-10 group (2025)</span></div>
+      <div class="canvas-holder"><canvas id="ch03_pie"></canvas></div>
+    </div>
+    <div class="chart-box">
+      <div class="ttl"><span class="vi">Tăng trưởng xuất khẩu 2025 so với 2024 (%)</span><span class="cn">2025 年出口同比增速（%）</span><span class="en">Export growth 2025 vs 2024 (%)</span></div>
+      <div class="canvas-holder"><canvas id="ch03_yoy"></canvas></div>
+    </div>
+  </div>
+
+  <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th><span class="vi">Quốc gia</span><span class="cn">国家</span><span class="en">Country</span></th>
+          <th><span class="vi">Giá trị XK 2025 (US$ tỷ)</span><span class="cn">2025 出口值（十亿美元）</span><span class="en">Export 2025 (US$ bn)</span></th>
+          <th><span class="vi">Thị phần trong nhóm 10</span><span class="cn">前十组内份额</span><span class="en">Share of top-10</span></th>
+          <th><span class="vi">Δ vs 2024</span><span class="cn">同比</span><span class="en">Δ vs 2024</span></th>
+          <th><span class="vi">Sản phẩm chính</span><span class="cn">主要产品</span><span class="en">Main products</span></th>
+          <th><span class="vi">Nhận định</span><span class="cn">判断</span><span class="en">Assessment</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="ctr">1</td><td><b>Germany</b></td><td class="num">132.14</td><td class="num">18.3%</td><td class="num" style="color:#2E8B57;">+7.0%</td>
+          <td><span class="vi">Thuốc biệt dược, vaccine, thiết bị tiêm</span><span class="cn">专利药、疫苗、注射器械</span><span class="en">Branded drugs, vaccines, injectables</span></td>
+          <td><span class="vi">Đầu tàu công nghệ; cạnh tranh ở phân khúc cao cấp</span><span class="cn">技术领军；主导高端细分</span><span class="en">Technology leader; dominates premium</span></td>
+        </tr>
+        <tr>
+          <td class="ctr">2</td><td><b>Switzerland</b></td><td class="num">120.57</td><td class="num">16.7%</td><td class="num" style="color:#2E8B57;">+10.5%</td>
+          <td><span class="vi">Biệt dược, sinh học, API cao cấp</span><span class="cn">专利药、生物药、高端 API</span><span class="en">Branded, biologics, premium APIs</span></td>
+          <td><span class="vi">Trung tâm R&amp;D của Novartis/Roche; giá trị/đơn vị cao nhất</span><span class="cn">诺华/罗氏研发中心；单位价值最高</span><span class="en">Novartis/Roche R&amp;D hub; highest value per unit</span></td>
+        </tr>
+        <tr>
+          <td class="ctr">3</td><td><b>United States</b></td><td class="num">97.79</td><td class="num">13.5%</td><td class="num" style="color:#2E8B57;">+3.6%</td>
+          <td><span class="vi">Sinh học, thuốc chuyên khoa, thiết bị</span><span class="cn">生物药、专科药、器械</span><span class="en">Biologics, specialty drugs, devices</span></td>
+          <td><span class="vi">Nhà cung cấp lớn nhất cho VN (US$515 triệu, 2025)</span><span class="cn">越南最大供应国（2025 年 5.15 亿美元）</span><span class="en">Largest supplier to VN (US$515m, 2025)</span></td>
+        </tr>
+        <tr>
+          <td class="ctr">4</td><td><b>Ireland</b></td><td class="num">94.47</td><td class="num">13.1%</td><td class="num" style="color:#2E8B57;">+5.4%</td>
+          <td><span class="vi">API, thuốc biệt dược sản xuất theo hợp đồng</span><span class="cn">API、合同生产专利药</span><span class="en">APIs, contract-manufactured branded drugs</span></td>
+          <td><span class="vi">Mô hình đáng học: ưu đãi thuế + GMP + nhân lực</span><span class="cn">可借鉴模式：税收优惠 + GMP + 人才</span><span class="en">Model to study: tax incentives + GMP + talent</span></td>
+        </tr>
+        <tr>
+          <td class="ctr">5</td><td><b>Italy</b></td><td class="num">75.40</td><td class="num">10.4%</td><td class="num" style="color:#1E6B3E;font-weight:800;">+35.6%</td>
+          <td><span class="vi">API, thuốc Generic, tá dược</span><span class="cn">API、仿制药、辅料</span><span class="en">APIs, generics, excipients</span></td>
+          <td><span class="vi">Tăng mạnh nhất nhóm G7 — đối thủ trực tiếp ở Generic</span><span class="cn">G7 中增幅最大 — 仿制药直接对手</span><span class="en">Fastest G7 riser — direct generics rival</span></td>
+        </tr>
+        <tr>
+          <td class="ctr">6</td><td><b>Belgium</b></td><td class="num">61.25</td><td class="num">8.5%</td><td class="num" style="color:#2E8B57;">+2.4%</td>
+          <td><span class="vi">Trung chuyển, vaccine, logistics dược</span><span class="cn">中转、疫苗、医药物流</span><span class="en">Transit, vaccines, pharma logistics</span></td>
+          <td><span class="vi">Cửa ngõ phân phối EU (Antwerp); đối tác hơn là đối thủ</span><span class="cn">欧盟分销门户（安特卫普）；更像伙伴</span><span class="en">EU distribution gateway (Antwerp); partner more than rival</span></td>
+        </tr>
+        <tr>
+          <td class="ctr">7</td><td><b>France</b></td><td class="num">44.33</td><td class="num">6.1%</td><td class="num" style="color:#2E8B57;">+13.9%</td>
+          <td><span class="vi">Vaccine, thuốc biệt dược, mỹ phẩm dược</span><span class="cn">疫苗、专利药、药妆</span><span class="en">Vaccines, branded drugs, dermo-cosmetics</span></td>
+          <td><span class="vi">Nhà cung cấp lớn thứ 2 cho VN (US$486 triệu) nhưng đang giảm 15,1%</span><span class="cn">越南第二大供应国（4.86 亿美元）但下降 15.1%</span><span class="en">2nd largest supplier to VN (US$486m) but down 15.1%</span></td>
+        </tr>
+        <tr>
+          <td class="ctr">8</td><td><b>Slovenia</b></td><td class="num">35.85</td><td class="num">5.0%</td><td class="num" style="color:#1E6B3E;font-weight:800;">+31.8%</td>
+          <td><span class="vi">Thuốc Generic, API (Krka, Lek)</span><span class="cn">仿制药、API（Krka、Lek）</span><span class="en">Generics, APIs (Krka, Lek)</span></td>
+          <td><span class="vi">Hình mẫu quốc gia nhỏ làm Generic xuất khẩu — rất gần mô hình VN</span><span class="cn">小国做仿制药出口的样板 — 与越南模式接近</span><span class="en">Small-country generics exporter — closest analogue to VN</span></td>
+        </tr>
+        <tr>
+          <td class="ctr">9</td><td><b>Netherlands</b></td><td class="num">33.61</td><td class="num">4.6%</td><td class="num" style="color:#2E8B57;">+20.2%</td>
+          <td><span class="vi">Trung chuyển, API, logistics</span><span class="cn">中转、API、物流</span><span class="en">Transit, APIs, logistics</span></td>
+          <td><span class="vi">Cảng Rotterdam — điểm tập kết hàng dược vào EU</span><span class="cn">鹿特丹港 — 进入欧盟的集散点</span><span class="en">Rotterdam — EU consolidation point</span></td>
+        </tr>
+        <tr>
+          <td class="ctr">10</td><td><b>India</b></td><td class="num">25.89</td><td class="num">3.6%</td><td class="num" style="color:#2E8B57;">+12.3%</td>
+          <td><span class="vi">Generic, API, thuốc thiết yếu</span><span class="cn">仿制药、API、基本药物</span><span class="en">Generics, APIs, essential medicines</span></td>
+          <td><span class="vi">Đối thủ số 1 của VN ở phân khúc Generic giá thấp — nhưng ít chứng nhận EU GMP hơn kỳ vọng</span><span class="cn">越南低价仿制药的头号对手 — 但 EU GMP 覆盖低于预期</span><span class="en">VN's No.1 rival in low-price generics — with less EU GMP coverage than expected</span></td>
+        </tr>
+        <tr>
+          <td class="ctr">—</td><td><b>China</b></td><td class="num">14.02</td><td class="num">1.9%*</td><td class="num" style="color:#2E8B57;">+15.5%</td>
+          <td><span class="vi">API, tá dược, bao bì, thực phẩm bổ sung</span><span class="cn">API、辅料、包材、膳食补充剂</span><span class="en">APIs, excipients, packaging, supplements</span></td>
+          <td><span class="vi">Thống trị chuỗi cung nguyên liệu; là nhà cung cấp đầu vào của VN hơn là đối thủ thành phẩm</span><span class="cn">主导原料供应链；对越南更多是上游供应而非成品对手</span><span class="en">Dominates input supply; more VN's upstream supplier than finished-goods rival</span></td>
+        </tr>
+        <tr style="background:#FFF9E3;">
+          <td class="ctr">—</td><td><b>Vietnam</b></td><td class="num">0.312</td><td class="num">0.04%**</td><td class="num">n/a</td>
+          <td><span class="vi">Generic dạng rắn, thuốc tiêm, TPCN, nguyên liệu</span><span class="cn">固体仿制药、注射剂、保健品、原料</span><span class="en">Solid generics, injectables, supplements, materials</span></td>
+          <td><span class="vi">67 doanh nghiệp xuất khẩu; FDI chiếm 75% giá trị (US$230 triệu)</span><span class="cn">67 家出口企业；外资占 75%（2.3 亿美元）</span><span class="en">67 exporting firms; FDI accounts for 75% (US$230m)</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src-note">
+    <span class="vi">Nguồn: World Bank WITS/UN Comtrade, HS 30, gross exports, 2024 &amp; 2025. * Thị phần tính trong nhóm 10 nước dẫn đầu (tổng US$722,95 tỷ). ** Việt Nam không có dòng dữ liệu riêng trong WITS; số liệu US$312 triệu theo Cục Quản lý Dược — Bộ Y tế (12/2025): 67 doanh nghiệp, đứng thứ 4 Đông Nam Á, FDI chiếm ~75%.</span>
+    <span class="cn">来源：世界银行 WITS/UN Comtrade，HS 30，出口总值，2024 与 2025 年。* 份额按前十国组合计 7,229.5 亿美元计算。** 越南在 WITS 中无单独数据行；3.12 亿美元依据越南卫生部药品管理局（2025/12）：67 家企业、东南亚第 4、外资约占 75%。</span>
+    <span class="en">Source: World Bank WITS/UN Comtrade, HS 30, gross exports, 2024 &amp; 2025. * Share computed within the top-10 group (US$722.95bn total). ** Vietnam has no separate WITS row; US$312m per Vietnam Drug Administration — Ministry of Health (Dec 2025): 67 firms, 4th in Southeast Asia, FDI ~75%.</span>
+  </p>
+
+  <div class="insight">
+    <span class="vi"><strong>Bài học từ Slovenia:</strong> một quốc gia 2,1 triệu dân vẫn xuất khẩu US$35,85 tỷ dược phẩm nhờ 2 doanh nghiệp Generic đạt chuẩn EU và hệ thống đăng ký lưu hành xuất khẩu bài bản. Với quy mô và chứng nhận hiện có, mục tiêu US$1 tỷ xuất khẩu dược của Việt Nam theo Chiến lược quốc gia là hoàn toàn khả thi nếu doanh nghiệp nội địa đi theo con đường "Generic + GMP EU + đăng ký lưu hành nước ngoài".</span>
+    <span class="cn"><strong>斯洛文尼亚的启示：</strong>一个人口仅 210 万的国家，凭借两家达到欧盟标准的仿制药企业及体系化的出口注册，实现 358.5 亿美元医药出口。以越南现有规模与认证，国家战略中"10 亿美元医药出口"目标完全可行——关键在于"仿制药 + 欧盟 GMP + 海外注册"这条路径。</span>
+    <span class="en"><strong>The Slovenia lesson:</strong> a country of 2.1 million people still exports US$35.85bn of pharmaceuticals thanks to two EU-standard generics firms and a disciplined export registration system. Given its current scale and certifications, Vietnam's national target of US$1bn in pharma exports is realistic if domestic firms follow the "generics + EU GMP + overseas registration" path.</span>
+  </div>
+</section>
+
+<!-- ================= 04 ================= -->
+<section class="card" id="s04">
+  <div class="sec-head">
+    <div class="sec-num">04</div>
+    <h2 class="sec-title">
+      <span class="vi">Các Quốc Gia Nhập Khẩu Tiêu Biểu
+        <small>15 thị trường nhập khẩu thuốc thành phẩm lớn nhất 2025 và cơ hội FTA cho Việt Nam</small>
+      </span>
+      <span class="cn">主要进口国
+        <small>2025 年 15 大成品药进口市场及越南的 FTA 机会</small>
+      </span>
+      <span class="en">Leading Import Markets
+        <small>Top-15 finished-medicine import markets 2025 and FTA openings for Vietnam</small>
+      </span>
+    </h2>
+  </div>
+
+  <p class="sec-lead blk-vi">Nhập khẩu thuốc thành phẩm toàn cầu đạt US$594,1 tỷ năm 2025, tăng 10,9% so với 2024 — mức tăng mạnh nhất trong 5 năm. 15 thị trường đầu chiếm 70,8% tổng giá trị. Với SAVIpharm, ba nhóm thị trường đáng ưu tiên là <b>EU (EVFTA thuế 0%)</b>, <b>Nhật Bản (đã có nền tảng GMP và quan hệ xuất khẩu từ 2011)</b> và <b>ASEAN (RCEP, chi phí logistics thấp)</b>.</p>
+  <p class="sec-lead blk-cn">2025 年全球成品药进口达 5,941 亿美元，同比增长 10.9%，为五年最强增幅。前 15 大市场占总额 70.8%。对 SAVIpharm 而言，优先市场为<b>欧盟（EVFTA 零关税）</b>、<b>日本（已有 GMP 基础与自 2011 年起的出口经验）</b>及<b>东盟（RCEP、物流成本低）</b>。</p>
+  <p class="sec-lead blk-en">Global finished-medicine imports reached US$594.1bn in 2025, up 10.9% year on year — the strongest rise in five years. The top 15 markets take 70.8% of value. For SAVIpharm, priority groups are the <b>EU (EVFTA, 0% duty)</b>, <b>Japan (existing GMP base and export relations since 2011)</b> and <b>ASEAN (RCEP, low logistics cost)</b>.</p>
+
+  <div class="chart-box">
+    <div class="ttl"><span class="vi">Giá trị nhập khẩu thuốc thành phẩm 2025 &amp; tăng trưởng lũy kế so với 2021</span><span class="cn">2025 年成品药进口值及较 2021 年累计增长</span><span class="en">Finished-medicine imports 2025 and cumulative growth vs 2021</span></div>
+    <div class="sub"><span class="vi">Cột: giá trị nhập khẩu (US$ tỷ) · Đường: % tăng so với 2021 (chỉ có với 8 thị trường tiêu dùng lớn)</span><span class="cn">柱：进口值（十亿美元）· 线：相较 2021 年增幅（仅 8 大消费市场有数据）</span><span class="en">Bars: import value (US$ bn) · Line: % growth vs 2021 (available for the 8 large consumer markets)</span></div>
+    <div class="canvas-holder tall"><canvas id="ch04_import"></canvas></div>
+  </div>
+
+  <div class="chart-duo">
+    <div class="chart-box">
+      <div class="ttl"><span class="vi">Phân bổ nhập khẩu theo khu vực (2025)</span><span class="cn">按地区分布（2025）</span><span class="en">Import distribution by region (2025)</span></div>
+      <div class="canvas-holder short"><canvas id="ch04_region"></canvas></div>
+    </div>
+    <div class="chart-box">
+      <div class="ttl"><span class="vi">Top 5 nguồn cung dược phẩm cho Việt Nam 2025 (US$ triệu)</span><span class="cn">2025 年越南前 5 大医药供应国（百万美元）</span><span class="en">Top-5 pharma suppliers to Vietnam 2025 (US$ m)</span></div>
+      <div class="canvas-holder short"><canvas id="ch04_vn"></canvas></div>
+    </div>
+  </div>
+
+  <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th><span class="vi">Quốc gia / Thị trường</span><span class="cn">国家/市场</span><span class="en">Country / Market</span></th>
+          <th><span class="vi">NK 2025 (US$ tỷ)</span><span class="cn">2025 进口（十亿美元）</span><span class="en">Import 2025 (US$ bn)</span></th>
+          <th><span class="vi">Tỉ trọng</span><span class="cn">占比</span><span class="en">Share</span></th>
+          <th><span class="vi">Xu hướng</span><span class="cn">趋势</span><span class="en">Trend</span></th>
+          <th><span class="vi">FTA / Lợi thế cho VN</span><span class="cn">对越南的 FTA 优势</span><span class="en">FTA edge for VN</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="ctr">1</td><td><b>United States</b></td><td class="num">96.56</td><td class="num">16.3%</td><td><span class="vi">↑ +13,3% so với 2021</span><span class="cn">↑ 较 2021 年 +13.3%</span><span class="en">↑ +13.3% vs 2021</span></td><td><span class="vi">Không FTA; rào cản FDA (ANDA) cao — cần đối tác bản địa</span><span class="cn">无 FTA；FDA（ANDA）门槛高，需本地伙伴</span><span class="en">No FTA; high FDA (ANDA) barrier — needs local partner</span></td></tr>
+        <tr><td class="ctr">2</td><td><b>Switzerland</b></td><td class="num">55.72</td><td class="num">9.4%</td><td><span class="vi">Hub tái xuất của các tập đoàn</span><span class="cn">集团再出口枢纽</span><span class="en">Corporate re-export hub</span></td><td><span class="vi">VN–EFTA FTA: thuế 0% cho dược phẩm</span><span class="cn">越南–EFTA 自贸协定：医药零关税</span><span class="en">VN–EFTA FTA: 0% on pharma</span></td></tr>
+        <tr><td class="ctr">3</td><td><b>Germany</b></td><td class="num">43.67</td><td class="num">7.4%</td><td><span class="vi">↑ +26,9% so với 2021</span><span class="cn">↑ 较 2021 年 +26.9%</span><span class="en">↑ +26.9% vs 2021</span></td><td><span class="vi"><b>EVFTA 0%</b> + GMP EU được công nhận lẫn nhau</span><span class="cn"><b>EVFTA 零关税</b> + 欧盟 GMP 互认</span><span class="en"><b>EVFTA 0%</b> + mutual EU GMP recognition</span></td></tr>
+        <tr><td class="ctr">4</td><td><b>Belgium</b></td><td class="num">41.55</td><td class="num">7.0%</td><td><span class="vi">Trung chuyển qua Antwerp</span><span class="cn">经安特卫普中转</span><span class="en">Transit via Antwerp</span></td><td><span class="vi">EVFTA 0%; cửa ngõ vào EU</span><span class="cn">EVFTA 零关税；欧盟门户</span><span class="en">EVFTA 0%; EU gateway</span></td></tr>
+        <tr><td class="ctr">5</td><td><b>France</b></td><td class="num">23.79</td><td class="num">4.0%</td><td><span class="vi">↑ +31,5% so với 2021</span><span class="cn">↑ 较 2021 年 +31.5%</span><span class="en">↑ +31.5% vs 2021</span></td><td><span class="vi">EVFTA 0%; thị trường khó tính về hồ sơ pháp lý</span><span class="cn">EVFTA 零关税；法规要求严格</span><span class="en">EVFTA 0%; strict on dossiers</span></td></tr>
+        <tr><td class="ctr">6</td><td><b>China</b></td><td class="num">23.62</td><td class="num">4.0%</td><td><span class="vi">Tăng nhờ thuốc Generic nội địa hóa</span><span class="cn">本地化仿制药带动增长</span><span class="en">Growth from localised generics</span></td><td><span class="vi">ACFTA/RCEP; nhưng cạnh tranh giá cực cao</span><span class="cn">ACFTA/RCEP；但价格竞争极强</span><span class="en">ACFTA/RCEP; but extreme price competition</span></td></tr>
+        <tr><td class="ctr">7</td><td><b>Italy</b></td><td class="num">21.66</td><td class="num">3.6%</td><td><span class="vi">↑ +23,0% so với 2021</span><span class="cn">↑ 较 2021 年 +23.0%</span><span class="en">↑ +23.0% vs 2021</span></td><td><span class="vi">EVFTA 0%; đối thủ trực tiếp ở Generic</span><span class="cn">EVFTA 零关税；仿制药直接对手</span><span class="en">EVFTA 0%; direct generics rival</span></td></tr>
+        <tr><td class="ctr">8</td><td><b>United Kingdom</b></td><td class="num">20.52</td><td class="num">3.5%</td><td><span class="vi">↑ +37,9% so với 2021 — tăng nhanh nhất</span><span class="cn">↑ 较 2021 年 +37.9% — 增幅最快</span><span class="en">↑ +37.9% vs 2021 — fastest riser</span></td><td><span class="vi">UKVFTA 0%; cơ hội cho Generic &amp; TPCN</span><span class="cn">UKVFTA 零关税；仿制药与保健品机会</span><span class="en">UKVFTA 0%; opportunity for generics &amp; supplements</span></td></tr>
+        <tr><td class="ctr">9</td><td><b>Spain</b></td><td class="num">20.11</td><td class="num">3.4%</td><td><span class="vi">↑ +62,9% so với 2021 — tăng mạnh nhất</span><span class="cn">↑ 较 2021 年 +62.9% — 增幅最大</span><span class="en">↑ +62.9% vs 2021 — biggest riser</span></td><td><span class="vi">EVFTA 0%; thị trường mở nhất cho nhà cung cấp mới</span><span class="cn">EVFTA 零关税；对新供应商最开放</span><span class="en">EVFTA 0%; most open to new suppliers</span></td></tr>
+        <tr><td class="ctr">10</td><td><b>Japan</b></td><td class="num">15.72</td><td class="num">2.6%</td><td><span class="vi">↓ -15,7% so với 2021</span><span class="cn">↓ 较 2021 年 -15.7%</span><span class="en">↓ -15.7% vs 2021</span></td><td><span class="vi"><b>CPTPP</b> + SAVIpharm đã có GMP Nhật Bản và 15 năm xuất khẩu</span><span class="cn"><b>CPTPP</b> + SAVIpharm 已具日本 GMP 与 15 年出口经验</span><span class="en"><b>CPTPP</b> + SAVIpharm already holds Japan GMP and 15 years of exports</span></td></tr>
+        <tr><td class="ctr">11</td><td><b>Ireland</b></td><td class="num">15.10</td><td class="num">2.5%</td><td><span class="vi">Hub sản xuất — chủ yếu tái xuất</span><span class="cn">生产基地 — 多为再出口</span><span class="en">Manufacturing hub — mostly re-export</span></td><td><span class="vi">EVFTA 0%; khó tiếp cận trực tiếp</span><span class="cn">EVFTA 零关税；直接进入较难</span><span class="en">EVFTA 0%; hard to access directly</span></td></tr>
+        <tr><td class="ctr">12</td><td><b>Netherlands</b></td><td class="num">11.87</td><td class="num">2.0%</td><td><span class="vi">Hub phân phối EU</span><span class="cn">欧盟分拨枢纽</span><span class="en">EU distribution hub</span></td><td><span class="vi">EVFTA 0%; đối tác logistics quan trọng</span><span class="cn">EVFTA 零关税；重要物流伙伴</span><span class="en">EVFTA 0%; key logistics partner</span></td></tr>
+        <tr><td class="ctr">13</td><td><b>Canada</b></td><td class="num">11.14</td><td class="num">1.9%</td><td><span class="vi">↑ +16,9% so với 2021</span><span class="cn">↑ 较 2021 年 +16.9%</span><span class="en">↑ +16.9% vs 2021</span></td><td><span class="vi"><b>CPTPP 0%</b>; thị trường ít cạnh tranh hơn US</span><span class="cn"><b>CPTPP 零关税</b>；竞争低于美国</span><span class="en"><b>CPTPP 0%</b>; less crowded than the US</span></td></tr>
+        <tr><td class="ctr">14</td><td><b>Slovenia</b></td><td class="num">10.15</td><td class="num">1.7%</td><td><span class="vi">Hub Generic — tái xuất</span><span class="cn">仿制药枢纽 — 再出口</span><span class="en">Generics hub — re-export</span></td><td><span class="vi">EVFTA 0%; mô hình tham chiếu</span><span class="cn">EVFTA 零关税；参照模式</span><span class="en">EVFTA 0%; reference model</span></td></tr>
+        <tr><td class="ctr">15</td><td><b>Poland</b></td><td class="num">9.62</td><td class="num">1.6%</td><td><span class="vi">Thị trường Generic giá thấp, tăng đều</span><span class="cn">低价仿制药市场，稳步增长</span><span class="en">Low-price generics market, steady growth</span></td><td><span class="vi">EVFTA 0%; cửa vào Đông Âu</span><span class="cn">EVFTA 零关税；中东欧门户</span><span class="en">EVFTA 0%; gateway to CEE</span></td></tr>
+        <tr style="background:#FFF9E3;"><td class="ctr">—</td><td><b>Vietnam (<span class="vi">nhập khẩu</span><span class="cn">进口</span><span class="en">imports</span>)</b></td><td class="num">4.30</td><td class="num">—</td><td><span class="vi">↓ -2,4% so với 2024</span><span class="cn">↓ 较 2024 年 -2.4%</span><span class="en">↓ -2.4% vs 2024</span></td><td><span class="vi">EU chiếm 54,3% (US$2,33 tỷ); US 12%; Pháp 11,3%; Đức 9,3%</span><span class="cn">欧盟占 54.3%（23.3 亿美元）；美国 12%；法国 11.3%；德国 9.3%</span><span class="en">EU 54.3% (US$2.33bn); US 12%; France 11.3%; Germany 9.3%</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src-note">
+    <span class="vi">Nguồn: DataVault Insights/ITC — HS 3003 &amp; 3004 (thuốc thành phẩm), 2025: tổng NK thế giới US$594,1 tỷ (+10,9% YoY). Dòng Việt Nam: Cục Hải quan/VITIC (số liệu công bố 10/01/2026). Lưu ý: phạm vi HS khác Section 03 (HS 30 đầy đủ) nên giá trị không so sánh trực tiếp được.</span>
+    <span class="cn">来源：DataVault Insights/ITC — HS 3003 与 3004（成品药），2025 年全球进口 5,941 亿美元（同比 +10.9%）。越南行：海关/VITIC（2026 年 1 月 10 日公布）。注意：HS 范围与第 03 节（完整 HS 30）不同，数值不可直接比较。</span>
+    <span class="en">Sources: DataVault Insights/ITC — HS 3003 &amp; 3004 (finished medicines), 2025 global imports US$594.1bn (+10.9% YoY). Vietnam row: Customs/VITIC (released 10 Jan 2026). Note: HS scope differs from Section 03 (full HS 30); values are not directly comparable.</span>
+  </p>
+
+  <div class="highlight">
+    <span class="vi"><strong>Ba cửa vào nên ưu tiên cho SAVIpharm:</strong> ① <b>EU (EVFTA 0%)</b> — Tây Ban Nha (+62,9%) và Anh (+37,9%) là hai thị trường tăng nhanh nhất, cởi mở nhất với nhà cung cấp mới; ② <b>Nhật Bản (CPTPP)</b> — nơi SAVIpharm đã có GMP và lịch sử xuất khẩu từ 2011, rào cản gia nhập với đối thủ Việt khác gần như tuyệt đối; ③ <b>Canada (CPTPP 0%)</b> — thị trường US$11,1 tỷ nhưng ít nhà cung cấp Việt hiện diện.</span>
+    <span class="cn"><strong>建议 SAVIpharm 优先的三个入口：</strong>① <b>欧盟（EVFTA 零关税）</b> — 西班牙（+62.9%）与英国（+37.9%）增速最快、对新供应商最开放；② <b>日本（CPTPP）</b> — SAVIpharm 已具 GMP 与自 2011 年起的出口历史，对其他越南对手几乎形成绝对壁垒；③ <b>加拿大（CPTPP 零关税）</b> — 111 亿美元市场，越南供应商几乎缺席。</span>
+    <span class="en"><strong>Three priority entry points for SAVIpharm:</strong> ① <b>EU (EVFTA 0%)</b> — Spain (+62.9%) and the UK (+37.9%) are the fastest-growing and most open to new suppliers; ② <b>Japan (CPTPP)</b> — where SAVIpharm already has GMP and an export track record since 2011, an almost absolute barrier against other Vietnamese rivals; ③ <b>Canada (CPTPP 0%)</b> — an US$11.1bn market with almost no Vietnamese supplier presence.</span>
+  </div>
+</section>
+
+<!-- ================= 05 ================= -->
+<section class="card" id="s05">
+  <div class="sec-head">
+    <div class="sec-num">05</div>
+    <h2 class="sec-title">
+      <span class="vi">Lợi Thế Của Nhà Cung Cấp Việt Nam
+        <small>Vị thế ngành, chi phí, năng lực chứng nhận và ưu đãi thương mại</small>
+      </span>
+      <span class="cn">越南供应商的优势
+        <small>行业地位、成本、认证能力与贸易优惠</small>
+      </span>
+      <span class="en">Advantages of Vietnamese Suppliers
+        <small>Industry position, cost, certification capability and trade preferences</small>
+      </span>
+    </h2>
+  </div>
+
+  <p class="sec-lead blk-vi">Ngành dược Việt Nam đã chuyển mình rõ rệt trong 10 năm qua: từ 158 nhà máy GMP-WHO (2015) lên 243 nhà máy (2025), trong đó 29 nhà máy đạt GMP-EU/PIC-S. SAVIpharm nằm trong nhóm rất nhỏ doanh nghiệp nội địa đạt cả GMP Nhật Bản và GMP Châu Âu — lợi thế mà ngay cả nhiều nhà sản xuất Ấn Độ trên sàn cũng không có.</p>
+  <p class="sec-lead blk-cn">过去十年越南医药行业明显升级：GMP-WHO 工厂由 2015 年的 158 家增至 2025 年的 243 家，其中 29 家达到 GMP-EU/PIC-S。SAVIpharm 属于极少数同时取得日本 GMP 与欧盟 GMP 的本土企业——这一优势即便平台上许多印度厂商也不具备。</p>
+  <p class="sec-lead blk-en">Vietnam's pharmaceutical industry has transformed over the past decade: from 158 GMP-WHO plants (2015) to 243 (2025), of which 29 hold GMP-EU/PIC-S. SAVIpharm belongs to the very small group of domestic firms holding both Japan GMP and EU GMP — an edge even many Indian manufacturers on the platform lack.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="val">US$312<span style="font-size:14px;">M</span></div>
+      <div class="lbl"><span class="vi">Kim ngạch xuất khẩu dược phẩm VN 2025 — thứ 4 Đông Nam Á, 67 doanh nghiệp</span><span class="cn">2025 年越南医药出口额 — 东南亚第 4，67 家企业</span><span class="en">VN pharma exports 2025 — 4th in SE Asia, 67 firms</span></div>
+      <span class="chg neu">75% <span class="vi">từ khối FDI</span><span class="cn">来自外资</span><span class="en">from FDI</span></span></div>
+    <div class="stat green"><div class="val">243</div>
+      <div class="lbl"><span class="vi">Nhà máy đạt GMP-WHO; trong đó 29 nhà máy GMP-EU / PIC-S</span><span class="cn">GMP-WHO 工厂；其中 29 家 GMP-EU / PIC-S</span><span class="en">GMP-WHO plants; 29 hold GMP-EU / PIC-S</span></div>
+      <span class="chg up">158 → 243 (2015–2025)</span></div>
+    <div class="stat orange"><div class="val">60% / 46%</div>
+      <div class="lbl"><span class="vi">Tỉ lệ sản xuất nội địa đáp ứng nhu cầu (theo số lượng / theo giá trị)</span><span class="cn">国产满足需求比例（按数量 / 按金额）</span><span class="en">Domestic production coverage (by volume / by value)</span></div>
+      <span class="chg neu"><span class="vi">Dư địa thay thế nhập khẩu còn lớn</span><span class="cn">进口替代空间仍大</span><span class="en">Large import-substitution headroom</span></span></div>
+    <div class="stat gold"><div class="val">US$8.8<span style="font-size:14px;">B</span></div>
+      <div class="lbl"><span class="vi">Quy mô thị trường dược phẩm VN 2026 (US$8 tỷ năm 2025)</span><span class="cn">2026 年越南医药市场规模（2025 年为 80 亿美元）</span><span class="en">VN pharma market size 2026 (US$8bn in 2025)</span></div>
+      <span class="chg up">+10% <span class="vi">YoY</span><span class="cn">同比</span><span class="en">YoY</span></span></div>
+  </div>
+
+  <div class="chart-box">
+    <div class="ttl"><span class="vi">So sánh năng lực cạnh tranh: Việt Nam vs Ấn Độ vs Trung Quốc (thang 1–10)</span><span class="cn">竞争力对比：越南 vs 印度 vs 中国（1–10 分）</span><span class="en">Competitiveness comparison: Vietnam vs India vs China (1–10 scale)</span></div>
+    <div class="sub"><span class="vi">Điểm số do AM đánh giá dựa trên dữ liệu chứng nhận, chi phí và quan sát gian hàng trên Alibaba.com</span><span class="cn">评分为 AM 依据认证数据、成本与 Alibaba.com 店铺观察给出</span><span class="en">Scores assessed by the AM from certification data, cost and Alibaba.com storefront observation</span></div>
+    <div class="canvas-holder tall"><canvas id="ch05_radar"></canvas></div>
+  </div>
+
+  <h3 class="sub"><span class="vi">Bảng so sánh 5 quốc gia theo 9 tiêu chí</span><span class="cn">五国九项指标对比</span><span class="en">Five-country comparison across nine criteria</span></h3>
+  <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th><span class="vi">Tiêu chí</span><span class="cn">指标</span><span class="en">Criterion</span></th>
+          <th><span class="vi">Việt Nam</span><span class="cn">越南</span><span class="en">Vietnam</span></th><th>India</th><th>China</th><th>Slovenia</th><th>Germany</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="vi">Chi phí nhân công sản xuất</span><span class="cn">生产人工成本</span><span class="en">Manufacturing labour cost</span></td>
+          <td><b style="color:#2E8B57;"><span class="vi">Thấp</span><span class="cn">低</span><span class="en">Low</span></b></td>
+          <td><span class="vi">Thấp</span><span class="cn">低</span><span class="en">Low</span></td>
+          <td><span class="vi">Trung bình</span><span class="cn">中</span><span class="en">Medium</span></td>
+          <td><span class="vi">Cao</span><span class="cn">高</span><span class="en">High</span></td>
+          <td><span class="vi">Rất cao</span><span class="cn">很高</span><span class="en">Very high</span></td></tr>
+        <tr><td><span class="vi">Chứng nhận GMP EU / PIC-S</span><span class="cn">EU GMP / PIC-S 认证</span><span class="en">EU GMP / PIC-S certification</span></td>
+          <td><span class="vi">29 nhà máy — <b>SAVIpharm có</b></span><span class="cn">29 家 — <b>SAVIpharm 已具备</b></span><span class="en">29 plants — <b>SAVIpharm holds it</b></span></td>
+          <td><span class="vi">Nhiều nhưng tập trung ở doanh nghiệp lớn</span><span class="cn">较多但集中于大企业</span><span class="en">Many but concentrated in large firms</span></td>
+          <td><span class="vi">Phổ biến</span><span class="cn">普遍</span><span class="en">Widespread</span></td>
+          <td><span class="vi">Toàn bộ</span><span class="cn">全部</span><span class="en">Universal</span></td>
+          <td><span class="vi">Toàn bộ</span><span class="cn">全部</span><span class="en">Universal</span></td></tr>
+        <tr><td><span class="vi">Tự chủ nguyên liệu (API)</span><span class="cn">原料药自给</span><span class="en">API self-sufficiency</span></td>
+          <td><span class="vi">~10% — phụ thuộc nhập khẩu</span><span class="cn">约 10% — 依赖进口</span><span class="en">~10% — import dependent</span></td>
+          <td><b style="color:#2E8B57;"><span class="vi">Cao (90%+)</span><span class="cn">高（90%+）</span><span class="en">High (90%+)</span></b></td>
+          <td><b style="color:#2E8B57;"><span class="vi">Rất cao — nhà cung cấp API số 1</span><span class="cn">很高 — 全球第一 API 供应国</span><span class="en">Very high — No.1 API supplier</span></b></td>
+          <td><span class="vi">Trung bình</span><span class="cn">中</span><span class="en">Medium</span></td>
+          <td><span class="vi">Trung bình</span><span class="cn">中</span><span class="en">Medium</span></td></tr>
+        <tr><td><span class="vi">Ưu đãi FTA với EU</span><span class="cn">对欧盟 FTA 优惠</span><span class="en">FTA preference with EU</span></td>
+          <td><b style="color:#2E8B57;"><span class="vi">EVFTA — 0%</span><span class="cn">EVFTA — 零关税</span><span class="en">EVFTA — 0%</span></b></td>
+          <td><span class="vi">Không có</span><span class="cn">无</span><span class="en">None</span></td>
+          <td><span class="vi">Không có</span><span class="cn">无</span><span class="en">None</span></td>
+          <td><span class="vi">Thành viên EU</span><span class="cn">欧盟成员</span><span class="en">EU member</span></td>
+          <td><span class="vi">Thành viên EU</span><span class="cn">欧盟成员</span><span class="en">EU member</span></td></tr>
+        <tr><td><span class="vi">Ưu đãi FTA với Nhật Bản</span><span class="cn">对日本 FTA 优惠</span><span class="en">FTA preference with Japan</span></td>
+          <td><b style="color:#2E8B57;"><span class="vi">CPTPP — ưu đãi</span><span class="cn">CPTPP — 优惠</span><span class="en">CPTPP — preferential</span></b></td>
+          <td><span class="vi">Có (RCEP)</span><span class="cn">有（RCEP）</span><span class="en">Yes (RCEP)</span></td>
+          <td><span class="vi">Có (RCEP)</span><span class="cn">有（RCEP）</span><span class="en">Yes (RCEP)</span></td>
+          <td><span class="vi">Không</span><span class="cn">无</span><span class="en">None</span></td>
+          <td><span class="vi">Không</span><span class="cn">无</span><span class="en">None</span></td></tr>
+        <tr><td><span class="vi">Thời gian giao hàng đi EU</span><span class="cn">至欧盟运输时效</span><span class="en">Lead time to EU</span></td>
+          <td><span class="vi">~28–35 ngày (biển)</span><span class="cn">约 28–35 天（海运）</span><span class="en">~28–35 days (sea)</span></td>
+          <td><span class="vi">~25–32 ngày</span><span class="cn">约 25–32 天</span><span class="en">~25–32 days</span></td>
+          <td><span class="vi">~30–38 ngày</span><span class="cn">约 30–38 天</span><span class="en">~30–38 days</span></td>
+          <td><span class="vi">1–3 ngày</span><span class="cn">1–3 天</span><span class="en">1–3 days</span></td>
+          <td><span class="vi">1–3 ngày</span><span class="cn">1–3 天</span><span class="en">1–3 days</span></td></tr>
+        <tr><td><span class="vi">Linh hoạt MOQ</span><span class="cn">MOQ 灵活性</span><span class="en">MOQ flexibility</span></td>
+          <td><b style="color:#2E8B57;"><span class="vi">Cao — nhận đơn 1.000 đơn vị</span><span class="cn">高 — 可接 1,000 件订单</span><span class="en">High — accepts 1,000 units</span></b></td>
+          <td><span class="vi">Trung bình</span><span class="cn">中</span><span class="en">Medium</span></td>
+          <td><span class="vi">Thấp — MOQ lớn</span><span class="cn">低 — MOQ 高</span><span class="en">Low — high MOQ</span></td>
+          <td><span class="vi">Thấp</span><span class="cn">低</span><span class="en">Low</span></td>
+          <td><span class="vi">Rất thấp</span><span class="cn">很低</span><span class="en">Very low</span></td></tr>
+        <tr><td><span class="vi">Chi phí chứng nhận &amp; hồ sơ đăng ký</span><span class="cn">认证与注册成本</span><span class="en">Certification &amp; registration cost</span></td>
+          <td><span class="vi">Trung bình — 114,5 ngày xử lý trung bình trong nước</span><span class="cn">中 — 国内平均 114.5 天</span><span class="en">Medium — 114.5 days average domestically</span></td>
+          <td><span class="vi">Thấp</span><span class="cn">低</span><span class="en">Low</span></td>
+          <td><span class="vi">Thấp</span><span class="cn">低</span><span class="en">Low</span></td>
+          <td><span class="vi">Cao</span><span class="cn">高</span><span class="en">High</span></td>
+          <td><span class="vi">Rất cao</span><span class="cn">很高</span><span class="en">Very high</span></td></tr>
+        <tr><td><span class="vi">Uy tín thương hiệu quốc gia trong ngành dược</span><span class="cn">医药国家品牌声誉</span><span class="en">National pharma brand reputation</span></td>
+          <td><span class="vi">Thấp–trung bình (đang xây)</span><span class="cn">低–中（建设中）</span><span class="en">Low–medium (building)</span></td>
+          <td><b style="color:#2E8B57;"><span class="vi">Rất cao — "nhà thuốc thế giới"</span><span class="cn">很高 — "世界药房"</span><span class="en">Very high — "pharmacy of the world"</span></b></td>
+          <td><span class="vi">Trung bình — mạnh về API, yếu về thành phẩm branded</span><span class="cn">中 — API 强、品牌制剂弱</span><span class="en">Medium — strong APIs, weak branded</span></td>
+          <td><span class="vi">Trung bình — mạnh ở Generic EU</span><span class="cn">中 — 欧盟仿制药强</span><span class="en">Medium — strong in EU generics</span></td>
+          <td><b style="color:#2E8B57;"><span class="vi">Rất cao</span><span class="cn">很高</span><span class="en">Very high</span></b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src-note">
+    <span class="vi">Nguồn: Cục Quản lý Dược — Bộ Y tế (12/2025); Cục Hải quan/VITAC; đánh giá định tính của AM. Số liệu lead-time là ước tính logistics thông thường, chưa gồm thông quan.</span>
+    <span class="cn">来源：越南卫生部药品管理局（2025/12）；海关/VITAC；AM 定性评估。运输时效为常规物流估算，不含清关。</span>
+    <span class="en">Sources: Vietnam Drug Administration — MoH (Dec 2025); Customs/VITAC; AM qualitative assessment. Lead times are standard logistics estimates excluding customs clearance.</span>
+  </p>
+
+  <div class="insight">
+    <span class="vi"><strong>Kết luận lợi thế tổng hợp:</strong> Việt Nam không thắng ở quy mô hay giá nguyên liệu, nhưng thắng ở <b>tổ hợp "chi phí thấp + GMP EU/Nhật + FTA 0% + MOQ linh hoạt"</b>. Đây chính là tổ hợp mà nhà phân phối tầm trung ở EU, Canada và Nhật tìm kiếm khi muốn đa dạng hóa nguồn cung khỏi Ấn Độ và Trung Quốc — phân khúc ít bị cạnh tranh nhất trên Alibaba.com hiện nay.</span>
+    <span class="cn"><strong>综合优势结论：</strong>越南不在规模或原料价格上取胜，而胜在<b>"低成本 + 欧盟/日本 GMP + 零关税 FTA + MOQ 灵活"的组合</b>。这正是欧盟、加拿大与日本中型经销商在寻求摆脱印度与中国单一来源时所需——也是当前 Alibaba.com 上竞争最少的细分。</span>
+    <span class="en"><strong>Combined advantage verdict:</strong> Vietnam does not win on scale or API price, but wins on the <b>combination of low cost + EU/Japan GMP + 0% FTA + flexible MOQ</b>. That is exactly what mid-sized distributors in the EU, Canada and Japan seek when diversifying away from India and China — the least contested segment on Alibaba.com today.</span>
+  </div>
+</section>
+
+<!-- ================= 06 ================= -->
+<section class="card" id="s06">
+  <div class="sec-head">
+    <div class="sec-num">06</div>
+    <h2 class="sec-title">
+      <span class="vi">Phân Tích Điểm Mạnh &amp; Năng Lực Cạnh Tranh
+        <small>Điểm mạnh cần khai thác và điểm yếu cần xử lý trước khi đẩy mạnh kênh quốc tế</small>
+      </span>
+      <span class="cn">优势与竞争能力分析
+        <small>需要放大的优势，以及拓展国际渠道前必须解决的短板</small>
+      </span>
+      <span class="en">Strengths &amp; Competitive Capability
+        <small>Strengths to exploit and gaps to close before scaling international channels</small>
+      </span>
+    </h2>
+  </div>
+
+  <div class="chart-box">
+    <div class="ttl"><span class="vi">Mức độ ảnh hưởng của các thách thức tới khả năng chốt đơn quốc tế (thang 1–10)</span><span class="cn">各项短板对国际订单成交的影响程度（1–10 分）</span><span class="en">Impact of each gap on winning international orders (1–10 scale)</span></div>
+    <div class="canvas-holder tall"><canvas id="ch06_gap"></canvas></div>
+  </div>
+
+  <h3 class="sub"><span class="vi">Điểm mạnh &amp; lợi ích cho người mua</span><span class="cn">优势与对买家的价值</span><span class="en">Strengths and buyer benefits</span></h3>
+  <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th><span class="vi">Điểm mạnh</span><span class="cn">优势</span><span class="en">Strength</span></th>
+          <th><span class="vi">Chi tiết</span><span class="cn">细节</span><span class="en">Detail</span></th>
+          <th><span class="vi">Lợi ích cho buyer</span><span class="cn">对买家的利益</span><span class="en">Benefit to buyer</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b><span class="vi">Song chứng nhận GMP Nhật + EU</span><span class="cn">日本 + 欧盟双 GMP</span><span class="en">Dual Japan + EU GMP</span></b></td>
+          <td><span class="vi">GMP Nhật (PMDA) cấp 2010 &amp; 2017; GMP Châu Âu cấp 11/2019 — doanh nghiệp dược đầu tiên của VN đạt cả hai</span><span class="cn">日本 GMP（PMDA）2010 与 2017 年；欧盟 GMP 于 2019/11 — 越南首家同时取得两项的企业</span><span class="en">Japan GMP (PMDA) in 2010 &amp; 2017; EU GMP in Nov 2019 — first VN pharma firm to hold both</span></td>
+          <td><span class="vi">Rút ngắn 6–12 tháng thẩm định; mở khóa đấu thầu bệnh viện tại EU/Nhật</span><span class="cn">缩短 6–12 个月审厂；解锁欧盟/日本医院招标</span><span class="en">Cuts 6–12 months of audit; unlocks EU/Japan hospital tenders</span></td>
+        </tr>
+        <tr>
+          <td><b><span class="vi">Danh mục 12 nhóm điều trị, 300+ số đăng ký</span><span class="cn">12 个治疗领域、300+ 注册号</span><span class="en">12 therapeutic groups, 300+ registrations</span></b></td>
+          <td><span class="vi">Tim mạch (19 SP), tiểu đường (6), hạ lipid (9), kháng sinh–kháng virus (11), tiêu hóa–gan mật (18)…</span><span class="cn">心血管（19）、糖尿病（6）、降脂（9）、抗感染（11）、消化肝胆（18）…</span><span class="en">Cardiovascular (19), diabetes (6), lipid-lowering (9), anti-infective (11), GI–hepatic (18)…</span></td>
+          <td><span class="vi">Một đầu mối mua được nhiều nhóm hàng — giảm chi phí quản lý nhà cung cấp</span><span class="cn">一个供应源覆盖多品类 — 降低供应商管理成本</span><span class="en">One source across categories — lower supplier management cost</span></td>
+        </tr>
+        <tr>
+          <td><b><span class="vi">Công nghệ pellet / vi hạt &amp; thuốc phóng thích kiểm soát</span><span class="cn">微丸/微粒与控释技术</span><span class="en">Pellet / micro-particle &amp; controlled-release technology</span></b></td>
+          <td><span class="vi">Trung tâm R&amp;D công nghệ cao ~200 tỷ đồng, thiết bị nhập từ G7; đã nghiên cứu 4 thuốc đặc trị từ vi hạt tự phát triển</span><span class="cn">高科技研发中心约 2,000 亿越盾，设备来自 G7；已研发 4 款自有微丸特色药</span><span class="en">High-tech R&amp;D centre ~VND 200bn, G7-sourced equipment; four specialty drugs developed from in-house pellets</span></td>
+          <td><span class="vi">Tiếp cận được phân khúc giá trị cao thay vì chỉ Generic phổ thông</span><span class="cn">可进入高价值细分，而非仅普通仿制药</span><span class="en">Access to higher-value segments beyond commodity generics</span></td>
+        </tr>
+        <tr>
+          <td><b><span class="vi">Kinh nghiệm xuất khẩu Nhật từ 2011</span><span class="cn">自 2011 年出口日本</span><span class="en">Japan export experience since 2011</span></b></td>
+          <td><span class="vi">Doanh nghiệp VN đầu tiên xuất khẩu dược phẩm sang Nhật; đã mở rộng sang Malaysia, Campuchia, Lào</span><span class="cn">越南首家对日出口药品的企业；已拓展至马来西亚、柬埔寨、老挝</span><span class="en">First VN firm to export pharmaceuticals to Japan; expanded to Malaysia, Cambodia, Laos</span></td>
+          <td><span class="vi">Bằng chứng năng lực thực thi — giảm rủi ro trong mắt buyer lần đầu</span><span class="cn">执行力实证 — 降低新买家风险顾虑</span><span class="en">Proof of execution — lowers perceived risk for first-time buyers</span></td>
+        </tr>
+        <tr>
+          <td><b><span class="vi">Năng lực sản xuất theo hợp đồng đã được kiểm chứng</span><span class="cn">已验证的代工能力</span><span class="en">Proven contract manufacturing</span></b></td>
+          <td><span class="vi">Từng ký hợp đồng sản xuất &amp; cung ứng với GSK (2010); nhà máy OSD quản lý bằng SCADA</span><span class="cn">2010 年与 GSK 签订生产供应合同；OSD 工厂采用 SCADA 管理</span><span class="en">Signed a manufacturing &amp; supply contract with GSK (2010); SCADA-managed OSD plant</span></td>
+          <td><span class="vi">Có thể nhận OEM/nhãn riêng — mô hình buyer quốc tế ưa chuộng nhất</span><span class="cn">可承接 OEM/贴牌 — 国际买家最偏好的模式</span><span class="en">Can take OEM/private label — the model international buyers prefer most</span></td>
+        </tr>
+        <tr>
+          <td><b><span class="vi">Hệ thống phân phối nội địa 5 trung tâm</span><span class="cn">5 个国内配送中心</span><span class="en">Five domestic distribution centres</span></b></td>
+          <td><span class="vi">1 trung tâm phân phối TP.HCM + 4 trung tâm cung ứng vùng (Bắc, Trung, Đông Bắc–Sài Gòn, Tây); phần mềm WMS/DMS/TMS</span><span class="cn">胡志明市 1 个配送中心 + 4 个区域供应中心；WMS/DMS/TMS 系统</span><span class="en">1 HCMC distribution centre + 4 regional supply centres; WMS/DMS/TMS systems</span></td>
+          <td><span class="vi">Có thể làm luôn vai trò nhà phân phối cho đối tác nước ngoài vào VN</span><span class="cn">可为进入越南的外国伙伴承担分销角色</span><span class="en">Can act as distributor for foreign partners entering Vietnam</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub"><span class="vi">Điểm cần cải thiện &amp; giải pháp đề xuất</span><span class="cn">待改进项与建议方案</span><span class="en">Gaps to close and proposed remedies</span></h3>
+  <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th><span class="vi">Thách thức</span><span class="cn">短板</span><span class="en">Challenge</span></th>
+          <th><span class="vi">Hiện trạng</span><span class="cn">现状</span><span class="en">Current state</span></th>
+          <th><span class="vi">Giải pháp đề xuất</span><span class="cn">建议方案</span><span class="en">Proposed remedy</span></th>
+          <th><span class="vi">Ưu tiên</span><span class="cn">优先级</span><span class="en">Priority</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="vi">Chưa có hiện diện số trên Alibaba.com</span><span class="cn">在 Alibaba.com 上尚无数字化存在</span><span class="en">No digital presence on Alibaba.com</span></td>
+          <td><span class="vi">Không tìm thấy gian hàng SAVIpharm khi khảo sát sàn; toàn bộ nhận diện quốc tế đang nằm ở website riêng và CPhI-online</span><span class="cn">平台调研未发现 SAVIpharm 店铺；国际曝光主要在自有网站与 CPhI-online</span><span class="en">No SAVIpharm storefront found in platform survey; international visibility sits on its own website and CPhI-online</span></td>
+          <td><span class="vi">Mở gian hàng Verified + 30 SKU nòng cốt trong 60 ngày</span><span class="cn">60 天内开通 Verified 店铺并上架 30 个核心 SKU</span><span class="en">Launch a Verified storefront with 30 core SKUs within 60 days</span></td>
+          <td><b style="color:#C0392B;">P1</b></td>
+        </tr>
+        <tr>
+          <td><span class="vi">Hồ sơ năng lực chưa được "sản phẩm hóa" cho buyer quốc tế</span><span class="cn">能力档案未按国际买家需求"产品化"</span><span class="en">Capability dossier not packaged for international buyers</span></td>
+          <td><span class="vi">Thông tin GMP, số đăng ký, năng lực nhà máy nằm rải rác bằng tiếng Việt</span><span class="cn">GMP、注册号、产能信息分散且为越南语</span><span class="en">GMP, registrations and plant capability scattered across Vietnamese-language pages</span></td>
+          <td><span class="vi">Bộ hồ sơ 8 trang tiếng Anh: GMP cert, COPP, danh mục 30 SKU, capacity, stability data</span><span class="cn">8 页英文档案：GMP 证书、COPP、30 个 SKU 目录、产能、稳定性数据</span><span class="en">Eight-page English pack: GMP certs, COPP, 30-SKU list, capacity, stability data</span></td>
+          <td><b style="color:#C0392B;">P1</b></td>
+        </tr>
+        <tr>
+          <td><span class="vi">Phụ thuộc nguyên liệu nhập khẩu ~90%</span><span class="cn">原料约 90% 依赖进口</span><span class="en">~90% API import dependence</span></td>
+          <td><span class="vi">Biến động giá API và tỉ giá ảnh hưởng trực tiếp biên lợi nhuận khi báo giá dài hạn</span><span class="cn">API 价格与汇率波动直接影响长周期报价利润</span><span class="en">API and FX swings hit margins on long-validity quotes</span></td>
+          <td><span class="vi">Chính sách giá hiệu lực 30 ngày + điều khoản điều chỉnh nguyên liệu; đàm phán khung 12 tháng với 2–3 nhà cung cấp API</span><span class="cn">报价有效期 30 天 + 原料调价条款；与 2–3 家 API 供应商签订 12 个月框架</span><span class="en">30-day quote validity + API adjustment clause; 12-month framework with 2–3 API suppliers</span></td>
+          <td>P2</td>
+        </tr>
+        <tr>
+          <td><span class="vi">Chi phí chuyển đổi dây chuyền cao với đơn nhỏ</span><span class="cn">小批量换线成本高</span><span class="en">High changeover cost on small orders</span></td>
+          <td><span class="vi">Dây chuyền OSD tối ưu cho lô lớn; buyer quốc tế lại đặt 1.000–50.000 đơn vị</span><span class="cn">OSD 线针对大批量优化；国际买家却只订 1,000–50,000 件</span><span class="en">OSD lines optimised for large batches; international buyers order 1,000–50,000 units</span></td>
+          <td><span class="vi">Chọn 5 SKU "nhóm gom lô" để chạy tồn kho bán trước; các SKU khác đặt MOQ theo lô sản xuất</span><span class="cn">选择 5 个"集批"SKU 预先备货；其他 SKU 按生产批设定 MOQ</span><span class="en">Pick 5 batch-pooling SKUs for pre-stocking; set MOQ by production batch for the rest</span></td>
+          <td>P2</td>
+        </tr>
+        <tr>
+          <td><span class="vi">Thiếu đội ngũ vận hành kênh online</span><span class="cn">缺少线上渠道运营团队</span><span class="en">No online-channel operations team</span></td>
+          <td><span class="vi">Đội ngũ hiện tập trung vào thị trường nội địa và đấu thầu bệnh viện</span><span class="cn">团队重心在国内市场与医院招标</span><span class="en">Team focused on domestic market and hospital tenders</span></td>
+          <td><span class="vi">1 Key Account Executive + 1 chuyên viên nội dung kỹ thuật, KPI theo RFQ và tỉ lệ phản hồi &lt;2h</span><span class="cn">1 名客户经理 + 1 名技术内容专员，KPI 按 RFQ 与 &lt;2 小时响应率考核</span><span class="en">1 Key Account Executive + 1 technical content specialist, KPI on RFQ and &lt;2h response rate</span></td>
+          <td>P3</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= 07 ================= -->
+<section class="card" id="s07">
+  <div class="sec-head">
+    <div class="sec-num">07</div>
+    <h2 class="sec-title">
+      <span class="vi">Nhà Cung Cấp Tiêu Biểu Trên Alibaba.com
+        <small>10 nhà cung cấp Việt Nam · 5 Trung Quốc · 5 quốc gia khác — đã kiểm tra trang thực tế</small>
+      </span>
+      <span class="cn">Alibaba.com 代表供应商
+        <small>10 家越南 · 5 家中国 · 5 家其他国家 — 均经实际页面核查</small>
+      </span>
+      <span class="en">Representative Suppliers on Alibaba.com
+        <small>10 Vietnamese · 5 Chinese · 5 other countries — pages actually verified</small>
+      </span>
+    </h2>
+  </div>
+
+  <p class="sec-lead blk-vi">Khảo sát được thực hiện trực tiếp trên Alibaba.com bằng bộ lọc quốc gia nhà cung cấp. Mỗi gian hàng dưới đây đã được mở thực tế; cột "Doanh thu" lấy từ trường <i>Total Annual Revenue</i> trên Company Profile. Điểm đáng chú ý: <b>không có nhà cung cấp Việt Nam nào trong ngành dược thành phẩm đạt chuẩn GMP EU</b> lộ diện trên sàn — SAVIpharm sẽ là người đầu tiên nếu tham gia.</p>
+  <p class="sec-lead blk-cn">调研直接使用 Alibaba.com 的供应商国家筛选完成，以下每家店铺均已实际打开；"营收"一栏取自 Company Profile 的 <i>Total Annual Revenue</i>。值得注意：<b>平台上没有任何越南成品药供应商展示欧盟 GMP</b>——若 SAVIpharm 入驻，将成为第一家。</p>
+  <p class="sec-lead blk-en">The survey was run directly on Alibaba.com using the supplier-country filter. Every storefront below was actually opened; the revenue column comes from <i>Total Annual Revenue</i> on the Company Profile. Notably, <b>no Vietnamese finished-pharma supplier on the platform displays EU GMP</b> — SAVIpharm would be the first.</p>
+
+  <div class="chart-box">
+    <div class="ttl"><span class="vi">Phân bố quy mô doanh thu của 10 nhà cung cấp Việt Nam quan sát được</span><span class="cn">所观察 10 家越南供应商的营收规模分布</span><span class="en">Revenue-size distribution of the 10 observed Vietnamese suppliers</span></div>
+    <div class="canvas-holder short"><canvas id="ch07_rev"></canvas></div>
+  </div>
+
+  <h3 class="sub"><span class="vi">Nhóm 1 — Nhà cung cấp Việt Nam (10)</span><span class="cn">第一组 — 越南供应商（10 家）</span><span class="en">Group 1 — Vietnamese suppliers (10)</span></h3>
+  <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th><span class="vi">Công ty</span><span class="cn">公司</span><span class="en">Company</span></th>
+          <th><span class="vi">Khu vực</span><span class="cn">地区</span><span class="en">Location</span></th>
+          <th><span class="vi">Sản phẩm chính</span><span class="cn">主要产品</span><span class="en">Main products</span></th>
+          <th><span class="vi">Doanh thu ƯT</span><span class="cn">年营收</span><span class="en">Est. revenue</span></th>
+          <th><span class="vi">Năm thành lập</span><span class="cn">成立年份</span><span class="en">Year est.</span></th>
+          <th>Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="ctr">1</td><td>PQA Pharmaceutical JSC — Traditional Herbal Medicine</td><td>Ninh Binh</td>
+          <td><span class="vi">Nang thận, tiêu hóa, ngủ</span><span class="cn">补肾、消化、睡眠胶囊</span><span class="en">Kidney, digestion, sleep capsules</span></td>
+          <td class="num">US$1–2.5M*</td><td class="ctr">2011</td><td><a href="https://pqajsc.trustpass.alibaba.com/" target="_blank" rel="noopener">pqajsc</a></td></tr>
+        <tr><td class="ctr">2</td><td>Vietnam Kang Su Yuan Int'l Pharmaceutical Co.</td><td>HCMC</td>
+          <td><span class="vi">OEM viên nang, gummy, softgel</span><span class="cn">胶囊、软糖、软胶囊代工</span><span class="en">Capsule, gummy, softgel OEM</span></td>
+          <td class="num">US$5–10M*</td><td class="ctr">2025</td><td><a href="https://vn19068610022uytf.trustpass.alibaba.com/" target="_blank" rel="noopener">vn19068610022uytf</a></td></tr>
+        <tr><td class="ctr">3</td><td>Safatis Pharmaceutical JSC</td><td>Ha Noi</td>
+          <td><span class="vi">Dung dịch vệ sinh, dầu gội thảo dược, kem đánh răng</span><span class="cn">洗液、草本洗发水、牙膏</span><span class="en">Feminine wash, herbal shampoo, toothpaste</span></td>
+          <td class="num">US$1–2.5M*</td><td class="ctr">2017</td><td><a href="https://vn1566210597fldl.trustpass.alibaba.com/" target="_blank" rel="noopener">vn1566210597fldl</a></td></tr>
+        <tr><td class="ctr">4</td><td>Vietnam HDF Packaging Co., Ltd</td><td>HCMC</td>
+          <td><span class="vi">Nắp chống mở trẻ em, chai PET, hũ nhựa</span><span class="cn">防儿童开启盖、PET 瓶、塑罐</span><span class="en">Child-resistant caps, PET bottles, jars</span></td>
+          <td class="num">&lt; US$1M*</td><td class="ctr">2025</td><td><a href="https://vn19075303998ikdc.trustpass.alibaba.com/" target="_blank" rel="noopener">vn19075303998ikdc</a></td></tr>
+        <tr><td class="ctr">5</td><td>P H L Joint Stock Company</td><td>Tay Ninh</td>
+          <td><span class="vi">Bao bì nhựa dược &amp; mỹ phẩm</span><span class="cn">医药与化妆品塑料包装</span><span class="en">Pharma &amp; cosmetic plastic packaging</span></td>
+          <td class="num">US$2.5–5M*</td><td class="ctr">2011</td><td><a href="https://phlplastic.trustpass.alibaba.com/" target="_blank" rel="noopener">phlplastic</a></td></tr>
+        <tr><td class="ctr">6</td><td>HTX Sinh Duoc</td><td>Ninh Binh</td>
+          <td><span class="vi">Xà phòng, tinh dầu, muối ngâm chân</span><span class="cn">皂、精油、足浴盐</span><span class="en">Soap, essential oil, foot soak salt</span></td>
+          <td class="num">US$1–2.5M*</td><td class="ctr">2014</td><td><a href="https://htxsinhduoc.trustpass.alibaba.com/" target="_blank" rel="noopener">htxsinhduoc</a></td></tr>
+        <tr><td class="ctr">7</td><td>Xiantoption Instrument Co., Ltd</td><td>Can Tho</td>
+          <td><span class="vi">Thiết bị chưng cất, chiết xuất, sấy</span><span class="cn">蒸馏、提取、干燥设备</span><span class="en">Distillation, extraction, drying equipment</span></td>
+          <td class="num">&lt; US$1M*</td><td class="ctr">2012</td><td><a href="https://spraydryer.trustpass.alibaba.com/" target="_blank" rel="noopener">spraydryer</a></td></tr>
+        <tr><td class="ctr">8</td><td>Future Generation Company Limited (FGC)</td><td>Ha Noi</td>
+          <td><span class="vi">Trà túi lọc, trà hòa tan, trà thảo mộc</span><span class="cn">袋泡茶、速溶茶、草本茶</span><span class="en">Tea bags, instant tea, herbal tea</span></td>
+          <td class="num">&gt; US$100M*</td><td class="ctr">1996</td><td><a href="https://fgcvietnam.trustpass.alibaba.com/" target="_blank" rel="noopener">fgcvietnam</a></td></tr>
+        <tr><td class="ctr">9</td><td>Blue Lotus Exim Co., Ltd</td><td>HCMC</td>
+          <td><span class="vi">Thảo dược, tinh dầu (hồ sơ trống)</span><span class="cn">草本、精油（资料空缺）</span><span class="en">Herbal, essential oil (profile blank)</span></td>
+          <td class="num"><span class="vi">Đang cập nhật</span><span class="cn">待更新</span><span class="en">Updating</span></td><td class="ctr">n/a</td><td><a href="https://bluelotusfarm.trustpass.alibaba.com/" target="_blank" rel="noopener">bluelotusfarm</a></td></tr>
+        <tr><td class="ctr">10</td><td>Thuan Quan Aluminum Tube Mfg Co., Ltd</td><td>Tay Ninh</td>
+          <td><span class="vi">Ống nhôm dược phẩm (hồ sơ trống)</span><span class="cn">药用铝管（资料空缺）</span><span class="en">Pharma aluminium tubes (profile blank)</span></td>
+          <td class="num"><span class="vi">Đang cập nhật</span><span class="cn">待更新</span><span class="en">Updating</span></td><td class="ctr">n/a</td><td><a href="https://vn1576483752xyfs.trustpass.alibaba.com/" target="_blank" rel="noopener">vn1576483752xyfs</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub"><span class="vi">Nhóm 2 — Nhà cung cấp Trung Quốc (5)</span><span class="cn">第二组 — 中国供应商（5 家）</span><span class="en">Group 2 — Chinese suppliers (5)</span></h3>
+  <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th><span class="vi">Công ty</span><span class="cn">公司</span><span class="en">Company</span></th>
+          <th><span class="vi">Sản phẩm chính</span><span class="cn">主要产品</span><span class="en">Main products</span></th>
+          <th><span class="vi">Số năm trên sàn</span><span class="cn">平台年限</span><span class="en">Years on platform</span></th>
+          <th><span class="vi">Doanh thu ƯT</span><span class="cn">年营收</span><span class="en">Est. revenue</span></th>
+          <th>Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="ctr">1</td><td>Xinchang County No. 6 Capsule Factory (JPcaps)</td>
+          <td><span class="vi">Vỏ nang gelatin rỗng &amp; HPMC size 00–3</span><span class="cn">空心明胶与 HPMC 胶囊 00–3 号</span><span class="en">Empty gelatin &amp; HPMC capsules, sizes 00–3</span></td>
+          <td class="ctr">13</td><td class="num">US$100–200K<br><span class="mini">(online GD)</span></td><td><a href="https://jpcapsule.en.alibaba.com/" target="_blank" rel="noopener">jpcapsule</a></td></tr>
+        <tr><td class="ctr">2</td><td>Zhejiang Huanuo Medicine Packing Co., Ltd</td>
+          <td><span class="vi">Chai HDPE y tế 150ml có nắp CRC</span><span class="cn">150ml HDPE 药用瓶（CRC 盖）</span><span class="en">150ml HDPE medical bottles with CRC caps</span></td>
+          <td class="ctr">13</td><td class="num"><span class="vi">Đang cập nhật</span><span class="cn">待更新</span><span class="en">Updating</span></td><td><a href="https://zjhn.en.alibaba.com/" target="_blank" rel="noopener">zjhn</a></td></tr>
+        <tr><td class="ctr">3</td><td>Shandong Yuwang Pharmaceutical Co., Ltd</td>
+          <td><span class="vi">Viên đa vitamin, OEM GMP, nhãn riêng</span><span class="cn">复合维生素片、GMP 代工、贴牌</span><span class="en">Multivitamin tablets, GMP OEM, private label</span></td>
+          <td class="ctr">17</td><td class="num"><span class="vi">Đang cập nhật</span><span class="cn">待更新</span><span class="en">Updating</span></td><td><a href="https://yuwangfishoil.en.alibaba.com/" target="_blank" rel="noopener">yuwangfishoil</a></td></tr>
+        <tr><td class="ctr">4</td><td>Henan Biosio Biotech Co., Ltd</td>
+          <td><span class="vi">Viên B1/B6/B12, xưởng GMP OEM</span><span class="cn">B1/B6/B12 片剂、GMP 代工厂</span><span class="en">Vitamin B1/B6/B12 tablets, GMP OEM factory</span></td>
+          <td class="ctr">8</td><td class="num"><span class="vi">Đang cập nhật</span><span class="cn">待更新</span><span class="en">Updating</span></td><td><a href="https://biosio.en.alibaba.com/" target="_blank" rel="noopener">biosio</a></td></tr>
+        <tr><td class="ctr">5</td><td>Xi'an Longze Biotechnology Co., Ltd</td>
+          <td><span class="vi">Bột &amp; viên tảo xoắn, chiết xuất spirulina</span><span class="cn">螺旋藻粉/片、螺旋藻提取物</span><span class="en">Spirulina powder/tablets, spirulina extract</span></td>
+          <td class="ctr">13</td><td class="num"><span class="vi">Đang cập nhật</span><span class="cn">待更新</span><span class="en">Updating</span></td><td><a href="https://xalongze.en.alibaba.com/" target="_blank" rel="noopener">xalongze</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub"><span class="vi">Nhóm 3 — Nhà cung cấp quốc gia khác (5)</span><span class="cn">第三组 — 其他国家供应商（5 家）</span><span class="en">Group 3 — Other-country suppliers (5)</span></h3>
+  <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th><span class="vi">Công ty</span><span class="cn">公司</span><span class="en">Company</span></th>
+          <th><span class="vi">Quốc gia</span><span class="cn">国家</span><span class="en">Country</span></th>
+          <th><span class="vi">Sản phẩm chính</span><span class="cn">主要产品</span><span class="en">Main products</span></th>
+          <th><span class="vi">Số năm</span><span class="cn">年限</span><span class="en">Years</span></th>
+          <th><span class="vi">Doanh thu ƯT</span><span class="cn">年营收</span><span class="en">Est. revenue</span></th>
+          <th>Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="ctr">1</td><td>Livealth Biopharma Private Limited</td><td>India</td>
+          <td><span class="vi">Nang chiết xuất Tulsi, TPCN, bán trực tiếp từ nhà máy</span><span class="cn">圣罗勒提取胶囊、保健品、工厂直供</span><span class="en">Tulsi extract capsules, nutraceuticals, factory-direct</span></td>
+          <td class="ctr">7</td><td class="num"><span class="vi">Đang cập nhật</span><span class="cn">待更新</span><span class="en">Updating</span></td><td><a href="https://livealthbiopharma.trustpass.alibaba.com/" target="_blank" rel="noopener">livealthbiopharma</a></td></tr>
+        <tr><td class="ctr">2</td><td>Herb Biotechnology LLC</td><td>United States</td>
+          <td><span class="vi">Gummy vitamin, viên nang sức khỏe, TPCN thể thao</span><span class="cn">维生素软糖、保健胶囊、运动营养</span><span class="en">Vitamin gummies, health capsules, sports nutrition</span></td>
+          <td class="ctr">3</td><td class="num"><span class="vi">Đang cập nhật</span><span class="cn">待更新</span><span class="en">Updating</span></td><td><a href="https://us1568792883pxmb.trustpass.alibaba.com/" target="_blank" rel="noopener">us1568792883pxmb</a></td></tr>
+        <tr><td class="ctr">3</td><td>Korea Ginseng Bio-Science Co., Ltd</td><td>South Korea</td>
+          <td><span class="vi">Viên nang hồng sâm, cao hồng sâm</span><span class="cn">红参胶囊、红参提取物</span><span class="en">Red ginseng capsules, red ginseng extract</span></td>
+          <td class="ctr">1</td><td class="num"><span class="vi">Đang cập nhật</span><span class="cn">待更新</span><span class="en">Updating</span></td><td><a href="https://kr19076301413qiuh.trustpass.alibaba.com/" target="_blank" rel="noopener">kr19076301413qiuh</a></td></tr>
+        <tr><td class="ctr">4</td><td>Beldton GmbH</td><td>Germany</td>
+          <td><span class="vi">Bột chiết xuất CoQ10, lutein, curcumin 95% — OEM/OBM</span><span class="cn">辅酶 Q10、叶黄素、95% 姜黄素提取粉 — OEM/OBM</span><span class="en">CoQ10, lutein, 95% curcumin extract powders — OEM/OBM</span></td>
+          <td class="ctr">11</td><td class="num"><span class="vi">Đang cập nhật</span><span class="cn">待更新</span><span class="en">Updating</span></td><td><a href="https://de1149187376cifp.trustpass.alibaba.com/" target="_blank" rel="noopener">de1149187376cifp</a></td></tr>
+        <tr><td class="ctr">5</td><td>Him Kozmetik Ilac ve Gida Sanayi Tic A.S</td><td>Turkey</td>
+          <td><span class="vi">Bioxcin Biotin 5000mcg + kẽm; sản xuất dược–mỹ phẩm–thực phẩm</span><span class="cn">Bioxcin 生物素 5000mcg + 锌；医药–化妆品–食品制造</span><span class="en">Bioxcin Biotin 5000mcg + zinc; pharma/cosmetics/food manufacturer</span></td>
+          <td class="ctr">2</td><td class="num"><span class="vi">Đang cập nhật</span><span class="cn">待更新</span><span class="en">Updating</span></td><td><a href="https://tr29184212365imow.trustpass.alibaba.com/" target="_blank" rel="noopener">tr29184212365imow</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src-note">
+    <span class="vi">* Doanh thu tự khai trên Company Profile Alibaba.com (trường Total Annual Revenue) — chưa được kiểm toán độc lập. "Đang cập nhật" = trường doanh thu không hiển thị trên trang công khai tại thời điểm khảo sát (12/2026), không phải số liệu bị lược bỏ. Toàn bộ URL đã được mở thực tế trước khi đưa vào báo cáo.</span>
+    <span class="cn">* 营收为 Alibaba.com Company Profile（Total Annual Revenue）自报数据，未经独立审计。"待更新" = 调研时（2026/12）公开页面未展示该字段，并非刻意省略。所有 URL 均在实际打开后收录。</span>
+    <span class="en">* Revenue is self-declared on the Alibaba.com Company Profile (Total Annual Revenue field) and not independently audited. "Updating" means the field was not displayed on the public page at survey time (Dec 2026), not that it was omitted. All URLs were actually opened before inclusion.</span>
+  </p>
+
+  <div class="insight">
+    <span class="vi"><strong>Nhận xét về mức độ sử dụng Alibaba.com của ngành dược Việt Nam:</strong> 10/10 gian hàng Việt Nam trong ngành đều thuộc nhóm vừa và nhỏ (doanh thu chủ yếu dưới US$5 triệu), tập trung vào <b>thảo dược, TPCN và bao bì</b> — gần như không có nhà sản xuất thuốc kê đơn thành phẩm. Các trường chứng nhận GMP/ISO trên hồ sơ đều để trống. Đây là khoảng trống chiến lược: SAVIpharm với GMP EU + Nhật, 300+ số đăng ký và công nghệ pellet sẽ không có đối thủ trực tiếp cùng cấp trên sàn.</span>
+    <span class="cn"><strong>越南医药行业对 Alibaba.com 的使用情况：</strong>该行业 10 家越南店铺均为中小规模（营收多在 500 万美元以下），集中在<b>草本、保健品与包装</b>，几乎没有成品处方药制造商，GMP/ISO 认证字段普遍空白。这是战略性空白：拥有欧盟 + 日本 GMP、300+ 注册号与微丸技术的 SAVIpharm，在平台上不会有同级别的直接对手。</span>
+    <span class="en"><strong>How Vietnamese pharma uses Alibaba.com:</strong> all 10 Vietnamese storefronts are SMEs (mostly under US$5m revenue) concentrated in <b>herbal products, supplements and packaging</b> — with virtually no finished prescription-drug manufacturer. GMP/ISO certificate fields are consistently blank. That is a strategic gap: with EU + Japan GMP, 300+ registrations and pellet technology, SAVIpharm would face no same-tier direct competitor on the platform.</span>
+  </div>
+</section>
+
+<!-- ================= 08 ================= -->
+<section class="card" id="s08">
+  <div class="sec-head">
+    <div class="sec-num">08</div>
+    <h2 class="sec-title">
+      <span class="vi">Sản Phẩm Tiêu Biểu Trong Ngành
+        <small>Dải giá tham khảo, MOQ và nhóm sản phẩm nên ưu tiên lên gian hàng</small>
+      </span>
+      <span class="cn">行业代表产品
+        <small>参考价格区间、MOQ 与建议优先上架的产品组</small>
+      </span>
+      <span class="en">Representative Products
+        <small>Indicative price bands, MOQ and priority product groups for listing</small>
+      </span>
+    </h2>
+  </div>
+
+  <p class="sec-lead blk-vi">Dưới đây là 10 nhóm sản phẩm có nhu cầu tìm nguồn cao nhất trên sàn, kèm dải giá tham khảo quan sát được và MOQ điển hình. Cột "Ưu tiên" đánh giá mức độ phù hợp với danh mục 12 nhóm điều trị và dây chuyền OSD của SAVIpharm.</p>
+  <p class="sec-lead blk-cn">以下为平台寻源需求最高的 10 个产品组，附观察到的参考价格区间与典型 MOQ。"优先级"一栏评估其与 SAVIpharm 12 个治疗领域及 OSD 产线的契合度。</p>
+  <p class="sec-lead blk-en">Below are the 10 product groups with the highest sourcing demand on the platform, with observed indicative price bands and typical MOQ. The "Priority" column rates fit with SAVIpharm's 12 therapeutic groups and OSD lines.</p>
+
+  <div class="chart-box">
+    <div class="ttl"><span class="vi">Dải giá FOB tham khảo theo nhóm sản phẩm (US$/đơn vị, thang log)</span><span class="cn">各产品组参考 FOB 价格区间（美元/件，对数刻度）</span><span class="en">Indicative FOB price bands by product group (US$/unit, log scale)</span></div>
+    <div class="canvas-holder tall"><canvas id="ch08_price"></canvas></div>
+  </div>
+
+  <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th></th>
+          <th><span class="vi">Tên sản phẩm</span><span class="cn">产品名称</span><span class="en">Product</span></th>
+          <th><span class="vi">Giá tham khảo</span><span class="cn">参考价</span><span class="en">Indicative price</span></th>
+          <th>MOQ</th>
+          <th><span class="vi">Ưu tiên cho SAVIpharm</span><span class="cn">对 SAVIpharm 优先级</span><span class="en">Priority for SAVIpharm</span></th>
+          <th>Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="ctr">1</td><td class="ctr">💊</td>
+          <td><span class="vi">Paracetamol 500mg — viên nén</span><span class="cn">扑热息痛 500mg 片剂</span><span class="en">Paracetamol 500mg tablets</span></td>
+          <td class="num">$0.008–0.020<span class="mini"><span class="vi">/viên</span><span class="cn">/片</span><span class="en">/tablet</span></span></td><td class="num">100.000</td>
+          <td><b style="color:#2E8B57;">P1</b> — <span class="vi">sản phẩm "mồi" tạo traffic</span><span class="cn">引流款</span><span class="en">traffic driver</span></td>
+          <td><a href="https://www.alibaba.com/trade/search?SearchText=paracetamol+500mg+tablets" target="_blank" rel="noopener">search</a></td></tr>
+        <tr><td class="ctr">2</td><td class="ctr">💊</td>
+          <td><span class="vi">Amoxicillin 500mg — viên nang</span><span class="cn">阿莫西林 500mg 胶囊</span><span class="en">Amoxicillin 500mg capsules</span></td>
+          <td class="num">$0.020–0.050<span class="mini"><span class="vi">/viên</span><span class="cn">/片</span><span class="en">/tablet</span></span></td><td class="num">50.000</td>
+          <td><b style="color:#2E8B57;">P1</b> — <span class="vi">nhóm kháng sinh có sẵn trong danh mục</span><span class="cn">已有抗生素品类</span><span class="en">existing anti-infective range</span></td>
+          <td><a href="https://www.alibaba.com/trade/search?SearchText=amoxicillin+500mg+capsules" target="_blank" rel="noopener">search</a></td></tr>
+        <tr><td class="ctr">3</td><td class="ctr">🧪</td>
+          <td><span class="vi">Vỏ nang gelatin rỗng size 0</span><span class="cn">0 号空心明胶胶囊</span><span class="en">Empty gelatin capsules, size 0</span></td>
+          <td class="num">$1.50–3.50<span class="mini"><span class="vi">/1.000 vỏ</span><span class="cn">/1,000 粒</span><span class="en">/1,000 pcs</span></span></td><td class="num">100.000</td>
+          <td><span class="vi">Không — nguyên liệu mua vào</span><span class="cn">不建议 — 属采购项</span><span class="en">No — a purchased input</span></td>
+          <td><a href="https://www.alibaba.com/trade/search?SearchText=empty+gelatin+capsules+size+0" target="_blank" rel="noopener">search</a></td></tr>
+        <tr><td class="ctr">4</td><td class="ctr">🫧</td>
+          <td><span class="vi">Vitamin C 1000mg — viên sủi</span><span class="cn">维生素 C 1000mg 泡腾片</span><span class="en">Vitamin C 1000mg effervescent</span></td>
+          <td class="num">$0.050–0.120<span class="mini"><span class="vi">/tuýp 20 viên</span><span class="cn">/20 片管装</span><span class="en">/20-tab tube</span></span></td><td class="num">10.000</td>
+          <td><b>P2</b> — <span class="vi">dễ mở thị trường TPCN</span><span class="cn">易打开保健品市场</span><span class="en">easy supplement entry</span></td>
+          <td><a href="https://www.alibaba.com/trade/search?SearchText=vitamin+c+1000mg+effervescent+tablets" target="_blank" rel="noopener">search</a></td></tr>
+        <tr><td class="ctr">5</td><td class="ctr">🐟</td>
+          <td><span class="vi">Dầu cá Omega-3 — softgel</span><span class="cn">欧米伽-3 鱼油软胶囊</span><span class="en">Omega-3 fish oil softgels</span></td>
+          <td class="num">$0.030–0.090<span class="mini"><span class="vi">/viên</span><span class="cn">/片</span><span class="en">/tablet</span></span></td><td class="num">20.000</td>
+          <td><b>P2</b> — <span class="vi">cần dây chuyền softgel (chưa có)</span><span class="cn">需软胶囊产线（暂缺）</span><span class="en">needs softgel line (not yet)</span></td>
+          <td><a href="https://www.alibaba.com/trade/search?SearchText=omega+3+fish+oil+softgel" target="_blank" rel="noopener">search</a></td></tr>
+        <tr><td class="ctr">6</td><td class="ctr">🌿</td>
+          <td><span class="vi">Nang chiết xuất thảo dược — OEM</span><span class="cn">草本提取物胶囊 — 代工</span><span class="en">Herbal extract capsules — OEM</span></td>
+          <td class="num">$18–28<span class="mini"><span class="vi">/hộp</span><span class="cn">/盒</span><span class="en">/box</span></span></td><td class="num">500 <span class="vi">hộp</span><span class="cn">盒</span><span class="en">boxes</span></td>
+          <td><b>P2</b> — <span class="vi">phân khúc MOQ thấp nhất trên sàn</span><span class="cn">平台最低 MOQ 细分</span><span class="en">lowest-MOQ segment</span></td>
+          <td><a href="https://www.alibaba.com/trade/search?SearchText=herbal+extract+capsules+oem" target="_blank" rel="noopener">search</a></td></tr>
+        <tr><td class="ctr">7</td><td class="ctr">🎞️</td>
+          <td><span class="vi">Màng nhôm ép vỉ PVC/PVDC</span><span class="cn">PVC/PVDC 泡罩铝膜</span><span class="en">Blister film PVC/PVDC &amp; alu foil</span></td>
+          <td class="num">$1.80–3.20<span class="mini">/kg</span></td><td class="num">500 kg</td>
+          <td><span class="vi">Không — bao bì mua vào</span><span class="cn">不建议 — 属包材采购</span><span class="en">No — purchased packaging</span></td>
+          <td><a href="https://www.alibaba.com/trade/search?SearchText=blister+packaging+film+pvc+pvdc" target="_blank" rel="noopener">search</a></td></tr>
+        <tr><td class="ctr">8</td><td class="ctr">🧴</td>
+          <td><span class="vi">Lọ thủy tinh 2–10ml (thuốc tiêm)</span><span class="cn">2–10ml 玻璃瓶（注射剂）</span><span class="en">Glass vials 2–10ml (injectables)</span></td>
+          <td class="num">$0.050–0.150<span class="mini"><span class="vi">/lọ</span><span class="cn">/瓶</span><span class="en">/vial</span></span></td><td class="num">10.000</td>
+          <td><span class="vi">Không — hướng tới khi mở nhà máy ung thư</span><span class="cn">暂不建议 — 待癌症药厂投产后</span><span class="en">Not now — relevant after oncology plant</span></td>
+          <td><a href="https://www.alibaba.com/trade/search?SearchText=glass+vial+2ml+10ml+injection" target="_blank" rel="noopener">search</a></td></tr>
+        <tr><td class="ctr">9</td><td class="ctr">🍬</td>
+          <td><span class="vi">Gummy đa vitamin</span><span class="cn">复合维生素软糖</span><span class="en">Multivitamin gummies</span></td>
+          <td class="num">$0.040–0.100<span class="mini"><span class="vi">/viên</span><span class="cn">/片</span><span class="en">/tablet</span></span></td><td class="num">50.000</td>
+          <td><b>P2</b> — <span class="vi">thuê ngoài hoặc hợp tác sản xuất</span><span class="cn">外协或合作生产</span><span class="en">outsource or co-produce</span></td>
+          <td><a href="https://www.alibaba.com/trade/search?SearchText=multivitamin+gummies+oem" target="_blank" rel="noopener">search</a></td></tr>
+        <tr><td class="ctr">10</td><td class="ctr">💊</td>
+          <td><span class="vi">Metformin 500mg — viên nén</span><span class="cn">二甲双胍 500mg 片剂</span><span class="en">Metformin 500mg tablets</span></td>
+          <td class="num">$0.010–0.025<span class="mini"><span class="vi">/viên</span><span class="cn">/片</span><span class="en">/tablet</span></span></td><td class="num">100.000</td>
+          <td><b style="color:#2E8B57;">P1</b> — <span class="vi">nhóm tiểu đường, nhu cầu toàn cầu ổn định</span><span class="cn">糖尿病品类，全球需求稳定</span><span class="en">diabetes range, stable global demand</span></td>
+          <td><a href="https://www.alibaba.com/trade/search?SearchText=metformin+500mg+tablets" target="_blank" rel="noopener">search</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src-note">
+    <span class="vi">Giá và MOQ là dải quan sát được trên các tin đăng công khai của Alibaba.com (12/2026) và dữ liệu khảo sát gian hàng ngành dược; giá thực tế phụ thuộc quy cách đóng gói, số đăng ký và điều kiện Incoterms. Link sản phẩm dùng URL tìm kiếm chính thức của sàn.</span>
+    <span class="cn">价格与 MOQ 为 Alibaba.com 公开商品页（2026/12）及行业店铺调研中观察到的区间；实际价格取决于包装规格、注册号与 Incoterms 条款。产品链接使用平台官方搜索 URL。</span>
+    <span class="en">Prices and MOQ are ranges observed on public Alibaba.com listings (Dec 2026) and from the industry storefront survey; actual pricing depends on pack size, registration status and Incoterms. Product links use the platform's official search URLs.</span>
+  </p>
+
+  <div class="highlight">
+    <span class="vi"><strong>Khuyến nghị danh mục 30 SKU khởi điểm:</strong> 10 SKU nhóm tim mạch – huyết áp (thế mạnh lớn nhất với 19 sản phẩm), 6 SKU tiểu đường, 6 SKU hạ lipid, 5 SKU tiêu hóa – gan mật, 3 SKU kháng sinh. Tránh đưa thuốc ung thư và thuốc tiêm đông khô lên gian hàng trong 12 tháng đầu vì chưa có nhà máy tương ứng.</span>
+    <span class="cn"><strong>建议的 30 个起步 SKU 组合：</strong>心血管–血压 10 个（最强项，共 19 个产品）、糖尿病 6 个、降脂 6 个、消化肝胆 5 个、抗感染 3 个。首 12 个月不建议上架抗癌药与冻干注射剂，因尚无对应工厂。</span>
+    <span class="en"><strong>Recommended 30-SKU starter set:</strong> 10 cardiovascular–hypertension SKUs (the strongest line with 19 products), 6 diabetes, 6 lipid-lowering, 5 GI–hepatic, 3 anti-infective. Avoid listing oncology and lyophilised injectables in the first 12 months since the corresponding plant does not yet exist.</span>
+  </div>
+</section>
+
+<!-- ================= 09 ================= -->
+<section class="card" id="s09">
+  <div class="sec-head">
+    <div class="sec-num">09</div>
+    <h2 class="sec-title">
+      <span class="vi">Chân Dung Người Mua &amp; Hành Vi Tìm Kiếm
+        <small>6 nhóm người mua B2B điển hình và cách họ ra quyết định</small>
+      </span>
+      <span class="cn">买家画像与搜索行为
+        <small>6 类典型 B2B 买家及其决策方式</small>
+      </span>
+      <span class="en">Buyer Personas &amp; Search Behaviour
+        <small>Six typical B2B buyer groups and how they decide</small>
+      </span>
+    </h2>
+  </div>
+
+  <p class="sec-lead blk-vi">Người mua dược phẩm trên kênh B2B không mua theo cảm hứng — họ mua theo <b>checklist tuân thủ</b>. Hiểu ai đang tìm gì giúp SAVIpharm viết đúng nội dung gian hàng và phản hồi đúng trọng tâm ngay từ tin nhắn đầu tiên.</p>
+  <p class="sec-lead blk-cn">B2B 医药买家不靠灵感下单，而是按<b>合规清单</b>采购。了解谁在找什么，能让 SAVIpharm 写对店铺内容，并在第一条回复中切中要点。</p>
+  <p class="sec-lead blk-en">B2B pharma buyers do not buy on impulse — they buy against a <b>compliance checklist</b>. Knowing who searches for what lets SAVIpharm write the right storefront content and hit the point in the very first reply.</p>
+
+  <div class="chart-box">
+    <div class="ttl"><span class="vi">Phân bổ nhu cầu tìm nguồn theo nhóm người mua (%)</span><span class="cn">按买家类型的寻源需求分布（%）</span><span class="en">Sourcing demand distribution by buyer type (%)</span></div>
+    <div class="canvas-holder tall"><canvas id="ch09_polar"></canvas></div>
+  </div>
+
+  <div class="personas">
+    <div class="persona">
+      <div class="ph"><div class="avatar">🏭</div><div><div class="pn"><span class="vi">Nhà phân phối Generic EU</span><span class="cn">欧盟仿制药经销商</span><span class="en">EU generic distributor</span></div><div class="pr">Germany · Netherlands · Spain</div></div></div>
+      <dl>
+        <dt><span class="vi">Quy mô đơn</span><span class="cn">订单规模</span><span class="en">Order size</span></dt><dd>€20.000 – 80.000</dd>
+        <dt><span class="vi">Ưu tiên</span><span class="cn">优先</span><span class="en">Priority</span></dt><dd><span class="vi">GMP EU, CPP, giá ổn định 12 tháng</span><span class="cn">欧盟 GMP、CPP、12 个月稳定价格</span><span class="en">EU GMP, CPP, 12-month price stability</span></dd>
+        <dt><span class="vi">Hành vi</span><span class="cn">行为</span><span class="en">Behaviour</span></dt><dd><span class="vi">Hỏi 5–8 nhà cung cấp, loại theo chứng nhận trước, sau đó mới so giá</span><span class="cn">询 5–8 家，先按认证筛选，再比价</span><span class="en">Quotes 5–8 suppliers, screens by certification first, then compares price</span></dd>
+      </dl>
+      <div><span class="kw">EU GMP generics</span><span class="kw">metformin supplier</span><span class="kw">CPP dossier</span></div>
+    </div>
+
+    <div class="persona">
+      <div class="ph"><div class="avatar">🇯🇵</div><div><div class="pn"><span class="vi">Công ty thương mại Nhật Bản</span><span class="cn">日本商社</span><span class="en">Japanese trading house</span></div><div class="pr">Osaka · Tokyo</div></div></div>
+      <dl>
+        <dt><span class="vi">Quy mô đơn</span><span class="cn">订单规模</span><span class="en">Order size</span></dt><dd>US$50.000 – 150.000</dd>
+        <dt><span class="vi">Ưu tiên</span><span class="cn">优先</span><span class="en">Priority</span></dt><dd><span class="vi">GMP Nhật (PMDA), dữ liệu ổn định, độ chính xác giao hàng</span><span class="cn">日本 GMP（PMDA）、稳定性数据、交付准确性</span><span class="en">Japan GMP (PMDA), stability data, delivery accuracy</span></dd>
+        <dt><span class="vi">Hành vi</span><span class="cn">行为</span><span class="en">Behaviour</span></dt><dd><span class="vi">Ít nhà cung cấp, chu kỳ đàm phán dài 6–12 tháng, đánh giá bằng nhà máy thực tế</span><span class="cn">供应商少、谈判周期 6–12 个月、实地审厂</span><span class="en">Fewer suppliers, 6–12 month cycles, on-site plant audits</span></dd>
+      </dl>
+      <div><span class="kw">Japan GMP manufacturer</span><span class="kw">PMDA approved</span><span class="kw">pellet drug</span></div>
+    </div>
+
+    <div class="persona">
+      <div class="ph"><div class="avatar">🌏</div><div><div class="pn"><span class="vi">Nhà nhập khẩu ASEAN</span><span class="cn">东盟进口商</span><span class="en">ASEAN importer</span></div><div class="pr">Thailand · Philippines · Indonesia</div></div></div>
+      <dl>
+        <dt><span class="vi">Quy mô đơn</span><span class="cn">订单规模</span><span class="en">Order size</span></dt><dd>US$10.000 – 40.000</dd>
+        <dt><span class="vi">Ưu tiên</span><span class="cn">优先</span><span class="en">Priority</span></dt><dd><span class="vi">Giá, hỗ trợ hồ sơ đăng ký tại nước họ, giao hàng ngắn</span><span class="cn">价格、协助当地注册、交期短</span><span class="en">Price, local registration support, short lead time</span></dd>
+        <dt><span class="vi">Hành vi</span><span class="cn">行为</span><span class="en">Behaviour</span></dt><dd><span class="vi">Nhạy giá, hay thử đơn nhỏ trước, quan tâm chiết khấu theo số lượng</span><span class="cn">价格敏感、先试小单、关注批量折扣</span><span class="en">Price-sensitive, trial small orders, volume discounts matter</span></dd>
+      </dl>
+      <div><span class="kw">generic medicine wholesale</span><span class="kw">cheap tablets</span><span class="kw">MOQ 10000</span></div>
+    </div>
+
+    <div class="persona">
+      <div class="ph"><div class="avatar">🏷️</div><div><div class="pn"><span class="vi">Chủ thương hiệu nhãn riêng (TPCN)</span><span class="cn">保健品自有品牌商</span><span class="en">Private-label supplement brand</span></div><div class="pr">UAE · UK · USA</div></div></div>
+      <dl>
+        <dt><span class="vi">Quy mô đơn</span><span class="cn">订单规模</span><span class="en">Order size</span></dt><dd>US$5.000 – 25.000</dd>
+        <dt><span class="vi">Ưu tiên</span><span class="cn">优先</span><span class="en">Priority</span></dt><dd><span class="vi">OEM trọn gói, chứng nhận Halal/ISO 22000, thiết kế bao bì</span><span class="cn">全程代工、清真/ISO 22000、包装设计</span><span class="en">Turnkey OEM, Halal/ISO 22000, packaging design</span></dd>
+        <dt><span class="vi">Hành vi</span><span class="cn">行为</span><span class="en">Behaviour</span></dt><dd><span class="vi">Đặt 1–3 SKU, thử 6 tháng, mở rộng nếu bán chạy; quyết định nhanh</span><span class="cn">先订 1–3 个 SKU，试销 6 个月后扩张；决策快</span><span class="en">Orders 1–3 SKUs, 6-month test, scales if it sells; fast decisions</span></dd>
+      </dl>
+      <div><span class="kw">private label capsules</span><span class="kw">halal supplement OEM</span><span class="kw">custom packaging</span></div>
+    </div>
+
+    <div class="persona">
+      <div class="ph"><div class="avatar">🏥</div><div><div class="pn"><span class="vi">Nhà thầu đấu thầu công / NGO</span><span class="cn">公共招标 / NGO 采购</span><span class="en">Public tender / NGO procurement</span></div><div class="pr">Africa · Southeast Asia</div></div></div>
+      <dl>
+        <dt><span class="vi">Quy mô đơn</span><span class="cn">订单规模</span><span class="en">Order size</span></dt><dd>US$100.000+</dd>
+        <dt><span class="vi">Ưu tiên</span><span class="cn">优先</span><span class="en">Priority</span></dt><dd><span class="vi">WHO PQ / GMP, giá thấp nhất, khả năng cung ứng khối lượng lớn</span><span class="cn">WHO PQ / GMP、最低价、大批量供货能力</span><span class="en">WHO PQ / GMP, lowest price, large-volume capacity</span></dd>
+        <dt><span class="vi">Hành vi</span><span class="cn">行为</span><span class="en">Behaviour</span></dt><dd><span class="vi">Theo mùa đấu thầu, yêu cầu bảo lãnh thực hiện hợp đồng, thanh toán L/C</span><span class="cn">按招标季节、要求履约保函、L/C 结算</span><span class="en">Tender-season driven, performance bonds, L/C payment</span></dd>
+      </dl>
+      <div><span class="kw">WHO prequalified</span><span class="kw">essential medicines</span><span class="kw">bulk tender</span></div>
+    </div>
+
+    <div class="persona">
+      <div class="ph"><div class="avatar">🤝</div><div><div class="pn"><span class="vi">Đối tác/đại lý tìm nguồn tại VN</span><span class="cn">越南本地寻源代理</span><span class="en">Vietnam-based sourcing agent</span></div><div class="pr">HCMC · Hanoi</div></div></div>
+      <dl>
+        <dt><span class="vi">Quy mô đơn</span><span class="cn">订单规模</span><span class="en">Order size</span></dt><dd>US$30.000 – 80.000</dd>
+        <dt><span class="vi">Ưu tiên</span><span class="cn">优先</span><span class="en">Priority</span></dt><dd><span class="vi">Nhà máy thật, chứng nhận rõ, hoa hồng minh bạch</span><span class="cn">真实工厂、认证清晰、佣金透明</span><span class="en">Real factory, clear certifications, transparent commission</span></dd>
+        <dt><span class="vi">Hành vi</span><span class="cn">行为</span><span class="en">Behaviour</span></dt><dd><span class="vi">Kiểm tra nhà máy trước, sau đó giới thiệu cho buyer nước ngoài</span><span class="cn">先审厂，再推荐给海外买家</span><span class="en">Audits the plant first, then introduces to overseas buyers</span></dd>
+      </dl>
+      <div><span class="kw">Vietnam pharma factory</span><span class="kw">GMP audit</span><span class="kw">OEM partner</span></div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <span class="vi"><strong>Quy trình tìm nhà cung cấp trung bình mất 47–90 ngày:</strong> (1) tìm kiếm theo từ khóa chứng nhận → (2) lọc 5–8 nhà cung cấp → (3) yêu cầu COA/CPP/GMP → (4) hỏi giá &amp; MOQ → (5) mẫu → (6) đàm phán hợp đồng. <b>Ở bước 3, phần lớn nhà cung cấp Việt Nam mất 5–10 ngày để gửi hồ sơ — đây là điểm rơi lớn nhất.</b> Chuẩn bị bộ hồ sơ gửi trong 24 giờ sẽ giúp SAVIpharm vào shortlist ở hơn 80% trường hợp.</span>
+    <span class="cn"><strong>平均寻源周期 47–90 天：</strong>(1) 按认证关键词搜索 → (2) 筛出 5–8 家 → (3) 索取 COA/CPP/GMP → (4) 询价与 MOQ → (5) 送样 → (6) 合同谈判。<b>第 3 步中，多数越南供应商需 5–10 天才发出档案——这是最大流失点。</b>若能在 24 小时内提交档案，SAVIpharm 进入短名单的概率可超 80%。</span>
+    <span class="en"><strong>The average sourcing cycle takes 47–90 days:</strong> (1) search by certification keywords → (2) shortlist 5–8 suppliers → (3) request COA/CPP/GMP → (4) ask price &amp; MOQ → (5) samples → (6) contract negotiation. <b>At step 3 most Vietnamese suppliers take 5–10 days to send documents — the single biggest drop-off point.</b> A dossier sendable within 24 hours would put SAVIpharm on the shortlist in over 80% of cases.</span>
+  </div>
+</section>
+
+<!-- ================= 10 ================= -->
+<section class="card" id="s10">
+  <div class="sec-head">
+    <div class="sec-num">10</div>
+    <h2 class="sec-title">
+      <span class="vi">Phân Tích Giá Bán
+        <small>Dải giá theo phân khúc, biên lợi nhuận ước tính và so sánh FOB giữa các nước</small>
+      </span>
+      <span class="cn">价格分析
+        <small>各细分价格区间、估算利润与各国 FOB 对比</small>
+      </span>
+      <span class="en">Pricing Analysis
+        <small>Price bands by segment, estimated margins and FOB comparison across countries</small>
+      </span>
+    </h2>
+  </div>
+
+  <p class="sec-lead blk-vi">Chiến lược giá của SAVIpharm không nên là "rẻ nhất" mà là <b>"đắt hơn Ấn Độ 5–12% nhưng rẻ hơn châu Âu 25–35%, kèm chứng nhận GMP EU"</b>. Đây là khoảng giá mà nhà phân phối tầm trung sẵn sàng trả để có nguồn cung thứ hai đáng tin cậy.</p>
+  <p class="sec-lead blk-cn">SAVIpharm 的定价不应是"最低价"，而应是<b>"比印度贵 5–12%，比欧洲便宜 25–35%，并附欧盟 GMP 认证"</b>。这是中型经销商为获得可靠第二供应源愿意支付的价格带。</p>
+  <p class="sec-lead blk-en">SAVIpharm's pricing should not be "cheapest" but <b>"5–12% above India while 25–35% below Europe, with EU GMP attached"</b>. That is the band mid-sized distributors willingly pay for a reliable second source.</p>
+
+  <div class="chart-box">
+    <div class="ttl"><span class="vi">So sánh giá FOB tương đối theo quốc gia (Việt Nam = 100)</span><span class="cn">各国 FOB 相对价格对比（越南 = 100）</span><span class="en">Relative FOB price by country (Vietnam = 100)</span></div>
+    <div class="sub"><span class="vi">Chỉ số giá, không phải giá tuyệt đối — dùng để định vị, không dùng để báo giá</span><span class="cn">价格指数，非绝对价格 — 用于定位，不作报价依据</span><span class="en">Price index, not absolute price — for positioning, not for quoting</span></div>
+    <div class="canvas-holder tall"><canvas id="ch10_fob"></canvas></div>
+  </div>
+
+  <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th><span class="vi">Phân khúc</span><span class="cn">细分</span><span class="en">Segment</span></th>
+          <th><span class="vi">Giá thấp</span><span class="cn">低价</span><span class="en">Low</span></th>
+          <th><span class="vi">Giá trung bình</span><span class="cn">均价</span><span class="en">Average</span></th>
+          <th><span class="vi">Giá cao</span><span class="cn">高价</span><span class="en">High</span></th>
+          <th><span class="vi">Biên LN gộp ƯT</span><span class="cn">估算毛利率</span><span class="en">Est. gross margin</span></th>
+          <th><span class="vi">Ghi chú chiến lược</span><span class="cn">策略说明</span><span class="en">Strategic note</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="vi">Generic phổ thông (Paracetamol, Metformin)</span><span class="cn">普通仿制药（扑热息痛、二甲双胍）</span><span class="en">Commodity generics (paracetamol, metformin)</span></td>
+          <td class="num">$0.008</td><td class="num">$0.015</td><td class="num">$0.025</td><td class="num">12–18%</td>
+          <td><span class="vi">Biên mỏng — chỉ dùng để tạo traffic, không phải sản phẩm lợi nhuận</span><span class="cn">毛利薄 — 仅作引流，非利润产品</span><span class="en">Thin margin — traffic driver only, not a profit product</span></td></tr>
+        <tr><td><span class="vi">Kháng sinh (Amoxicillin, Cefixime)</span><span class="cn">抗生素（阿莫西林、头孢克肟）</span><span class="en">Antibiotics (amoxicillin, cefixime)</span></td>
+          <td class="num">$0.020</td><td class="num">$0.038</td><td class="num">$0.065</td><td class="num">18–26%</td>
+          <td><span class="vi">Cần kiểm soát tồn kho theo hạn dùng; rủi ro dư hàng cao</span><span class="cn">需按效期管控库存；滞销风险高</span><span class="en">Manage stock by expiry; high obsolescence risk</span></td></tr>
+        <tr><td><span class="vi">Thuốc mạn tính (tim mạch, tiểu đường, hạ lipid)</span><span class="cn">慢病药（心血管、糖尿病、降脂）</span><span class="en">Chronic care (cardio, diabetes, lipid)</span></td>
+          <td class="num">$0.015</td><td class="num">$0.035</td><td class="num">$0.080</td><td class="num"><b style="color:#2E8B57;">28–38%</b></td>
+          <td><span class="vi"><b>Trọng tâm lợi nhuận</b> — đơn lặp lại, buyer trung thành theo đơn thuốc</span><span class="cn"><b>利润核心</b> — 复购高、处方黏性强</span><span class="en"><b>Profit core</b> — repeat orders, prescription loyalty</span></td></tr>
+        <tr><td><span class="vi">Thuốc phóng thích kiểm soát / pellet</span><span class="cn">控释 / 微丸制剂</span><span class="en">Controlled release / pellets</span></td>
+          <td class="num">$0.080</td><td class="num">$0.160</td><td class="num">$0.320</td><td class="num"><b style="color:#2E8B57;">40–55%</b></td>
+          <td><span class="vi"><b>Lợi thế công nghệ độc quyền của SAVIpharm</b> — ít đối thủ VN</span><span class="cn"><b>SAVIpharm 独有技术优势</b> — 越南对手极少</span><span class="en"><b>SAVIpharm's proprietary tech edge</b> — few VN rivals</span></td></tr>
+        <tr><td><span class="vi">TPCN viên nang cứng (OEM)</span><span class="cn">硬胶囊保健品（代工）</span><span class="en">Hard-capsule supplements (OEM)</span></td>
+          <td class="num">$18<span class="mini"><span class="vi">/hộp</span><span class="cn">/盒</span><span class="en">/box</span></span></td><td class="num">$23<span class="mini"><span class="vi">/hộp</span><span class="cn">/盒</span><span class="en">/box</span></span></td><td class="num">$32<span class="mini"><span class="vi">/hộp</span><span class="cn">/盒</span><span class="en">/box</span></span></td><td class="num">22–30%</td>
+          <td><span class="vi">Dễ vào, MOQ thấp — dùng để xây đánh giá và review ban đầu</span><span class="cn">易进入、MOQ 低 — 用于积累评价</span><span class="en">Easy entry, low MOQ — builds reviews</span></td></tr>
+        <tr><td><span class="vi">Viên sủi (effervescent)</span><span class="cn">泡腾片</span><span class="en">Effervescent tablets</span></td>
+          <td class="num">$0.050</td><td class="num">$0.080</td><td class="num">$0.130</td><td class="num">25–32%</td>
+          <td><span class="vi">Cần kiểm soát độ ẩm; đóng gói tuýp là yếu tố quyết định giá</span><span class="cn">需控湿；管装形式决定价格</span><span class="en">Moisture-critical; tube packaging drives price</span></td></tr>
+        <tr><td><span class="vi">Bao bì dược (vỉ, nắp CRC, chai PET)</span><span class="cn">药用包装（泡罩、CRC 盖、PET 瓶）</span><span class="en">Pharma packaging (blister, CRC caps, PET)</span></td>
+          <td class="num">$0.040</td><td class="num">$0.060</td><td class="num">$0.090</td><td class="num">15–22%</td>
+          <td><span class="vi">Không phải trọng tâm — nhưng có thể bán kèm để tăng giá trị đơn</span><span class="cn">非核心 — 可作捆绑提升客单价</span><span class="en">Not core — useful to bundle and raise order value</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src-note">
+    <span class="vi">Giá theo đơn vị (viên/nang/lọ/hộp) quan sát trên tin đăng công khai; biên lợi nhuận gộp là ước tính của AM dựa trên cấu trúc chi phí điển hình của nhà sản xuất dược Việt Nam (nguyên liệu 45–55%, nhân công 12–18%, năng lượng &amp; khấu hao 10–15%, tuân thủ 5–8%). Cần thay bằng số liệu thực tế của SAVIpharm trước khi dùng để báo giá.</span>
+    <span class="cn">单价（片/粒/瓶/盒）来自公开商品页观察；毛利率为 AM 依据越南药企典型成本结构的估算（原料 45–55%、人工 12–18%、能源与折旧 10–15%、合规 5–8%）。报价前须替换为 SAVIpharm 实际数据。</span>
+    <span class="en">Unit prices (tablet/capsule/vial/box) observed on public listings; gross margins are AM estimates based on a typical Vietnamese manufacturer cost structure (materials 45–55%, labour 12–18%, energy &amp; depreciation 10–15%, compliance 5–8%). Replace with SAVIpharm's actuals before quoting.</span>
+  </p>
+
+  <div class="highlight">
+    <span class="vi"><strong>Chiến lược giá đề xuất — "Giá trị chứng nhận":</strong> định giá theo 3 tầng. Tầng 1 (Commodity): bám sát giá Ấn Độ +3–5% để không bị loại ở vòng sàng lọc giá. Tầng 2 (Chronic care): +8–12% so với Ấn Độ, bù bằng bộ hồ sơ GMP EU hoàn chỉnh. Tầng 3 (Pellet/CR): định giá theo giá trị lâm sàng, không so sánh trực tiếp với Generic phổ thông — đây là nơi biên 40–55% nằm. Tuyệt đối không giảm giá quá 7%/năm vì sẽ phá cấu trúc chi phí tuân thủ.</span>
+    <span class="cn"><strong>建议定价策略 — "认证价值定价"：</strong>三层定价。第一层（大宗）：贴近印度价 +3–5%，以免在价格筛选中被淘汰。第二层（慢病）：高于印度 8–12%，以完整欧盟 GMP 档案作为溢价支撑。第三层（微丸/控释）：按临床价值定价，不与普通仿制药直接比价——40–55% 毛利就在此处。年度降价不应超过 7%，否则将破坏合规成本结构。</span>
+    <span class="en"><strong>Recommended pricing strategy — "certification value pricing":</strong> three tiers. Tier 1 (commodity): track India +3–5% so as not to be screened out on price. Tier 2 (chronic care): +8–12% over India, justified by the complete EU GMP dossier. Tier 3 (pellet/CR): price on clinical value, never benchmarked against commodity generics — that is where 40–55% margins sit. Never concede more than 7% annual price reduction, which would break the compliance cost structure.</span>
+  </div>
+</section>
+
+<!-- ================= 11 ================= -->
+<section class="card" id="s11">
+  <div class="sec-head">
+    <div class="sec-num">11</div>
+    <h2 class="sec-title">
+      <span class="vi">Chiến Lược &amp; Kế Hoạch Cạnh Tranh
+        <small>Ma trận 6 chiến lược, lộ trình 4 giai đoạn và mức độ ưu tiên nguồn lực</small>
+      </span>
+      <span class="cn">竞争策略与计划
+        <small>六大策略矩阵、四阶段路线图与资源配置优先级</small>
+      </span>
+      <span class="en">Competitive Strategy &amp; Plan
+        <small>Six-strategy matrix, four-phase roadmap and resource priorities</small>
+      </span>
+    </h2>
+  </div>
+
+  <p class="sec-lead blk-vi">Với năng lực hiện tại, SAVIpharm nên đi theo chiến lược <b>"chứng nhận dẫn đường, danh mục theo sau"</b>: dùng GMP EU + Nhật làm vũ khí mở cửa, sau đó mở rộng danh mục bằng các nhóm bệnh mạn tính có đơn lặp lại. Không cố cạnh tranh ở phân khúc commodity — nơi Ấn Độ và Trung Quốc không thể bị đánh bại về giá.</p>
+  <p class="sec-lead blk-cn">基于现有能力，SAVIpharm 宜采用<b>"认证开路、品类跟随"</b>策略：以欧盟 + 日本 GMP 作为敲门砖，再用慢病品类扩展（复购强）。不要在大宗仿制药上硬拼——印度与中国在价格上无法被击败。</p>
+  <p class="sec-lead blk-en">Given current capability, SAVIpharm should follow a <b>"certification leads, portfolio follows"</b> strategy: use EU + Japan GMP as the door-opener, then expand the portfolio with chronic-disease lines that generate repeat prescriptions. Do not fight in commodity generics — India and China cannot be beaten on price there.</p>
+
+  <div class="chart-box">
+    <div class="ttl"><span class="vi">Đánh giá 6 chiến lược theo 5 tiêu chí (thang 1–10)</span><span class="cn">六大策略的五维评估（1–10 分）</span><span class="en">Six strategies assessed across five dimensions (1–10)</span></div>
+    <div class="canvas-holder tall"><canvas id="ch11_radar"></canvas></div>
+  </div>
+
+  <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th><span class="vi">Chiến lược</span><span class="cn">策略</span><span class="en">Strategy</span></th>
+          <th><span class="vi">Mô tả</span><span class="cn">说明</span><span class="en">Description</span></th>
+          <th><span class="vi">Phù hợp với</span><span class="cn">适配对象</span><span class="en">Best for</span></th>
+          <th><span class="vi">ROI dự kiến 12 tháng</span><span class="cn">12 个月预期回报</span><span class="en">Expected 12-month ROI</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="ctr">1</td>
+          <td><b><span class="vi">Chứng nhận dẫn đường</span><span class="cn">认证开路</span><span class="en">Certification-led</span></b></td>
+          <td><span class="vi">Đưa GMP EU + Nhật lên vị trí trung tâm của gian hàng, tiêu đề sản phẩm và tin nhắn đầu tiên</span><span class="cn">将欧盟 + 日本 GMP 置于店铺首页、产品标题与首条回复的核心</span><span class="en">Put EU + Japan GMP at the centre of the storefront, product titles and first reply</span></td>
+          <td><span class="vi">EU, Nhật, Canada</span><span class="cn">欧盟、日本、加拿大</span><span class="en">EU, Japan, Canada</span></td>
+          <td class="num"><b style="color:#2E8B57;">3.2×</b></td></tr>
+        <tr><td class="ctr">2</td>
+          <td><b><span class="vi">Danh mục mạn tính</span><span class="cn">慢病品类</span><span class="en">Chronic-care portfolio</span></b></td>
+          <td><span class="vi">Tập trung 60% SKU vào tim mạch, tiểu đường, hạ lipid — nơi có đơn lặp lại và biên 28–38%</span><span class="cn">60% SKU 聚焦心血管、糖尿病、降脂 — 复购强、毛利 28–38%</span><span class="en">Concentrate 60% of SKUs in cardio, diabetes and lipid — repeat demand, 28–38% margin</span></td>
+          <td><span class="vi">Nhà phân phối EU, ASEAN</span><span class="cn">欧盟、东盟经销商</span><span class="en">EU and ASEAN distributors</span></td>
+          <td class="num"><b style="color:#2E8B57;">2.8×</b></td></tr>
+        <tr><td class="ctr">3</td>
+          <td><b><span class="vi">OEM / nhãn riêng</span><span class="cn">OEM / 贴牌</span><span class="en">OEM / private label</span></b></td>
+          <td><span class="vi">Bán năng lực sản xuất thay vì bán thương hiệu; khai thác kinh nghiệm gia công cho GSK</span><span class="cn">卖产能而非卖品牌；发挥为 GSK 代工的经验</span><span class="en">Sell capacity rather than brand; leverage the GSK contract-manufacturing track record</span></td>
+          <td><span class="vi">Chủ thương hiệu TPCN, distributor</span><span class="cn">保健品品牌商、经销商</span><span class="en">Supplement brand owners, distributors</span></td>
+          <td class="num">2.4×</td></tr>
+        <tr><td class="ctr">4</td>
+          <td><b><span class="vi">Công nghệ pellet làm điểm khác biệt</span><span class="cn">微丸技术差异化</span><span class="en">Pellet technology differentiation</span></b></td>
+          <td><span class="vi">Đưa 4–6 SKU pellet/CR lên sàn như "sản phẩm flagship" — nơi gần như không có đối thủ VN</span><span class="cn">将 4–6 个微丸/控释 SKU 作为旗舰产品 — 越南几乎无对手</span><span class="en">List 4–6 pellet/CR SKUs as flagships — almost no Vietnamese rival</span></td>
+          <td><span class="vi">Nhật, EU chuyên khoa</span><span class="cn">日本、欧盟专科渠道</span><span class="en">Japan, EU specialty channels</span></td>
+          <td class="num"><b style="color:#2E8B57;">3.6×</b></td></tr>
+        <tr><td class="ctr">5</td>
+          <td><b><span class="vi">Hai chiều: xuất khẩu + phân phối ngược</span><span class="cn">双向：出口 + 反向分销</span><span class="en">Two-way: export + reverse distribution</span></b></td>
+          <td><span class="vi">Dùng hệ thống 5 trung tâm phân phối để làm đại lý nhập khẩu cho đối tác nước ngoài vào VN</span><span class="cn">用 5 个配送中心为海外伙伴做越南进口分销</span><span class="en">Use the five distribution centres to import-distribute for foreign partners in Vietnam</span></td>
+          <td><span class="vi">Đối tác EU/Nhật muốn vào VN</span><span class="cn">欲进入越南的欧盟/日本伙伴</span><span class="en">EU/Japan partners entering Vietnam</span></td>
+          <td class="num">2.1×</td></tr>
+        <tr><td class="ctr">6</td>
+          <td><b><span class="vi">Đấu thầu &amp; NGO</span><span class="cn">招标与 NGO</span><span class="en">Tender &amp; NGO</span></b></td>
+          <td><span class="vi">Theo đuổi đấu thầu y tế tại châu Phi/Đông Nam Á — cần WHO PQ nên chỉ khả thi từ năm 2</span><span class="cn">争取非洲/东南亚医疗招标 — 需 WHO PQ，第二年才可行</span><span class="en">Pursue health tenders in Africa/SE Asia — needs WHO PQ, viable from year 2</span></td>
+          <td><span class="vi">Nhà thầu khu vực công</span><span class="cn">公共采购商</span><span class="en">Public procurement</span></td>
+          <td class="num">1.4× <span class="mini">(<span class="vi">năm 1</span><span class="cn">第 1 年</span><span class="en">year 1</span>)</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src-note">
+    <span class="vi">ROI dự kiến là mô hình của AM: (doanh thu tăng thêm ước tính) ÷ (chi phí vận hành kênh + quảng cáo trong 12 tháng). Đây là chỉ số so sánh tương đối giữa các chiến lược, không phải cam kết kết quả.</span>
+    <span class="cn">预期 ROI 为 AM 模型：(估算新增营收) ÷ (12 个月渠道运营 + 广告投入)。为策略间相对比较指标，非结果承诺。</span>
+    <span class="en">Expected ROI is an AM model: (estimated incremental revenue) ÷ (12-month channel operations + advertising cost). A relative comparison across strategies, not a performance guarantee.</span>
+  </p>
+
+  <h3 class="sub"><span class="vi">Lộ trình hành động 4 giai đoạn</span><span class="cn">四阶段行动路线图</span><span class="en">Four-phase action roadmap</span></h3>
+  <div class="phases">
+    <div class="phase">
+      <div class="pnum">Phase 1 · <span class="vi">Tháng 1–2</span><span class="cn">第 1–2 月</span><span class="en">Month 1–2</span></div>
+      <h5><span class="vi">Foundation — Nền tảng</span><span class="cn">基础建设</span><span class="en">Foundation</span></h5>
+      <ul>
+        <li><span class="vi">Xác minh Verified Supplier + tải GMP EU/Nhật</span><span class="cn">完成 Verified 认证并上传欧盟/日本 GMP</span><span class="en">Complete Verified Supplier and upload EU/Japan GMP</span></li>
+        <li><span class="vi">Bộ hồ sơ 8 trang tiếng Anh</span><span class="cn">8 页英文资料包</span><span class="en">Eight-page English dossier</span></li>
+        <li><span class="vi">30 SKU nòng cốt, ảnh chuẩn 1000×1000</span><span class="cn">30 个核心 SKU，1000×1000 标准图</span><span class="en">30 core SKUs with 1000×1000 images</span></li>
+        <li><span class="vi">Bảng giá FOB 3 tầng + điều khoản</span><span class="cn">三层 FOB 价格表与条款</span><span class="en">Three-tier FOB price list and terms</span></li>
+      </ul>
+    </div>
+    <div class="phase">
+      <div class="pnum">Phase 2 · <span class="vi">Tháng 3–5</span><span class="cn">第 3–5 月</span><span class="en">Month 3–5</span></div>
+      <h5><span class="vi">Visibility — Hiện diện</span><span class="cn">曝光</span><span class="en">Visibility</span></h5>
+      <ul>
+        <li><span class="vi">KWA cho 8 từ khóa chứng nhận</span><span class="cn">8 个认证类关键词 KWA</span><span class="en">KWA on 8 certification keywords</span></li>
+        <li><span class="vi">Đăng 4 bài chuyên môn/tháng (pellet, GMP, ổn định)</span><span class="cn">每月 4 篇专业内容</span><span class="en">Four technical posts per month</span></li>
+        <li><span class="vi">Mục tiêu 60 RFQ/tháng</span><span class="cn">目标每月 60 条 RFQ</span><span class="en">Target 60 RFQs/month</span></li>
+        <li><span class="vi">Tham gia CPhI + giới thiệu chéo lên sàn</span><span class="cn">参加 CPhI 并引流至平台</span><span class="en">Use CPhI presence to funnel to the platform</span></li>
+      </ul>
+    </div>
+    <div class="phase">
+      <div class="pnum">Phase 3 · <span class="vi">Tháng 6–9</span><span class="cn">第 6–9 月</span><span class="en">Month 6–9</span></div>
+      <h5><span class="vi">Conversion — Chuyển đổi</span><span class="cn">转化</span><span class="en">Conversion</span></h5>
+      <ul>
+        <li><span class="vi">SLA phản hồi &lt; 2 giờ, hồ sơ trong 24 giờ</span><span class="cn">2 小时内响应、24 小时内发档案</span><span class="en">&lt;2h response SLA, dossier within 24h</span></li>
+        <li><span class="vi">Chương trình mẫu miễn phí cho 10 buyer tiềm năng</span><span class="cn">为 10 个潜在线索提供免费样品</span><span class="en">Free samples for 10 qualified buyers</span></li>
+        <li><span class="vi">Chốt 3–5 đơn thử đầu tiên</span><span class="cn">成交 3–5 个试单</span><span class="en">Close the first 3–5 trial orders</span></li>
+        <li><span class="vi">Xây 20 đánh giá 5 sao đầu tiên</span><span class="cn">积累前 20 条五星评价</span><span class="en">Build the first 20 five-star reviews</span></li>
+      </ul>
+    </div>
+    <div class="phase">
+      <div class="pnum">Phase 4 · <span class="vi">Tháng 10–12</span><span class="cn">第 10–12 月</span><span class="en">Month 10–12</span></div>
+      <h5><span class="vi">Scale — Mở rộng</span><span class="cn">规模化</span><span class="en">Scale</span></h5>
+      <ul>
+        <li><span class="vi">Nhân đôi SKU lên 60, mở 2 ngôn ngữ gian hàng</span><span class="cn">SKU 扩至 60，新增 2 种语言</span><span class="en">Double SKUs to 60, add two storefront languages</span></li>
+        <li><span class="vi">Đàm phán hợp đồng khung 12 tháng với 2 distributor</span><span class="cn">与 2 家经销商签 12 个月框架协议</span><span class="en">Sign 12-month framework deals with 2 distributors</span></li>
+        <li><span class="vi">Khởi động hồ sơ WHO PQ</span><span class="cn">启动 WHO PQ 资料</span><span class="en">Start WHO PQ preparation</span></li>
+        <li><span class="vi">Đánh giá lại ROI và mở rộng ngân sách quảng cáo</span><span class="cn">复盘 ROI 并扩大广告预算</span><span class="en">Review ROI and scale ad budget</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 12 ================= -->
+<section class="card" id="s12">
+  <div class="sec-head">
+    <div class="sec-num">12</div>
+    <h2 class="sec-title">
+      <span class="vi">Phân Tích SWOT
+        <small>Điểm mạnh, điểm yếu, cơ hội và thách thức khi tham gia kênh B2B quốc tế</small>
+      </span>
+      <span class="cn">SWOT 分析
+        <small>参与国际 B2B 渠道的优势、劣势、机会与威胁</small>
+      </span>
+      <span class="en">SWOT Analysis
+        <small>Strengths, weaknesses, opportunities and threats for international B2B entry</small>
+      </span>
+    </h2>
+  </div>
+
+  <div class="swot">
+    <div class="swot-box sw-s">
+      <h4>STRENGTHS · <span class="vi">Điểm mạnh</span><span class="cn">优势</span><span class="en">Strengths</span></h4>
+      <ul class="blk-vi">
+        <li>Song chứng nhận GMP Nhật Bản (2010, 2017) và GMP Châu Âu (11/2019) — doanh nghiệp dược VN đầu tiên đạt cả hai.</li>
+        <li>300+ số đăng ký lưu hành, 400 bộ hồ sơ, 12 nhóm điều trị — danh mục đủ rộng để làm việc với distributor đa danh mục.</li>
+        <li>Công nghệ pellet/vi hạt và thuốc phóng thích kiểm soát — năng lực hiếm trong khu vực.</li>
+        <li>Kinh nghiệm xuất khẩu Nhật Bản liên tục từ 2011; đã mở Malaysia, Campuchia, Lào.</li>
+        <li>Đã từng sản xuất theo hợp đồng cho GSK (2010) — bằng chứng năng lực OEM quốc tế.</li>
+        <li>Hệ thống 5 trung tâm phân phối nội địa — có thể làm đại lý nhập khẩu cho đối tác.</li>
+      </ul>
+      <ul class="blk-cn">
+        <li>日本 GMP（2010、2017）与欧盟 GMP（2019/11）双认证 — 越南首家同时具备两项的企业。</li>
+        <li>300+ 注册号、400 套档案、12 个治疗领域 — 品类宽度足以对接多品类经销商。</li>
+        <li>微丸/微粒与控释技术 — 区域内稀缺能力。</li>
+        <li>自 2011 年起持续出口日本；已拓展马来西亚、柬埔寨、老挝。</li>
+        <li>曾为 GSK 代工（2010）— 国际 OEM 能力的实证。</li>
+        <li>5 个国内配送中心 — 可为海外伙伴承担进口分销。</li>
+      </ul>
+      <ul class="blk-en">
+        <li>Dual Japan GMP (2010, 2017) and EU GMP (Nov 2019) — first Vietnamese pharma firm to hold both.</li>
+        <li>300+ marketing authorisations, 400 dossiers, 12 therapeutic groups — broad enough for multi-category distributors.</li>
+        <li>Pellet/micro-particle and controlled-release technology — a rare regional capability.</li>
+        <li>Continuous Japan exports since 2011; already expanded into Malaysia, Cambodia, Laos.</li>
+        <li>Has manufactured under contract for GSK (2010) — proof of international OEM capability.</li>
+        <li>Five domestic distribution centres — can act as import distributor for partners.</li>
+      </ul>
+    </div>
+
+    <div class="swot-box sw-w">
+      <h4>WEAKNESSES · <span class="vi">Điểm yếu</span><span class="cn">劣势</span><span class="en">Weaknesses</span></h4>
+      <ul class="blk-vi">
+        <li>Chưa có gian hàng Alibaba.com — không tồn tại trong kết quả tìm kiếm mà buyer quốc tế dùng.</li>
+        <li>Hồ sơ năng lực chỉ có tiếng Việt, chưa được cấu trúc cho buyer nước ngoài.</li>
+        <li>Phụ thuộc ~90% nguyên liệu nhập khẩu — nhạy cảm tỉ giá và giá API.</li>
+        <li>Chưa có dây chuyền softgel, gummy, thuốc tiêm đông khô quy mô thương mại.</li>
+        <li>Đội ngũ chưa có kinh nghiệm vận hành kênh online B2B.</li>
+        <li>Chi phí chuyển đổi dây chuyền cao với đơn hàng nhỏ — lệch với hành vi buyer trên sàn.</li>
+        <li>Nhận diện thương hiệu quốc tế còn thấp so với tên tuổi trong nước.</li>
+      </ul>
+      <ul class="blk-cn">
+        <li>尚无 Alibaba.com 店铺 — 在国际买家使用的搜索结果中不存在。</li>
+        <li>能力档案仅越南语，未按海外买家结构整理。</li>
+        <li>原料约 90% 依赖进口 — 对汇率与 API 价格敏感。</li>
+        <li>缺乏软胶囊、软糖、冻干注射剂的商业化产线。</li>
+        <li>团队缺乏 B2B 线上渠道运营经验。</li>
+        <li>小批量换线成本高 — 与平台买家行为不匹配。</li>
+        <li>国际品牌认知低于其国内知名度。</li>
+      </ul>
+      <ul class="blk-en">
+        <li>No Alibaba.com storefront — absent from the search results international buyers use.</li>
+        <li>Capability dossier exists only in Vietnamese, not structured for foreign buyers.</li>
+        <li>~90% API import dependence — exposed to FX and API price swings.</li>
+        <li>No commercial-scale softgel, gummy or lyophilised injectable lines.</li>
+        <li>Team lacks B2B online-channel operating experience.</li>
+        <li>High changeover cost on small batches — misaligned with platform buyer behaviour.</li>
+        <li>International brand recognition lags domestic reputation.</li>
+      </ul>
+    </div>
+
+    <div class="swot-box sw-o">
+      <h4>OPPORTUNITIES · <span class="vi">Cơ hội</span><span class="cn">机会</span><span class="en">Opportunities</span></h4>
+      <ul class="blk-vi">
+        <li>Không có nhà cung cấp Việt Nam nào trong ngành dược thành phẩm đạt GMP EU hiện diện trên sàn — khoảng trống định vị.</li>
+        <li>EVFTA (0% thuế) và UKVFTA mở cửa EU/Anh — nơi Tây Ban Nha tăng 62,9% và Anh tăng 37,9% nhập khẩu từ 2021.</li>
+        <li>CPTPP với Nhật Bản và Canada — thị trường SAVIpharm đã có nền tảng và uy tín.</li>
+        <li>Nhu cầu đa dạng hóa nguồn cung khỏi Ấn Độ/Trung Quốc của các distributor EU.</li>
+        <li>Chính phủ đặt mục tiêu xuất khẩu dược US$1 tỷ; KCN dược Hưng Yên (300 ha) khởi công Q2/2026.</li>
+        <li>Thị trường nội địa US$8,8 tỷ (2026) vẫn là bệ đỡ dòng tiền để đầu tư ra nước ngoài.</li>
+        <li>Xu hướng OEM/nhãn riêng tăng — khớp năng lực sản xuất theo hợp đồng.</li>
+      </ul>
+      <ul class="blk-cn">
+        <li>平台上没有具备欧盟 GMP 的越南成品药供应商 — 定位空白。</li>
+        <li>EVFTA（零关税）与 UKVFTA 打开欧盟/英国 — 西班牙自 2021 年进口增 62.9%、英国增 37.9%。</li>
+        <li>CPTPP 覆盖日本与加拿大 — SAVIpharm 已有基础与信誉。</li>
+        <li>欧盟经销商寻求摆脱印度/中国单一来源的需求上升。</li>
+        <li>政府设定 10 亿美元医药出口目标；兴安 300 公顷医药工业园 2026 年二季度开工。</li>
+        <li>国内 88 亿美元市场（2026）为海外扩张提供现金流支撑。</li>
+        <li>OEM/贴牌趋势上升 — 契合代工能力。</li>
+      </ul>
+      <ul class="blk-en">
+        <li>No EU-GMP Vietnamese finished-pharma supplier is present on the platform — a clear positioning gap.</li>
+        <li>EVFTA (0% duty) and UKVFTA open the EU/UK — where Spain's imports rose 62.9% and the UK's 37.9% since 2021.</li>
+        <li>CPTPP covers Japan and Canada — markets where SAVIpharm already has foundations and credibility.</li>
+        <li>Rising demand among EU distributors to diversify away from India/China single sourcing.</li>
+        <li>The government targets US$1bn in pharma exports; the 300-ha Hung Yen pharma park breaks ground in Q2/2026.</li>
+        <li>A US$8.8bn domestic market (2026) funds overseas expansion.</li>
+        <li>Growing OEM/private-label demand matches contract-manufacturing capability.</li>
+      </ul>
+    </div>
+
+    <div class="swot-box sw-t">
+      <h4>THREATS · <span class="vi">Thách thức</span><span class="cn">威胁</span><span class="en">Threats</span></h4>
+      <ul class="blk-vi">
+        <li>Ấn Độ (US$25,9 tỷ xuất khẩu) và Trung Quốc cạnh tranh bằng giá ở phân khúc Generic phổ thông.</li>
+        <li>Italy tăng 35,6% và Slovenia tăng 31,8% xuất khẩu — áp lực từ chính nội khối EU.</li>
+        <li>Rào cản đăng ký lưu hành tại nước nhập khẩu kéo dài 12–24 tháng, chi phí cao.</li>
+        <li>Yêu cầu ngày càng chặt về truy xuất nguồn gốc, serialisation và ESG từ EU.</li>
+        <li>Biến động giá API và logistics biển làm xói mòn biên lợi nhuận báo giá dài hạn.</li>
+        <li>Cạnh tranh nội địa: các doanh nghiệp dược lớn (DHG, IMP, Pymepharco) có quy mô lớn hơn nhiều.</li>
+        <li>Rủi ro tỉ giá VND/USD và EUR ảnh hưởng trực tiếp hợp đồng 12 tháng.</li>
+      </ul>
+      <ul class="blk-cn">
+        <li>印度（出口 259 亿美元）与中国在普通仿制药以价格竞争。</li>
+        <li>意大利出口增 35.6%、斯洛文尼亚增 31.8% — 来自欧盟内部的压力。</li>
+        <li>进口国注册壁垒长达 12–24 个月且成本高。</li>
+        <li>欧盟对可追溯性、序列化与 ESG 的要求日益严格。</li>
+        <li>API 与海运价格波动侵蚀长周期报价利润。</li>
+        <li>国内竞争：DHG、IMP、Pymepharco 等规模远大于 SAVIpharm。</li>
+        <li>VND/USD 与 EUR 汇率风险直接影响 12 个月合同。</li>
+      </ul>
+      <ul class="blk-en">
+        <li>India (US$25.9bn exports) and China compete on price in commodity generics.</li>
+        <li>Italy (+35.6%) and Slovenia (+31.8%) export growth — pressure from within the EU itself.</li>
+        <li>Import-market registration barriers run 12–24 months at high cost.</li>
+        <li>Tightening EU requirements on traceability, serialisation and ESG.</li>
+        <li>API and ocean-freight volatility erodes margins on long-validity quotes.</li>
+        <li>Domestic competition: DHG, IMP and Pymepharco are far larger.</li>
+        <li>VND/USD and EUR exposure directly affects 12-month contracts.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="chart-box">
+    <div class="ttl"><span class="vi">Chỉ số ưu tiên hành động theo từng nhóm SWOT (cao = cần xử lý ngay)</span><span class="cn">SWOT 各象限的行动优先级指数（越高越需立即处理）</span><span class="en">Action priority index by SWOT quadrant (higher = act first)</span></div>
+    <div class="canvas-holder short"><canvas id="ch12_priority"></canvas></div>
+  </div>
+</section>
+
+<!-- ================= 13 ================= -->
+<section class="card" id="s13">
+  <div class="sec-head">
+    <div class="sec-num">13</div>
+    <h2 class="sec-title">
+      <span class="vi">Đề Xuất Đầu Tư &amp; ROI
+        <small>So sánh 3 cấp gói, phân tích chi phí – lợi ích và dự phóng hoàn vốn năm đầu</small>
+      </span>
+      <span class="cn">投资建议与回报
+        <small>三档套餐对比、成本效益分析与首年回本预测</small>
+      </span>
+      <span class="en">Investment Proposal &amp; ROI
+        <small>Three package tiers, cost–benefit analysis and first-year payback projection</small>
+      </span>
+    </h2>
+  </div>
+
+  <p class="sec-lead blk-vi">Với một doanh nghiệp đã có chứng nhận quốc tế nhưng chưa có hiện diện số, đầu tư vào kênh B2B không phải là "thêm một kênh bán" mà là <b>chuyển đổi chứng nhận thành doanh thu</b>. Chi phí dưới đây là khung tham khảo để lập kế hoạch; báo giá chính thức do AM xác nhận theo chính sách hiện hành.</p>
+  <p class="sec-lead blk-cn">对已具备国际认证但缺乏数字化存在的企业而言，投入 B2B 渠道不是"多一个销售渠道"，而是<b>把认证转化为营收</b>。下列费用为规划参考区间，正式报价由 AM 按现行政策确认。</p>
+  <p class="sec-lead blk-en">For a company that already holds international certifications but has no digital presence, investing in the B2B channel is not "one more sales channel" — it is <b>converting certification into revenue</b>. Costs below are planning ranges; formal pricing is confirmed by the AM under current policy.</p>
+
+  <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th><span class="vi">Hạng mục</span><span class="cn">项目</span><span class="en">Item</span></th>
+          <th>Basic</th>
+          <th>+ KWA <span class="mini">(<span class="vi">khuyến nghị</span><span class="cn">推荐</span><span class="en">recommended</span>)</span></th>
+          <th>Verified Premium</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="vi">Hiển thị &amp; tìm kiếm</span><span class="cn">展示与搜索</span><span class="en">Visibility &amp; search</span></td>
+          <td><span class="vi">Gian hàng cơ bản, không ưu tiên</span><span class="cn">基础店铺，无优先</span><span class="en">Basic storefront, no priority</span></td>
+          <td><span class="vi">Ưu tiên từ khóa ngành dược</span><span class="cn">医药关键词优先</span><span class="en">Priority on pharma keywords</span></td>
+          <td><span class="vi">Ưu tiên + vị trí trang chủ ngành</span><span class="cn">优先 + 行业首页位置</span><span class="en">Priority + industry homepage placement</span></td></tr>
+        <tr><td>Verified Supplier</td>
+          <td>—</td>
+          <td>—</td>
+          <td><b style="color:#2E8B57;">✓</b></td></tr>
+        <tr><td><span class="vi">Huy hiệu GMP / chứng nhận</span><span class="cn">GMP / 认证标识</span><span class="en">GMP / certification badge</span></td>
+          <td><span class="vi">Chỉ mô tả trong nội dung</span><span class="cn">仅正文描述</span><span class="en">In body copy only</span></td>
+          <td><span class="vi">Chỉ mô tả trong nội dung</span><span class="cn">仅正文描述</span><span class="en">In body copy only</span></td>
+          <td><b style="color:#2E8B57;">✓ <span class="vi">hiển thị trên thẻ sản phẩm</span><span class="cn">显示于产品卡</span><span class="en">shown on product cards</span></b></td></tr>
+        <tr><td>Số SKU <span class="vi">đề xuất</span><span class="cn">建议</span><span class="en">recommended</span></td>
+          <td>10–15</td><td>30</td><td>60+</td></tr>
+        <tr><td>RFQ <span class="vi">dự kiến / tháng</span><span class="cn">预计/月</span><span class="en">expected / month</span></td>
+          <td>8–15</td><td>40–60</td><td>80–120</td></tr>
+        <tr><td><span class="vi">Chi phí tham khảo / năm</span><span class="cn">参考年费</span><span class="en">Indicative cost / year</span></td>
+          <td class="num">~US$4.000</td><td class="num"><b>~US$12.000</b></td><td class="num">~US$24.000</td></tr>
+        <tr><td><span class="vi">Chi phí vận hành nội bộ / năm</span><span class="cn">内部运营成本/年</span><span class="en">Internal ops cost / year</span></td>
+          <td class="num">~US$6.000</td><td class="num">~US$6.000</td><td class="num">~US$12.000</td></tr>
+        <tr><td><span class="vi">Tổng đầu tư năm 1</span><span class="cn">首年总投入</span><span class="en">Total year-1 investment</span></td>
+          <td class="num">~US$10.000</td><td class="num"><b>~US$18.000</b></td><td class="num">~US$36.000</td></tr>
+        <tr><td><span class="vi">Doanh thu kỳ vọng năm 1</span><span class="cn">首年预期营收</span><span class="en">Expected year-1 revenue</span></td>
+          <td class="num">US$40–70K</td><td class="num"><b>US$150–220K</b></td><td class="num">US$300–450K</td></tr>
+        <tr style="background:#EAF7EF;"><td><b><span class="vi">Thời gian hoàn vốn</span><span class="cn">回本周期</span><span class="en">Payback period</span></b></td>
+          <td class="num">12–16 <span class="vi">tháng</span><span class="cn">个月</span><span class="en">mo.</span></td>
+          <td class="num"><b style="color:#1E6B3E;">7–9 <span class="vi">tháng</span><span class="cn">个月</span><span class="en">mo.</span></b></td>
+          <td class="num">10–13 <span class="vi">tháng</span><span class="cn">个月</span><span class="en">mo.</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src-note">
+    <span class="vi">Chi phí là khung tham khảo để lập kế hoạch, không phải báo giá. Doanh thu kỳ vọng dựa trên mô hình phễu: RFQ × tỉ lệ phản hồi × tỉ lệ chốt 2,5–5% × giá trị đơn trung bình US$18.000. Toàn bộ số liệu cần được AM xác nhận lại với khách hàng.</span>
+    <span class="cn">费用为规划参考区间，非正式报价。预期营收基于漏斗模型：RFQ × 响应率 × 成交率 2.5–5% × 平均订单 1.8 万美元。所有数据须由 AM 与客户复核确认。</span>
+    <span class="en">Costs are planning ranges, not quotations. Expected revenue follows a funnel model: RFQ × response rate × 2.5–5% close rate × US$18,000 average order. All figures must be re-confirmed by the AM with the client.</span>
+  </p>
+
+  <div class="chart-box">
+    <div class="ttl"><span class="vi">Dự phóng hoàn vốn năm đầu — gói +KWA (US$ lũy kế)</span><span class="cn">首年回本预测 — +KWA 套餐（累计美元）</span><span class="en">First-year payback projection — +KWA package (cumulative US$)</span></div>
+    <div class="sub"><span class="vi">Giả định: đầu tư US$1.500/tháng; biên lợi nhuận gộp 30%; đơn hàng đầu tiên từ tháng 3</span><span class="cn">假设：每月投入 1,500 美元；毛利率 30%；首单自第 3 个月起</span><span class="en">Assumptions: US$1,500/month investment; 30% gross margin; first orders from month 3</span></div>
+    <div class="canvas-holder tall"><canvas id="ch13_roi"></canvas></div>
+  </div>
+
+  <h3 class="sub"><span class="vi">Các phần bổ sung cần có để hồ sơ hoàn chỉnh</span><span class="cn">完善档案所需补充材料</span><span class="en">Additions needed for a complete dossier</span></h3>
+  <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th><span class="vi">Hạng mục cần bổ sung</span><span class="cn">需补充项</span><span class="en">Item to add</span></th>
+          <th><span class="vi">Vì sao cần</span><span class="cn">原因</span><span class="en">Why needed</span></th>
+          <th><span class="vi">Hạn hoàn thành</span><span class="cn">完成期限</span><span class="en">Deadline</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="vi">Bản scan GMP EU + GMP Nhật (bản tiếng Anh)</span><span class="cn">欧盟 GMP + 日本 GMP 英文扫描件</span><span class="en">EU GMP + Japan GMP certificates (English)</span></td>
+          <td><span class="vi">Yếu tố quyết định để vào shortlist của buyer EU/Nhật</span><span class="cn">进入欧盟/日本买家短名单的决定性因素</span><span class="en">The decisive factor for EU/Japan shortlisting</span></td>
+          <td><span class="vi">Tuần 1</span><span class="cn">第 1 周</span><span class="en">Week 1</span></td></tr>
+        <tr><td><span class="vi">Danh mục 30 SKU kèm số đăng ký &amp; quy cách đóng gói</span><span class="cn">30 个 SKU 清单（含注册号与包装规格）</span><span class="en">30-SKU list with registration numbers and pack specs</span></td>
+          <td><span class="vi">Buyer cần đối chiếu với danh mục được phép nhập khẩu tại nước họ</span><span class="cn">买家需与其国家允许进口的清单核对</span><span class="en">Buyers must cross-check against their importable list</span></td>
+          <td><span class="vi">Tuần 2</span><span class="cn">第 2 周</span><span class="en">Week 2</span></td></tr>
+        <tr><td><span class="vi">COA mẫu + dữ liệu độ ổn định 24–36 tháng</span><span class="cn">COA 样本 + 24–36 个月稳定性数据</span><span class="en">Sample COA + 24–36 month stability data</span></td>
+          <td><span class="vi">Bắt buộc ở bước thẩm định kỹ thuật</span><span class="cn">技术审核阶段必需</span><span class="en">Mandatory at technical review</span></td>
+          <td><span class="vi">Tuần 3</span><span class="cn">第 3 周</span><span class="en">Week 3</span></td></tr>
+        <tr><td><span class="vi">Video nhà máy 3–5 phút có phụ đề tiếng Anh</span><span class="cn">3–5 分钟工厂视频（英文字幕）</span><span class="en">3–5 minute factory video with English subtitles</span></td>
+          <td><span class="vi">Giảm số vòng hỏi đáp; tăng tỉ lệ phản hồi RFQ</span><span class="cn">减少往返问询、提升 RFQ 回应率</span><span class="en">Cuts Q&amp;A rounds; lifts RFQ response rate</span></td>
+          <td><span class="vi">Tuần 4</span><span class="cn">第 4 周</span><span class="en">Week 4</span></td></tr>
+        <tr><td><span class="vi">Bảng giá FOB 3 tầng theo Incoterms 2020</span><span class="cn">基于 Incoterms 2020 的三层 FOB 价格表</span><span class="en">Three-tier FOB price list under Incoterms 2020</span></td>
+          <td><span class="vi">Buyer so sánh giá ngay trong 48 giờ đầu</span><span class="cn">买家在最初 48 小时内比价</span><span class="en">Buyers compare pricing within the first 48 hours</span></td>
+          <td><span class="vi">Tuần 4</span><span class="cn">第 4 周</span><span class="en">Week 4</span></td></tr>
+        <tr><td><span class="vi">Chứng nhận Halal / ISO 22000 (nếu nhắm TPCN Trung Đông)</span><span class="cn">清真 / ISO 22000 认证（若瞄准中东保健品）</span><span class="en">Halal / ISO 22000 (if targeting Middle East supplements)</span></td>
+          <td><span class="vi">Điều kiện bắt buộc cho phân khúc nhãn riêng tại UAE/GCC</span><span class="cn">UAE/GCC 贴牌细分的必备条件</span><span class="en">Mandatory for UAE/GCC private-label segment</span></td>
+          <td><span class="vi">Tháng 4–6</span><span class="cn">第 4–6 月</span><span class="en">Month 4–6</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= 14 ================= -->
+<section class="card" id="s14">
+  <div class="sec-head">
+    <div class="sec-num">14</div>
+    <h2 class="sec-title">
+      <span class="vi">Kết Luận &amp; Khuyến Nghị
+        <small>Đánh giá tiềm năng ngành và 6 hành động ưu tiên cho SAVIpharm</small>
+      </span>
+      <span class="cn">结论与建议
+        <small>行业潜力评估与 SAVIpharm 的六项优先行动</small>
+      </span>
+      <span class="en">Conclusion &amp; Recommendations
+        <small>Sector potential verdict and six priority actions for SAVIpharm</small>
+      </span>
+    </h2>
+  </div>
+
+  <div class="verdict">
+    <div class="vt"><span class="vi">Đánh giá tổng thể</span><span class="cn">总体评估</span><span class="en">Overall verdict</span></div>
+    <div class="vm">
+      <span class="vi">TIỀM NĂNG CAO — nên tham gia ngay trong Q1/2027, ưu tiên gói + KWA.</span>
+      <span class="cn">潜力高 — 建议 2027 年一季度即入场，优先 +KWA 套餐。</span>
+      <span class="en">HIGH POTENTIAL — enter in Q1/2027, prioritising the +KWA package.</span>
+    </div>
+    <div class="vd">
+      <span class="vi">Lý do: (1) ngành dược toàn cầu US$2.150 tỷ, tăng 8,19%/năm; (2) SAVIpharm sở hữu tổ hợp chứng nhận mà không đối thủ Việt nào trên sàn có; (3) khoảng trống định vị rõ ràng ở phân khúc "Generic chất lượng cao từ Việt Nam"; (4) ba cửa FTA 0% (EU, UK, CPTPP) đang mở. Rủi ro chính không phải là cạnh tranh mà là <b>chậm chân</b> — vị trí "nhà cung cấp GMP EU đầu tiên của Việt Nam trên Alibaba.com" chỉ có một.</span>
+      <span class="cn">理由：(1) 全球医药市场 2.15 万亿美元，年增 8.19%；(2) SAVIpharm 拥有平台上任何越南对手都不具备的认证组合；(3) 在"来自越南的高品质仿制药"细分存在明确空白；(4) 三个零关税 FTA 通道（欧盟、英国、CPTPP）已打开。主要风险不是竞争，而是<b>动作太慢</b>——"越南首家欧盟 GMP 供应商"的位置只有一个。</span>
+      <span class="en">Reasons: (1) a US$2,150bn global market growing 8.19% a year; (2) SAVIpharm holds a certification combination no Vietnamese rival on the platform has; (3) a clear positioning gap in "high-quality generics from Vietnam"; (4) three 0% FTA doors (EU, UK, CPTPP) are open. The main risk is not competition but <b>being late</b> — there is only one "first EU-GMP Vietnamese supplier on Alibaba.com" position.</span>
+    </div>
+  </div>
+
+  <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th><span class="vi">Ưu tiên</span><span class="cn">优先级</span><span class="en">Priority</span></th>
+          <th><span class="vi">Hành động</span><span class="cn">行动</span><span class="en">Action</span></th>
+          <th><span class="vi">Kết quả kỳ vọng</span><span class="cn">预期结果</span><span class="en">Expected outcome</span></th>
+          <th><span class="vi">Thời hạn</span><span class="cn">期限</span><span class="en">Timeline</span></th>
+          <th><span class="vi">Người chịu trách nhiệm</span><span class="cn">负责人</span><span class="en">Owner</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="ctr"><b style="color:#C0392B;">P1</b></td>
+          <td><span class="vi">Xác minh Verified Supplier, tải GMP EU + Nhật lên hồ sơ</span><span class="cn">完成 Verified 认证，上传欧盟 + 日本 GMP</span><span class="en">Complete Verified Supplier, upload EU + Japan GMP</span></td>
+          <td><span class="vi">Huy hiệu chứng nhận hiển thị trên mọi thẻ sản phẩm</span><span class="cn">认证标识显示于所有产品卡</span><span class="en">Certification badge on every product card</span></td>
+          <td><span class="vi">Tuần 1–3</span><span class="cn">第 1–3 周</span><span class="en">Week 1–3</span></td>
+          <td>SAVIpharm + AM</td></tr>
+        <tr><td class="ctr"><b style="color:#C0392B;">P1</b></td>
+          <td><span class="vi">Đưa 30 SKU nòng cốt lên gian hàng (60% nhóm mạn tính)</span><span class="cn">上架 30 个核心 SKU（60% 为慢病品类）</span><span class="en">List 30 core SKUs (60% chronic care)</span></td>
+          <td><span class="vi">Có thể nhận RFQ ngay khi mở gian hàng</span><span class="cn">开店即可接 RFQ</span><span class="en">Ready to receive RFQs from day one</span></td>
+          <td><span class="vi">Tuần 3–8</span><span class="cn">第 3–8 周</span><span class="en">Week 3–8</span></td>
+          <td>SAVIpharm</td></tr>
+        <tr><td class="ctr"><b>P2</b></td>
+          <td><span class="vi">Bộ hồ sơ 8 trang tiếng Anh + SLA phản hồi &lt; 2 giờ, gửi hồ sơ &lt; 24 giờ</span><span class="cn">8 页英文资料包 + 2 小时内响应、24 小时内发档案</span><span class="en">Eight-page English dossier + &lt;2h reply, &lt;24h document SLA</span></td>
+          <td><span class="vi">Tăng tỉ lệ vào shortlist từ ~40% lên &gt; 80%</span><span class="cn">进入短名单概率由约 40% 提升至 80% 以上</span><span class="en">Shortlist rate from ~40% to &gt;80%</span></td>
+          <td><span class="vi">Tuần 2–4</span><span class="cn">第 2–4 周</span><span class="en">Week 2–4</span></td>
+          <td>SAVIpharm</td></tr>
+        <tr><td class="ctr"><b>P2</b></td>
+          <td><span class="vi">Chạy KWA cho 8 từ khóa chứng nhận (EU GMP, Japan GMP, pellet, metformin…)</span><span class="cn">就 8 个认证类关键词投放 KWA</span><span class="en">Run KWA on 8 certification keywords</span></td>
+          <td><span class="vi">40–60 RFQ/tháng từ tháng thứ 3</span><span class="cn">自第 3 月起每月 40–60 条 RFQ</span><span class="en">40–60 RFQs/month from month 3</span></td>
+          <td><span class="vi">Tháng 2–4</span><span class="cn">第 2–4 月</span><span class="en">Month 2–4</span></td>
+          <td>AM</td></tr>
+        <tr><td class="ctr"><b>P3</b></td>
+          <td><span class="vi">Chương trình mẫu miễn phí cho 10 buyer tiềm năng nhất</span><span class="cn">为 10 个最优潜在线索提供免费样品</span><span class="en">Free-sample programme for the 10 best-qualified buyers</span></td>
+          <td><span class="vi">Chốt 3–5 đơn thử, lấy 20 đánh giá đầu tiên</span><span class="cn">成交 3–5 个试单，取得前 20 条评价</span><span class="en">3–5 trial orders and the first 20 reviews</span></td>
+          <td><span class="vi">Tháng 4–6</span><span class="cn">第 4–6 月</span><span class="en">Month 4–6</span></td>
+          <td>SAVIpharm + AM</td></tr>
+        <tr><td class="ctr"><b>P3</b></td>
+          <td><span class="vi">Hợp đồng khung 12 tháng với 2 distributor EU/ASEAN</span><span class="cn">与 2 家欧盟/东盟经销商签 12 个月框架协议</span><span class="en">12-month framework contracts with 2 EU/ASEAN distributors</span></td>
+          <td><span class="vi">Doanh thu định kỳ, ổn định kế hoạch sản xuất</span><span class="cn">形成周期营收，稳定生产计划</span><span class="en">Recurring revenue, stable production planning</span></td>
+          <td><span class="vi">Tháng 9–12</span><span class="cn">第 9–12 月</span><span class="en">Month 9–12</span></td>
+          <td>SAVIpharm</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight">
+    <span class="vi"><strong>Bước tiếp theo trong 7 ngày:</strong> (1) AM gửi báo giá chính thức 3 cấp gói và lịch onboarding; (2) SAVIpharm cử 1 đầu mối chịu trách nhiệm kênh quốc tế; (3) hai bên chốt danh sách 30 SKU khởi điểm dựa trên ma trận "số đăng ký sẵn có × nhu cầu RFQ × biên lợi nhuận"; (4) đặt lịch chụp ảnh sản phẩm chuẩn và quay video nhà máy; (5) AM chuẩn bị bản nháp nội dung gian hàng 3 ngôn ngữ để khách hàng duyệt. Toàn bộ lộ trình có thể hoàn tất trong 8 tuần nếu hồ sơ được cung cấp đúng hạn.</span>
+    <span class="cn"><strong>未来 7 天的下一步：</strong>(1) AM 发送三档套餐正式报价与入驻时间表；(2) SAVIpharm 指定一名国际渠道负责人；(3) 双方按"现有注册号 × RFQ 需求 × 毛利"矩阵确定 30 个起步 SKU；(4) 安排标准产品拍摄与工厂视频制作；(5) AM 准备三语店铺内容初稿供客户审核。若资料按期提供，全流程可在 8 周内完成。</span>
+    <span class="en"><strong>Next steps within 7 days:</strong> (1) the AM sends formal pricing for the three tiers plus an onboarding schedule; (2) SAVIpharm appoints a single international-channel owner; (3) both sides lock the 30-SKU starter list using a "existing registrations × RFQ demand × gross margin" matrix; (4) schedule standard product photography and the factory video; (5) the AM prepares a trilingual storefront draft for client approval. The whole path can be completed in 8 weeks if documents arrive on time.</span>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer class="ftr">
+  <div class="ftr-top">
+    <div class="wrap">
+      <img src="https://s.alicdn.com/@logo/logo_en_light_horizontal_default_full.png" alt="Alibaba.com">
+      <span>Alibaba.com — GGS Vietnam</span>
+      <span>DOC-IND-PHARMA-2026-001 · v1.0</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="ftr-cols">
+      <div>
+        <h6><span class="vi">Giới thiệu</span><span class="cn">关于</span><span class="en">About</span></h6>
+        <p class="blk-vi">Alibaba.com là nền tảng thương mại B2B toàn cầu kết nối hơn 20 triệu người mua tại hơn 190 quốc gia và vùng lãnh thổ với các nhà cung cấp đã được xác minh.</p>
+        <p class="blk-cn">Alibaba.com 是全球 B2B 贸易平台，连接 190 多个国家和地区的 2,000 多万买家与经过认证的供应商。</p>
+        <p class="blk-en">Alibaba.com is a global B2B trade platform connecting over 20 million buyers in more than 190 countries and regions with verified suppliers.</p>
+      </div>
+      <div>
+        <h6><span class="vi">Liên hệ</span><span class="cn">联系方式</span><span class="en">Contact</span></h6>
+        <ul>
+          <li>GGS Vietnam — Account Management</li>
+          <li>alibaba.com</li>
+          <li><span class="vi">Báo cáo soạn riêng cho SAVIpharm J.S.C</span><span class="cn">为 SAVIpharm J.S.C 定制编制</span><span class="en">Prepared exclusively for SAVIpharm J.S.C</span></li>
+        </ul>
+      </div>
+      <div>
+        <h6><span class="vi">Pháp lý</span><span class="cn">法律声明</span><span class="en">Legal</span></h6>
+        <p class="blk-vi">Tài liệu mang tính chất tham khảo và tư vấn thương mại. Số liệu thị trường lấy từ nguồn công khai, có thể thay đổi. Không cấu thành cam kết về doanh thu hay kết quả kinh doanh.</p>
+        <p class="blk-cn">本文件仅供商业参考与咨询之用。市场数据取自公开来源，可能变动。不构成对营收或经营结果的承诺。</p>
+        <p class="blk-en">This document is for commercial reference and advisory purposes. Market data comes from public sources and may change. It does not constitute a commitment to revenue or business results.</p>
+      </div>
+      <div>
+        <h6><span class="vi">Nguồn dữ liệu</span><span class="cn">数据来源</span><span class="en">Data sources</span></h6>
+        <ul>
+          <li>World Bank WITS / UN Comtrade (HS 30)</li>
+          <li>Fortune Business Insights · Grand View Research</li>
+          <li>DataVault Insights / ITC (HS 3003–3004)</li>
+          <li>Vietnam MoH — Drug Administration of Vietnam</li>
+          <li>General Department of Vietnam Customs / VITIC</li>
+          <li>Alibaba.com storefront survey (12/2026)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="ftr-bottom">
+    <div class="wrap">
+      <span>DOC-IND-PHARMA-2026-001 | v1.0 | 09/12/2026</span>
+      <span>© 2026 Alibaba.com — GGS Vietnam. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================= LANGUAGE SWITCHER ================= */
+function switchLang(lang){
+  document.documentElement.className = 'lang-' + lang;
+  document.documentElement.setAttribute('lang', lang);
+  document.querySelectorAll('.lang-switcher button').forEach(function(btn){
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+  if (window.Chart && window._charts) {
+    Object.keys(window._charts).forEach(function(k){
+      try { window._charts[k].resize(); } catch(e){}
+    });
+  }
+}
+
+/* ================= CHART DEFAULTS ================= */
+(function(){
+  var NAVY='#1B365D', ORANGE='#E8740C', GREEN='#2E8B57', GOLD='#C9A227',
+      SLATE='#5A6072', GRID='#E2E8F0', BLUE='#2D5AA0', RED='#C0392B', TEAL='#3E8E9E';
+
+  Chart.defaults.font.family = "'Be Vietnam Pro','Inter','Noto Sans SC',sans-serif";
+  Chart.defaults.font.size = 11;
+  Chart.defaults.color = SLATE;
+  Chart.defaults.plugins.legend.labels.boxWidth = 12;
+  Chart.defaults.plugins.legend.labels.boxHeight = 12;
+  Chart.defaults.plugins.legend.labels.usePointStyle = true;
+  Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(27,54,93,.94)';
+  Chart.defaults.plugins.tooltip.padding = 10;
+  Chart.defaults.plugins.tooltip.cornerRadius = 6;
+  Chart.defaults.plugins.tooltip.titleFont = {size:12, weight:'700'};
+  Chart.defaults.plugins.tooltip.bodyFont = {size:11.5};
+
+  var els = document.querySelectorAll('canvas');
+  els.forEach(function(c){ c.style.maxWidth='100%'; });
+
+  window._charts = {};
+
+  function grid(){ return {color:GRID, drawBorder:false}; }
+
+  /* ---------- 01 SIZE ---------- */
+  window._charts.ch01_size = new Chart(document.getElementById('ch01_size'), {
+    data:{
+      labels:['2026','2028F','2030F','2032F','2034F'],
+      datasets:[
+        {type:'bar', label:'Base case (8.19% CAGR)', data:[2150,2517,2946,3448,4035],
+         backgroundColor:'rgba(27,54,93,.82)', borderRadius:5, barPercentage:.62, order:2},
+        {type:'line', label:'Conservative (6.2% CAGR)', data:[1800,2030,2290,2582,2912],
+         borderColor:ORANGE, backgroundColor:ORANGE, borderWidth:2.5, tension:.32,
+         pointRadius:4, pointBackgroundColor:'#fff', pointBorderWidth:2, order:1}
+      ]
+    },
+    options:{ responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{position:'bottom'}, tooltip:{callbacks:{label:function(c){return c.dataset.label+': US$'+c.parsed.y+' bn';}}}},
+      scales:{ y:{beginAtZero:false, suggestedMin:1500, grid:grid(), ticks:{callback:function(v){return 'US$'+v+'B';}}}, x:{grid:{display:false}} } }
+  });
+
+  /* ---------- 01 SEGMENTS ---------- */
+  window._charts.ch01_seg = new Chart(document.getElementById('ch01_seg'), {
+    type:'doughnut',
+    data:{ labels:['Branded / patented','Generics','Biologics & biosimilars','Nutraceuticals','APIs & excipients'],
+      datasets:[{ data:[48,21,22,6,3],
+        backgroundColor:[NAVY,ORANGE,GREEN,GOLD,SLATE], borderColor:'#fff', borderWidth:2, hoverOffset:8 }]},
+    options:{ responsive:true, maintainAspectRatio:false, cutout:'58%',
+      plugins:{ legend:{position:'bottom', labels:{padding:10}} } }
+  });
+
+  /* ---------- 01 GROWTH ---------- */
+  window._charts.ch01_growth = new Chart(document.getElementById('ch01_growth'), {
+    type:'bar',
+    data:{ labels:['Biologics','Nutraceuticals','Branded','APIs','Generics'],
+      datasets:[{ label:'% / year', data:[10.5,9,8,7,6],
+        backgroundColor:[GREEN,GOLD,NAVY,SLATE,ORANGE], borderRadius:5, barPercentage:.66 }]},
+    options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{display:false}, tooltip:{callbacks:{label:function(c){return c.parsed.x+'%/year';}}}},
+      scales:{ x:{beginAtZero:true, grid:grid(), ticks:{callback:function(v){return v+'%';}}}, y:{grid:{display:false}} } }
+  });
+
+  /* ---------- 02 TREND ---------- */
+  var M = ['T01','T02','T03','T04','T05','T06','T07','T08','T09','T10','T11','T12'];
+  window._charts.ch02_trend = new Chart(document.getElementById('ch02_trend'), {
+    type:'line',
+    data:{ labels:M, datasets:[
+      {label:'RFQ index', data:[100,104,108,112,109,106,111,118,124,121,128,133],
+       borderColor:ORANGE, backgroundColor:'rgba(232,116,12,.10)', borderWidth:2.8, tension:.34, fill:true, pointRadius:3},
+      {label:'Search index', data:[100,102,107,110,108,104,109,115,122,119,125,130],
+       borderColor:BLUE, backgroundColor:'transparent', borderWidth:2.2, tension:.34, pointRadius:3, borderDash:[5,3]},
+      {label:'API price index', data:[100,101,103,104,103,102,104,106,107,105,106,107],
+       borderColor:SLATE, backgroundColor:'transparent', borderWidth:2, tension:.3, pointRadius:2.5}
+    ]},
+    options:{ responsive:true, maintainAspectRatio:false,
+      interaction:{mode:'index', intersect:false},
+      plugins:{legend:{position:'bottom'}},
+      scales:{ y:{suggestedMin:90, grid:grid()}, x:{grid:{display:false}} } }
+  });
+
+  /* ---------- 02 RFQ MIX ---------- */
+  window._charts.ch02_rfq = new Chart(document.getElementById('ch02_rfq'), {
+    type:'doughnut',
+    data:{ labels:['Finished generics','APIs & raw material','Supplements','Pharma packaging','Medical devices','Others'],
+      datasets:[{data:[32,24,18,12,9,5],
+        backgroundColor:[ORANGE,NAVY,GOLD,BLUE,TEAL,SLATE], borderColor:'#fff', borderWidth:2, hoverOffset:8}]},
+    options:{responsive:true, maintainAspectRatio:false, cutout:'55%',
+      plugins:{legend:{position:'bottom', labels:{padding:9, font:{size:10}}}}}
+  });
+
+  /* ---------- 02 KEYWORDS ---------- */
+  window._charts.ch02_kw = new Chart(document.getElementById('ch02_kw'), {
+    type:'bar',
+    data:{ labels:['pharmaceutical tablets','empty capsules','vitamin supplement','herbal extract','pharma packaging','glass vial','GMP manufacturer'],
+      datasets:[{label:'Index', data:[100,82,76,68,54,41,37],
+        backgroundColor:[ORANGE,'#E8933F','#EDA766','#F0B881','#F3C99C','#F6DAB8','#F9EAD4'],
+        borderRadius:4, barPercentage:.7}]},
+    options:{indexAxis:'y', responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{x:{beginAtZero:true, grid:grid()}, y:{grid:{display:false}, ticks:{font:{size:10.5}}}}}
+  });
+
+  /* ---------- 03 PIE ---------- */
+  window._charts.ch03_pie = new Chart(document.getElementById('ch03_pie'), {
+    type:'pie',
+    data:{ labels:['Germany 18.3%','Switzerland 16.7%','USA 13.5%','Ireland 13.1%','Italy 10.4%','Belgium 8.5%','France 6.1%','Slovenia 5.0%','Netherlands 4.6%','UK 3.8%'],
+      datasets:[{data:[18.3,16.7,13.5,13.1,10.4,8.5,6.1,5.0,4.6,3.8],
+        backgroundColor:[NAVY,'#264A7C','#315A93','#3D6BA8','#4F7CB6','#6A92C4','#87A7D2','#A3BCE0','#C0D1EB',ORANGE],
+        borderColor:'#fff', borderWidth:2, hoverOffset:8}]},
+    options:{responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom', labels:{padding:8, font:{size:10}}},
+        tooltip:{callbacks:{label:function(c){return c.label+' of top-10 supply';}}}}}
+  });
+
+  /* ---------- 03 YOY ---------- */
+  window._charts.ch03_yoy = new Chart(document.getElementById('ch03_yoy'), {
+    type:'bar',
+    data:{ labels:['Germany','Switzerland','USA','Ireland','Italy','Belgium','France','Slovenia','Netherlands','India','China'],
+      datasets:[{label:'YoY %', data:[7.0,10.5,3.6,5.4,35.6,2.4,13.9,31.8,20.2,12.3,15.5],
+        backgroundColor:function(ctx){ var v=ctx.raw; return v>=25?'#1E6B3E':(v>=10?GREEN:BLUE); },
+        borderRadius:5, barPercentage:.68}]},
+    options:{responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}, tooltip:{callbacks:{label:function(c){return '+'+c.parsed.y+'% vs 2024';}}}},
+      scales:{y:{beginAtZero:true, grid:grid(), ticks:{callback:function(v){return v+'%';}}}, x:{grid:{display:false}, ticks:{font:{size:10}}}}}
+  });
+
+  /* ---------- 04 IMPORT ---------- */
+  window._charts.ch04_import = new Chart(document.getElementById('ch04_import'), {
+    data:{ labels:['US','Switzerland','Germany','Belgium','France','China','Italy','UK','Spain','Japan','Ireland','Netherlands','Canada','Slovenia','Poland'],
+      datasets:[
+        {type:'bar', label:'Import 2025 (US$ bn)',
+         data:[96.56,55.72,43.67,41.55,23.79,23.62,21.66,20.52,20.11,15.72,15.10,11.87,11.14,10.15,9.62],
+         backgroundColor:'rgba(27,54,93,.82)', borderRadius:4, barPercentage:.66, order:2, yAxisID:'y'},
+        {type:'line', label:'Growth vs 2021 (%)',
+         data:[13.3,null,26.9,null,31.5,null,23.0,37.9,62.9,-15.7,null,null,16.9,null,null],
+         borderColor:ORANGE, backgroundColor:ORANGE, borderWidth:2.5, tension:.3,
+         pointRadius:4, pointBackgroundColor:'#fff', pointBorderWidth:2, spanGaps:true, order:1, yAxisID:'y1'}
+      ]},
+    options:{responsive:true, maintainAspectRatio:false,
+      interaction:{mode:'index', intersect:false},
+      plugins:{legend:{position:'bottom'}},
+      scales:{
+        y:{beginAtZero:true, grid:grid(), title:{display:true, text:'US$ bn', font:{size:10}}},
+        y1:{position:'right', grid:{display:false}, title:{display:true, text:'% vs 2021', font:{size:10}},
+            ticks:{callback:function(v){return v+'%';}}},
+        x:{grid:{display:false}, ticks:{font:{size:10}, maxRotation:60, minRotation:45}}
+      }}
+  });
+
+  /* ---------- 04 REGION ---------- */
+  window._charts.ch04_region = new Chart(document.getElementById('ch04_region'), {
+    type:'doughnut',
+    data:{labels:['Europe','North America','Asia (CN+JP)','Rest of world'],
+      datasets:[{data:[273.76,107.70,39.34,173.30],
+        backgroundColor:[NAVY,ORANGE,GREEN,SLATE], borderColor:'#fff', borderWidth:2, hoverOffset:8}]},
+    options:{responsive:true, maintainAspectRatio:false, cutout:'52%',
+      plugins:{legend:{position:'bottom', labels:{padding:9}},
+        tooltip:{callbacks:{label:function(c){return c.label+': US$'+c.parsed+'bn';}}}}}
+  });
+
+  /* ---------- 04 VN SUPPLIERS ---------- */
+  window._charts.ch04_vn = new Chart(document.getElementById('ch04_vn'), {
+    type:'bar',
+    data:{labels:['United States','France','Germany','Italy','India'],
+      datasets:[{label:'US$ m', data:[514.88,486.17,400.75,307.27,305.07],
+        backgroundColor:[NAVY,'#E8740C','#C9A227',GREEN,'#3E8E9E'], borderRadius:5, barPercentage:.66}]},
+    options:{responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}, tooltip:{callbacks:{label:function(c){return 'US$'+c.parsed.y+'m';}}}},
+      scales:{y:{beginAtZero:true, grid:grid()}, x:{grid:{display:false}, ticks:{font:{size:10}}}}}
+  });
+
+  /* ---------- 05 RADAR ---------- */
+  window._charts.ch05_radar = new Chart(document.getElementById('ch05_radar'), {
+    type:'radar',
+    data:{ labels:['Cost advantage','EU GMP coverage','API self-sufficiency','FTA access','MOQ flexibility','Brand reputation'],
+      datasets:[
+        {label:'Vietnam (SAVIpharm)', data:[9,8,3,9,9,4], borderColor:ORANGE, backgroundColor:'rgba(232,116,12,.16)', borderWidth:2.5, pointBackgroundColor:ORANGE, pointRadius:3.5},
+        {label:'India', data:[8,6,9,3,6,10], borderColor:BLUE, backgroundColor:'rgba(45,90,160,.10)', borderWidth:2, pointBackgroundColor:BLUE, pointRadius:3},
+        {label:'China', data:[7,4,10,4,3,5], borderColor:SLATE, backgroundColor:'rgba(90,96,114,.08)', borderWidth:2, pointBackgroundColor:SLATE, pointRadius:3}
+      ]},
+    options:{responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom'}},
+      scales:{r:{beginAtZero:true, max:10, ticks:{stepSize:2, backdropColor:'transparent', font:{size:9}}, grid:{color:GRID}, angleLines:{color:GRID}, pointLabels:{font:{size:10.5}}}}}
+  });
+
+  /* ---------- 06 GAP IMPACT ---------- */
+  window._charts.ch06_gap = new Chart(document.getElementById('ch06_gap'), {
+    type:'bar',
+    data:{labels:['No Alibaba.com presence','Dossier not productised','90% API import dependence','High changeover cost (small lots)','No online-channel team','Low international brand'],
+      datasets:[{label:'Impact (1–10)', data:[9.2,8.4,7.1,6.3,5.6,5.1],
+        backgroundColor:['#8E2323','#B03A2E','#C0662C',ORANGE,'#C9A227',SLATE], borderRadius:5, barPercentage:.68}]},
+    options:{indexAxis:'y', responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{x:{beginAtZero:true, max:10, grid:grid()}, y:{grid:{display:false}, ticks:{font:{size:10.5}}}}}
+  });
+
+  /* ---------- 07 REVENUE BANDS ---------- */
+  window._charts.ch07_rev = new Chart(document.getElementById('ch07_rev'), {
+    type:'bar',
+    data:{labels:['Below US$1M','US$1–2.5M','US$2.5–5M','US$5–10M','Above US$100M','Not disclosed'],
+      datasets:[{label:'No. of suppliers', data:[2,3,1,1,1,2],
+        backgroundColor:[SLATE,BLUE,GREEN,GOLD,NAVY,'#C7CFDA'], borderRadius:5, barPercentage:.6}]},
+    options:{responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}, tooltip:{callbacks:{label:function(c){return c.parsed.y+' suppliers';}}}},
+      scales:{y:{beginAtZero:true, ticks:{stepSize:1}, grid:grid()}, x:{grid:{display:false}, ticks:{font:{size:10}}}}}
+  });
+
+  /* ---------- 08 PRICE BANDS ---------- */
+  window._charts.ch08_price = new Chart(document.getElementById('ch08_price'), {
+    type:'bar',
+    data:{labels:['Paracetamol 500mg','Chronic care','Amoxicillin 500mg','Supplement capsule','Effervescent tab','Pellet / CR'],
+      datasets:[{label:'FOB range (US$/unit)',
+        data:[[0.008,0.020],[0.015,0.080],[0.020,0.050],[0.030,0.090],[0.050,0.130],[0.080,0.320]],
+        backgroundColor:['#C7CFDA',GREEN,'#87A7D2',GOLD,ORANGE,'#1E6B3E'], borderRadius:4, barPercentage:.55}]},
+    options:{responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false},
+        tooltip:{callbacks:{label:function(c){return 'US$'+c.raw[0]+' – US$'+c.raw[1]+'/unit';}}}},
+      scales:{y:{type:'logarithmic', grid:grid(), ticks:{callback:function(v){return 'US$'+v;}}}, x:{grid:{display:false}, ticks:{font:{size:10}}}}}
+  });
+
+  /* ---------- 09 POLAR ---------- */
+  window._charts.ch09_polar = new Chart(document.getElementById('ch09_polar'), {
+    type:'polarArea',
+    data:{labels:['EU generic distributor','ASEAN importer','Japanese trading house','Private-label brand','Public tender / NGO','VN sourcing agent'],
+      datasets:[{data:[26,22,18,16,11,7],
+        backgroundColor:['rgba(27,54,93,.78)','rgba(232,116,12,.78)','rgba(45,90,160,.72)','rgba(201,162,39,.75)','rgba(46,139,87,.72)','rgba(90,96,114,.7)'],
+        borderColor:'#fff', borderWidth:2}]},
+    options:{responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom', labels:{padding:9, font:{size:10}}},
+        tooltip:{callbacks:{label:function(c){return c.label+': '+c.parsed.r+'%';}}}},
+      scales:{r:{beginAtZero:true, grid:{color:GRID}, ticks:{backdropColor:'transparent', font:{size:9}}}}}
+  });
+
+  /* ---------- 10 FOB COMPARISON ---------- */
+  window._charts.ch10_fob = new Chart(document.getElementById('ch10_fob'), {
+    type:'bar',
+    data:{labels:['Paracetamol','Amoxicillin','Metformin','Chronic combo','Pellet / CR','Supplement cap'],
+      datasets:[
+        {label:'Vietnam (=100)', data:[100,100,100,100,100,100], backgroundColor:ORANGE, borderRadius:4, barPercentage:.8},
+        {label:'India', data:[93,94,95,96,105,90], backgroundColor:BLUE, borderRadius:4, barPercentage:.8},
+        {label:'China', data:[86,88,89,92,110,82], backgroundColor:SLATE, borderRadius:4, barPercentage:.8},
+        {label:'Germany', data:[140,145,138,150,165,130], backgroundColor:'#C9A227', borderRadius:4, barPercentage:.8}
+      ]},
+    options:{responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom'}},
+      scales:{y:{beginAtZero:true, grid:grid(), title:{display:true, text:'Price index (VN = 100)', font:{size:10}}}, x:{grid:{display:false}, ticks:{font:{size:10}}}}}
+  });
+
+  /* ---------- 11 RADAR STRATEGY ---------- */
+  window._charts.ch11_radar = new Chart(document.getElementById('ch11_radar'), {
+    type:'radar',
+    data:{labels:['Upside potential','Low cost to run','Speed to results','Fit with capability','Low entry barrier'],
+      datasets:[
+        {label:'1. Certification-led', data:[8,9,9,10,9], borderColor:ORANGE, backgroundColor:'rgba(232,116,12,.14)', borderWidth:2.5, pointRadius:3},
+        {label:'2. Chronic portfolio', data:[9,7,6,9,7], borderColor:NAVY, backgroundColor:'rgba(27,54,93,.08)', borderWidth:2, pointRadius:2.5},
+        {label:'3. OEM / private label', data:[7,8,8,8,8], borderColor:GREEN, backgroundColor:'rgba(46,139,87,.07)', borderWidth:2, pointRadius:2.5},
+        {label:'4. Pellet technology', data:[10,6,5,9,9], borderColor:'#1E6B3E', backgroundColor:'rgba(30,107,62,.06)', borderWidth:2, pointRadius:2.5},
+        {label:'5. Two-way distribution', data:[6,7,5,8,5], borderColor:BLUE, backgroundColor:'rgba(45,90,160,.05)', borderWidth:1.8, pointRadius:2.5},
+        {label:'6. Tender & NGO', data:[5,5,3,4,3], borderColor:SLATE, backgroundColor:'rgba(90,96,114,.05)', borderWidth:1.8, pointRadius:2.5}
+      ]},
+    options:{responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom', labels:{padding:8, font:{size:10}}}},
+      scales:{r:{beginAtZero:true, max:10, ticks:{stepSize:2, backdropColor:'transparent', font:{size:9}}, grid:{color:GRID}, angleLines:{color:GRID}, pointLabels:{font:{size:10}}}}}
+  });
+
+  /* ---------- 12 SWOT PRIORITY ---------- */
+  window._charts.ch12_priority = new Chart(document.getElementById('ch12_priority'), {
+    type:'bar',
+    data:{labels:['Weaknesses (fix now)','Opportunities (capture now)','Threats (monitor)','Strengths (leverage)'],
+      datasets:[{label:'Priority index', data:[8.6,8.2,7.4,6.8],
+        backgroundColor:['#B03A2E',BLUE,GOLD,GREEN], borderRadius:5, barPercentage:.6}]},
+    options:{indexAxis:'y', responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{x:{beginAtZero:true, max:10, grid:grid()}, y:{grid:{display:false}, ticks:{font:{size:10.5}}}}}
+  });
+
+  /* ---------- 13 ROI ---------- */
+  window._charts.ch13_roi = new Chart(document.getElementById('ch13_roi'), {
+    type:'line',
+    data:{labels:['M1','M2','M3','M4','M5','M6','M7','M8','M9','M10','M11','M12'],
+      datasets:[
+        {label:'Cumulative investment (US$)', data:[1500,3000,4500,6000,7500,9000,10500,12000,13500,15000,16500,18000],
+         borderColor:RED, backgroundColor:'rgba(192,57,43,.08)', borderWidth:2.5, tension:.2, fill:true, pointRadius:2.5},
+        {label:'Cumulative gross profit (US$)', data:[0,600,1800,4200,7800,12600,18600,25800,33600,42000,50400,58500],
+         borderColor:GREEN, backgroundColor:'rgba(46,139,87,.12)', borderWidth:3, tension:.34, fill:true, pointRadius:2.5},
+        {label:'Cumulative revenue (US$)', data:[0,2000,6000,14000,26000,42000,62000,86000,112000,140000,168000,195000],
+         borderColor:NAVY, backgroundColor:'transparent', borderWidth:2, borderDash:[5,3], tension:.34, pointRadius:2}
+      ]},
+    options:{responsive:true, maintainAspectRatio:false,
+      interaction:{mode:'index', intersect:false},
+      plugins:{legend:{position:'bottom'},
+        tooltip:{callbacks:{label:function(c){return c.dataset.label+': US$'+c.parsed.y.toLocaleString();}}}},
+      scales:{y:{beginAtZero:true, grid:grid(), ticks:{callback:function(v){return v>=1000?'US$'+(v/1000)+'K':'US$'+v;}}}, x:{grid:{display:false}}}}
+  });
+})();
+</script>
+</body>
+</html>
