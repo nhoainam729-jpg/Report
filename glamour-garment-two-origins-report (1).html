@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="vi" data-lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Một nhà máy, hai hộ chiếu — Báo cáo song ngữ | 一家工厂，两本护照</title>
+<meta name="description" content="Báo cáo phân tích hành vi buyer quốc tế và chiến lược hai nguồn xuất xứ cho ngành đồ ngủ — hồ sơ Glamour Garment (Trung Quốc) và Glamour Garment Việt Nam. Song ngữ Việt – Trung.">
+<style>
+:root{
+  --paper:#FAF8F3; --surface:#FFFFFF;
+  --ink:#1B1A18; --ink-2:#4B463F; --ink-3:#807A70;
+  --line:#E6E1D6; --line-2:#D3CBBD;
+  --cn:#2C5A78; --cn-soft:#EBF2F7;
+  --vn:#A4482B; --vn-soft:#F9ECE6;
+  --gold:#8A7339; --green:#4E6A45; --green-soft:#EDF2E8;
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  --font-serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased}
+html[data-lang="zh"] body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Arial,sans-serif;line-height:1.85}
+[data-lang="vi"] .zh{display:none !important}
+[data-lang="zh"] .vi{display:none !important}
+.wrap{max-width:1000px;margin:0 auto;padding:0 34px}
+p{margin:0 0 16px}
+a{color:var(--cn);text-decoration:none;border-bottom:1px solid rgba(44,90,120,.28)}
+a:hover{border-bottom-color:var(--cn)}
+strong{font-weight:600}
+em{font-style:normal;background:linear-gradient(transparent 62%, #F0E6C8 62%)}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:50;background:rgba(250,248,243,.92);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1000px;margin:0 auto;padding:10px 34px;display:flex;align-items:center;gap:14px}
+.mark{font-family:var(--font-serif);font-size:13px;letter-spacing:.02em;color:var(--ink);white-space:nowrap}
+.mark i{font-style:normal;color:var(--ink-3)}
+.nav{display:flex;gap:2px;flex:1;flex-wrap:wrap}
+.nav-link{font-size:11px;color:var(--ink-2);border:0;padding:4px 6px;border-radius:2px;white-space:nowrap}
+.nav-link:hover{background:var(--cn-soft);color:var(--cn)}
+.nav-link.active{background:var(--ink);color:#fff}
+.tools{display:flex;align-items:center;gap:8px}
+.lang{display:flex;border:1px solid var(--line-2);border-radius:2px;overflow:hidden}
+.lang-btn{font:inherit;font-size:12px;letter-spacing:.04em;background:transparent;border:0;padding:5px 11px;color:var(--ink-2);cursor:pointer}
+.lang-btn.active{background:var(--ink);color:#fff}
+.btn-print{font:inherit;font-size:12px;background:transparent;border:1px solid var(--line-2);color:var(--ink-2);padding:5px 11px;border-radius:2px;cursor:pointer}
+.btn-print:hover{border-color:var(--ink-2);color:var(--ink)}
+
+/* ---------- cover ---------- */
+.cover{padding:78px 0 46px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-bottom:22px}
+h1{font-family:var(--font-serif);font-weight:400;font-size:52px;line-height:1.1;letter-spacing:-.01em;margin:0 0 8px}
+h1 .sub{display:block;font-size:24px;color:var(--ink-2);margin-top:14px;letter-spacing:0}
+.lede{font-size:19px;line-height:1.66;color:var(--ink-2);max-width:730px;margin:26px 0 0}
+.meta{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:12.5px;color:var(--ink-3);border-top:1px solid var(--line);padding-top:16px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.kpi{padding:22px 22px 20px;border-left:1px solid var(--line)}
+.kpi:first-child{border-left:0;padding-left:0}
+.kpi-num{font-family:var(--font-serif);font-size:38px;line-height:1;color:var(--ink);display:block}
+.kpi-num small{font-size:19px}
+.kpi-lab{display:block;font-size:12.5px;color:var(--ink-3);margin-top:9px;line-height:1.45}
+
+/* ---------- sections ---------- */
+section{padding:58px 0 6px;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:10px}
+.sec-num{font-family:var(--font-serif);font-style:italic;font-size:15px;color:var(--gold);letter-spacing:.04em;white-space:nowrap}
+h2{font-family:var(--font-serif);font-weight:400;font-size:31px;line-height:1.25;margin:0;letter-spacing:-.005em}
+h3{font-size:16px;font-weight:600;margin:34px 0 10px;letter-spacing:.01em}
+.kicker{font-size:15.5px;color:var(--ink-2);max-width:780px;margin:14px 0 30px}
+.rule{height:1px;background:var(--line);margin:26px 0}
+
+/* ---------- findings ---------- */
+.findings{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line)}
+.finding{padding:24px 26px 22px 0;border-bottom:1px solid var(--line)}
+.finding:nth-child(odd){border-right:1px solid var(--line);padding-right:30px}
+.finding:nth-child(even){padding-left:30px}
+.f-idx{font-family:var(--font-serif);font-size:13px;color:var(--gold);display:block;margin-bottom:8px}
+.f-title{font-size:17px;font-weight:600;margin:0 0 8px;line-height:1.4}
+.f-body{font-size:14.5px;color:var(--ink-2);margin:0;line-height:1.65}
+.f-wide{grid-column:1 / -1;border-right:0 !important;padding-left:0 !important;padding-right:0 !important}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
+th{text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:600;padding:0 16px 10px 0;border-bottom:1px solid var(--line-2);vertical-align:bottom}
+td{padding:16px 16px 16px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6}
+td:last-child,th:last-child{padding-right:0}
+td.rl{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);font-weight:600;padding-top:18px}
+td .lab{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px}
+tbody tr:hover{background:rgba(44,90,120,.03)}
+.cell-cn{color:var(--cn)}
+.cell-vn{color:var(--vn)}
+.tag{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:999px;letter-spacing:.02em;white-space:nowrap}
+.tag-cn{background:var(--cn-soft);border:1px solid rgba(44,90,120,.45);color:var(--cn)}
+.tag-vn{background:var(--vn-soft);border:1px solid rgba(164,72,43,.45);color:var(--vn)}
+.tag-nt{background:#F4F1EA;border:1px solid var(--line-2);color:var(--ink-2)}
+
+/* ---------- figures ---------- */
+figure{margin:30px 0 8px;background:var(--surface);border:1px solid var(--line);padding:26px 26px 20px}
+.fig-t{font-size:14px;font-weight:600;margin:0 0 4px;line-height:1.45}
+.fig-s{font-size:13px;color:var(--ink-3);margin:0 0 18px;line-height:1.55}
+svg{display:block;width:100%;height:auto}
+figcaption{font-size:12px;color:var(--ink-3);line-height:1.55;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:12.5px;color:var(--ink-2)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.sw-cn{background:var(--cn)}
+.sw-cn-s{background:var(--cn-soft);border:1px solid var(--cn)}
+.sw-vn{background:var(--vn)}
+.sw-nt{background:#C9C2B4}
+
+/* ---------- prose blocks ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);margin-top:6px}
+.col{padding:26px 30px 26px 0}
+.col + .col{border-left:1px solid var(--line);padding-left:30px;padding-right:0}
+.col h3{margin-top:0}
+.blist{list-style:none;margin:0;padding:0}
+.blist li{font-size:14.5px;line-height:1.62;padding:12px 0;border-top:1px solid var(--line);color:var(--ink-2)}
+.blist li:first-child{border-top:0}
+.blist li strong{color:var(--ink);display:block;font-weight:600;margin-bottom:3px}
+
+.callout{border-left:2px solid var(--gold);background:#FBF7EA;padding:20px 24px;margin:28px 0}
+.callout p:last-child{margin-bottom:0}
+.callout .ct{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8A7339;margin-bottom:8px;display:block}
+.callout.c-cn{border-left-color:var(--cn);background:var(--cn-soft)}
+.callout.c-cn .ct{color:var(--cn)}
+.callout.c-vn{border-left-color:var(--vn);background:var(--vn-soft)}
+.callout.c-vn .ct{color:var(--vn)}
+
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:26px 0 8px}
+.step{background:var(--surface);border:1px solid var(--line);padding:14px 15px}
+.step i{font-style:normal;font-family:var(--font-serif);font-size:12px;color:var(--gold);display:block;margin-bottom:6px}
+.step b{display:block;font-size:13px;font-weight:600;line-height:1.4;margin-bottom:4px}
+.step span{font-size:12px;color:var(--ink-3);line-height:1.5;display:block}
+
+/* ---------- timeline ---------- */
+.tl{list-style:none;margin:24px 0 8px;padding:0 0 0 26px;border-left:1px solid var(--line-2)}
+.tl li{position:relative;padding:0 0 22px 18px}
+.tl li:before{content:"";position:absolute;left:-31px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1px solid var(--ink-3)}
+.tl li.past:before{background:var(--ink-3);border-color:var(--ink-3)}
+.tl li.future:before{background:var(--gold);border-color:var(--gold)}
+.tl .d{font-family:var(--font-serif);font-size:13.5px;color:var(--ink);display:block;letter-spacing:.01em}
+.tl .e{font-size:14px;color:var(--ink-2);line-height:1.6;display:block;margin-top:2px}
+.tl .tagline{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-left:10px}
+
+/* ---------- actions ---------- */
+.actions{counter-reset:a;list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
+.actions li{counter-increment:a;position:relative;padding:22px 0 22px 52px;border-bottom:1px solid var(--line)}
+.actions li:before{content:counter(a,decimal-leading-zero);position:absolute;left:0;top:22px;font-family:var(--font-serif);font-size:15px;color:var(--gold)}
+.actions b{display:block;font-size:15.5px;font-weight:600;margin-bottom:5px}
+.actions p{font-size:14.5px;color:var(--ink-2);margin:0 0 8px}
+.actions p:last-child{margin-bottom:0}
+.chip{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line-2);padding:2px 8px;margin-right:8px}
+
+/* ---------- sources ---------- */
+.src{list-style:none;margin:16px 0 0;padding:0;font-size:13.5px;line-height:1.6}
+.src li{padding:11px 0;border-bottom:1px solid var(--line);color:var(--ink-2)}
+.src li a{word-break:break-word}
+.src .n{font-family:var(--font-serif);color:var(--gold);margin-right:8px}
+.footnote{font-size:12.5px;color:var(--ink-3);line-height:1.65}
+footer{padding:44px 0 60px;font-size:12.5px;color:var(--ink-3)}
+footer .fmark{font-family:var(--font-serif);font-size:15px;color:var(--ink-2);display:block;margin-bottom:8px}
+
+@media (max-width:700px){
+  .nav{display:none}
+  h1{font-size:38px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi:nth-child(3){border-left:0;padding-left:0}
+  .kpi{border-top:1px solid var(--line)}
+  .kpi:nth-child(1),.kpi:nth-child(2){border-top:0}
+  .findings,.two{grid-template-columns:1fr}
+  .finding:nth-child(odd){border-right:0;padding-right:0}
+  .finding:nth-child(even){padding-left:0}
+  .col{padding-right:0}
+  .col + .col{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .steps{grid-template-columns:1fr 1fr}
+  .bar-in{padding:10px 20px}
+  .wrap{padding:0 20px}
+}
+@media print{
+  .bar{display:none}
+  body{background:#fff;font-size:11.5pt}
+  section{padding:26px 0 4px;page-break-inside:auto}
+  svg,tr,.tl li,.actions li,.finding,.blist li,.src li,.step,.legend,.callout,figcaption{page-break-inside:avoid}
+  table{page-break-inside:auto}
+  thead{display:table-header-group}
+  figure{page-break-inside:auto;padding:22px 26px 18px;margin:22px 0 8px}
+  .ct,.fig-t,.fig-s{page-break-after:avoid}
+  .fig-t,.fig-s{page-break-inside:avoid}
+  h3{page-break-after:avoid}
+  .step{padding:12px 12px}
+  .step b{font-size:11.5px}
+  .step span{font-size:11px}
+  h1{font-size:34pt}
+  a{color:#1B1A18;border-bottom:0}
+  .kpi-num{font-size:26pt}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <span class="mark">Glamour Garment <i>· 中 / 越</i></span>
+    <nav class="nav">
+      <a class="nav-link active" href="#s1"><span class="vi">Tóm tắt</span><span class="zh">摘要</span></a>
+      <a class="nav-link" href="#s2"><span class="vi">Store</span><span class="zh">店铺</span></a>
+      <a class="nav-link" href="#s3"><span class="vi">Vì sao</span><span class="zh">买家选择</span></a>
+      <a class="nav-link" href="#s4"><span class="vi">Số liệu</span><span class="zh">市场数据</span></a>
+      <a class="nav-link" href="#s5"><span class="vi">Hộ chiếu</span><span class="zh">原产地护照</span></a>
+      <a class="nav-link" href="#s6"><span class="vi">Đầu tư</span><span class="zh">投资逻辑</span></a>
+      <a class="nav-link" href="#s7"><span class="vi">Case EFS</span><span class="zh">EFS案例</span></a>
+      <a class="nav-link" href="#s8"><span class="vi">Rủi ro</span><span class="zh">2027风险</span></a>
+      <a class="nav-link" href="#s9"><span class="vi">Phân khúc</span><span class="zh">细分矩阵</span></a>
+      <a class="nav-link" href="#s10"><span class="vi">Hành động</span><span class="zh">行动建议</span></a>
+      <a class="nav-link" href="#s11"><span class="vi">Nguồn</span><span class="zh">来源</span></a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Chọn ngôn ngữ / 语言选择">
+        <button type="button" class="lang-btn active" data-set-lang="vi" aria-pressed="true">VI</button>
+        <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">中文</button>
+      </div>
+      <button type="button" class="btn-print" id="printBtn"><span class="vi">In</span><span class="zh">打印</span></button>
+    </div>
+  </div>
+</div>
+
+<header class="cover">
+  <div class="wrap">
+    <div class="eyebrow">
+      <span class="vi">Phân tích nguồn cung &amp; hành vi buyer · Ngành đồ ngủ</span>
+      <span class="zh">供应链与买家行为分析 · 睡衣品类</span>
+    </div>
+    <h1>
+      <span class="vi">Một nhà máy, hai hộ chiếu xuất xứ</span>
+      <span class="zh">一家工厂，两本原产地护照</span>
+      <span class="sub">
+        <span class="vi">Hồ sơ hai store Glamour Garment — vì sao buyer chọn Trung Quốc hay Việt Nam, và vì sao các nhóm Trung Quốc đầu tư mạnh sang Việt Nam</span>
+        <span class="zh">Glamour Garment 两家店铺档案 —— 买家为何选择中国或越南，中国企业为何重资产投入越南</span>
+      </span>
+    </h1>
+    <p class="lede">
+      <span class="vi">Báo cáo tổng hợp ba lớp phân tích: hành vi của buyer quốc tế khi tìm nhà cung cấp, cơ chế xuất xứ quyết định đơn hàng, và logic đầu tư của doanh nghiệp Trung Quốc tại Việt Nam. Kết luận trung tâm: store Việt Nam không phải kênh bán thứ hai — nó là giấy phép xuất xứ, và chỉ có giá trị khi phía sau nó là sản xuất thật.</span>
+      <span class="zh">本报告汇总三层分析：国际买家寻找供应商时的行为、决定订单的原产地机制、以及中国企业在越南投资的逻辑。核心结论：越南店铺不是第二销售渠道，而是一张原产地许可证 —— 只有当其背后是真实生产时才有价值。</span>
+    </p>
+    <div class="meta">
+      <span><span class="vi">Lập ngày 24/12/2026</span><span class="zh">编制日期 2026年12月24日</span></span>
+      <span><span class="vi">Nguồn: storefront công khai Alibaba.com</span><span class="zh">来源：Alibaba.com 公开店铺页面</span></span>
+      <span><span class="vi">Thuế suất theo HTS Revision 23, thông báo USTR đến 17/12/2026</span><span class="zh">税率依据 HTS 第23修订版及截至12月17日的USTR公告</span></span>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <span class="kpi-num"><span class="vi">7,5<small> %</small></span><span class="zh">7.5<small> %</small></span></span>
+        <span class="kpi-lab">
+          <span class="vi">Khoảng cách thuế nhập khẩu Mỹ giữa hàng Trung Quốc và Việt Nam, dệt kim cotton (12/2026)</span>
+          <span class="zh">中国与越南棉质针织服装的美国进口税差距（2026年12月）</span>
+        </span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-num"><span class="vi">22,2<small>%</small></span><span class="zh">22.2<small>%</small></span></span>
+        <span class="kpi-lab">
+          <span class="vi">Thị phần của Việt Nam trong nhập khẩu thời trang Mỹ, T1–5/2026 (Trung Quốc: 9,7%)</span>
+          <span class="zh">越南在美国时尚进口中的份额（2026年1–5月；中国：9.7%）</span>
+        </span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-num">25<small>%</small></span>
+        <span class="kpi-lab">
+          <span class="vi">Tỷ trọng hàng Việt Nam xuất sang Mỹ đến từ doanh nghiệp có vốn Trung Quốc, 2020–2023</span>
+          <span class="zh">越南对美出口中来自中资企业的比重（2020–2023）</span>
+        </span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-num">849</span>
+        <span class="kpi-lab">
+          <span class="vi">Dự án Trung Quốc đại lục đăng ký mới tại Việt Nam, 7 tháng đầu 2026 (35% dự án FDI mới)</span>
+          <span class="zh">2026年前7个月中国大陆在越南新注册项目数（占新增外资项目35%）</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="s1">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2><span class="vi">Năm phát hiện</span><span class="zh">五项发现</span></h2></div>
+    <p class="kicker">
+      <span class="vi">Nếu chỉ đọc một phần, hãy đọc phần này.</span>
+      <span class="zh">如果只读一部分，请读这一段。</span>
+    </p>
+
+    <div class="findings">
+      <div class="finding">
+        <span class="f-idx">01</span>
+        <h4 class="f-title"><span class="vi">Trùng khách là hệ quả của một offer giống nhau</span><span class="zh">客户重叠，源于同一套报价</span></h4>
+        <p class="f-body">
+          <span class="vi">Hai store dùng chung ảnh, chung cách đặt tiêu đề, chung dải giá và chung chữ “Glamour”. Buyer gõ một từ khóa, thấy cả hai, rồi làm điều buyer B2B chuyên nghiệp luôn làm: hỏi giá cả hai và so sánh. Bản chất là một buyer nhận hai báo giá của cùng một nhà, không phải hai tệp khách khác nhau.</span>
+          <span class="zh">两家店铺共用图片、标题写法、价格带与“Glamour”字样。买家搜一个关键词便同时看到两家，然后按B2B买家的常规做法两边询价、比较。本质是同一个买家拿到了同一家工厂的两份报价，而不是两批不同的客户。</span>
+        </p>
+      </div>
+
+      <div class="finding">
+        <span class="f-idx">02</span>
+        <h4 class="f-title"><span class="vi">Quốc gia là biến số cuối — nhưng quyết định ai được phép mua</span><span class="zh">国家是最后一环，却决定谁有资格购买</span></h4>
+        <p class="f-body">
+          <span class="vi">Buyer lọc theo năng lực sản phẩm trước: làm được không, bao nhiêu, mẫu nào. Xuất xứ chỉ xuất hiện ở bước landed cost và hồ sơ nguồn gốc. Nhưng khi đã vào bước đó, xuất xứ không còn là yếu tố giá — nó là điều kiện tham gia.</span>
+          <span class="zh">买家先筛选产品能力：能不能做、起订多少、能做哪些款式。原产地只到岸成本与单证环节才出现。但一旦进入这一步，原产地就不再是价格因素，而是参与资格。</span>
+        </p>
+      </div>
+
+      <div class="finding">
+        <span class="f-idx">03</span>
+        <h4 class="f-title"><span class="vi">Lợi thế thuế của Việt Nam đã mỏng đi</span><span class="zh">越南的关税优势已经变薄</span></h4>
+        <p class="f-body">
+          <span class="vi">Tháng 12/2026, với mốc tham chiếu dệt kim cotton có MFN 16,5%: Trung Quốc 36,5%, Việt Nam 29% — khoảng cách 7,5 điểm %, tương đương 1,05 USD trên một bộ FOB 14 USD. Cuối 2025, khi thuế IEEPA còn hiệu lực, khoảng cách là khoảng 17,5 điểm.</span>
+          <span class="zh">2026年12月，以最惠国16.5%的棉质针织为参考基准：中国36.5%，越南29%——差距7.5个百分点，在FOB 14美元一套的睡衣上约合1.05美元。2025年底IEEPA关税仍生效时，差距约为17.5个百分点。</span>
+        </p>
+      </div>
+
+      <div class="finding">
+        <span class="f-idx">04</span>
+        <h4 class="f-title"><span class="vi">Store Việt Nam là hộ chiếu, không phải kênh thứ hai</span><span class="zh">越南店铺是护照，不是第二渠道</span></h4>
+        <p class="f-body">
+          <span class="vi">Nó mở đúng tệp khách bị buộc phải mua ngoài Trung Quốc — nhóm mà store Trung Quốc không bán được bằng bất kỳ mức giá nào. Vì vậy store này nên được đo bằng số hồ sơ xuất xứ tạo ra, không phải bằng số inquiry.</span>
+          <span class="zh">它打开的正是被迫在中国以外采购的那批客户 —— 中国店铺无论报什么价格都拿不到。因此这家店铺应以产生的原产地单证数量来衡量，而不是询盘数量。</span>
+        </p>
+      </div>
+
+      <div class="finding f-wide">
+        <span class="f-idx">05</span>
+        <h4 class="f-title"><span class="vi">Dòng vốn Trung Quốc vào Việt Nam là mua quyền chọn, không phải chuyển nhà máy</span><span class="zh">中国资本进入越南是在买期权，而不是搬工厂</span></h4>
+        <p class="f-body">
+          <span class="vi">Bảy tháng đầu 2026, nhà đầu tư Trung Quốc đại lục có 849 dự án mới tại Việt Nam — nhiều nhất về số dự án, chiếm 35% tổng số dự án FDI mới, với vốn đăng ký 3,69 tỷ USD (thứ tư về vốn). Nghiên cứu của Cục Dự trữ Liên bang Mỹ cho thấy doanh nghiệp có vốn Trung Quốc chiếm khoảng 11% hàng Việt Nam xuất sang Mỹ giai đoạn 2018–2019, lên khoảng 25% giai đoạn 2020–2023, trong khi doanh nghiệp Việt giảm từ khoảng 33% xuống 23%. Họ đầu tư mạnh vì một “cửa” chỉ có giá trị khi phía sau là năng lực thật, sẵn sàng nhận đơn ngay khi chính sách thay đổi.</span>
+          <span class="zh">2026年前7个月，中国大陆投资者在越南新增849个项目 —— 项目数第一，占全部新增外资项目的35%，注册资金36.9亿美元（金额第四）。美联储研究显示：有中国资本的企业约占越南对美出口的11%（2018–2019），升至约25%（2020–2023），同期越南本土企业从约33%降至23%。他们之所以重资产投入，是因为一个“通道”只有在背后具备真实产能、政策一变即可接单时才有价值。</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2><span class="vi">Hai store, hai mức tín nhiệm</span><span class="zh">两家店铺，两种信任水平</span></h2></div>
+    <p class="kicker">
+      <span class="vi">Toàn bộ dữ liệu dưới đây lấy từ storefront công khai ngày 24/12/2026. Không có dữ liệu nội bộ, không có CRM.</span>
+      <span class="zh">以下数据均取自2026年12月24日的公开店铺页面，未使用内部数据或CRM。</span>
+    </p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%"><span class="vi">Hạng mục</span><span class="zh">项目</span></th>
+            <th style="width:39%"><span class="vi">Store Trung Quốc</span><span class="zh">中国店铺</span></th>
+            <th style="width:39%"><span class="vi">Store Việt Nam</span><span class="zh">越南店铺</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rl"><span class="vi">Pháp nhân</span><span class="zh">法人主体</span></td>
+            <td><span class="vi">Qingdao Glamour Garment Co., Ltd. — hiển thị nhãn <strong>Custom Manufacturer</strong></span><span class="zh">青岛 Glamour Garment 有限公司 —— 显示 <strong>定制制造商</strong> 标签</span></td>
+            <td>HO CHI MINH GLAMOUR GARMENT COMPANY LIMITED</td>
+          </tr>
+          <tr>
+            <td class="rl"><span class="vi">Tuổi tài khoản</span><span class="zh">店铺年限</span></td>
+            <td><span class="vi"><strong class="cell-cn">9 năm</strong></span><span class="zh"><strong class="cell-cn">9 年</strong></span></td>
+            <td><span class="vi"><strong class="cell-vn">1 năm</strong>, trang đặt trên tên miền trustpass</span><span class="zh"><strong class="cell-vn">1 年</strong>，页面位于 trustpass 域名下</span></td>
+          </tr>
+          <tr>
+            <td class="rl"><span class="vi">Địa điểm</span><span class="zh">所在地</span></td>
+            <td><span class="vi">Sơn Đông, Trung Quốc</span><span class="zh">中国山东</span></td>
+            <td><span class="vi">TP. Hồ Chí Minh, Việt Nam</span><span class="zh">越南胡志明市</span></td>
+          </tr>
+          <tr>
+            <td class="rl"><span class="vi">Bằng chứng tin cậy</span><span class="zh">信任信号</span></td>
+            <td><span class="vi">Hạng <strong>#2 ngành Men Sleepwear</strong>; sản phẩm chính <strong>1.102 đã bán</strong>; nhãn certified; ODM &amp; design-based customization; 8 năm ngành; 9.988 m²</span><span class="zh">在 <strong>男士睡衣类目排名第 2</strong>；主推产品 <strong>已售 1,102 件</strong>；带认证标识；提供 ODM 与设计定制；行业经验 8 年；厂房 9,988 ㎡</span></td>
+            <td><span class="vi">Không thấy xếp hạng, số đã bán, chứng chỉ hay báo cáo audit trên trang</span><span class="zh">页面上未见排名、成交量、认证或审核报告</span></td>
+          </tr>
+          <tr>
+            <td class="rl"><span class="vi">Danh mục</span><span class="zh">品类</span></td>
+            <td><span class="vi">Pajamas, robes, nightshirt, nightgown, onesie</span><span class="zh">睡衣套装、睡袍、睡衫、睡裙、连体睡衣</span></td>
+            <td><span class="vi">Như trên, cộng thêm baby, maternity, family pajamas, Christmas, eye mask, hoodies</span><span class="zh">同上，另有婴儿、孕产、亲子睡衣、圣诞系列、眼罩、卫衣</span></td>
+          </tr>
+          <tr>
+            <td class="rl"><span class="vi">Giá &amp; MOQ</span><span class="zh">价格与起订量</span></td>
+            <td><span class="vi">Khoảng 8,99–25 USD; MOQ 100 pcs</span><span class="zh">约 8.99–25 美元；起订量 100 件</span></td>
+            <td><span class="vi">Khoảng 7,56–22,69 USD; phần lớn MOQ 100 pcs, có dòng 2–50 pcs</span><span class="zh">约 7.56–22.69 美元；多数起订量 100 件，部分款式 2–50 件</span></td>
+          </tr>
+          <tr>
+            <td class="rl"><span class="vi">Tín hiệu vận hành</span><span class="zh">运营信号</span></td>
+            <td><span class="vi">Khối main product với 4 sản phẩm chủ lực, giá và MOQ đồng nhất</span><span class="zh">主推区 4 款主力产品，价格与起订量一致</span></td>
+            <td><span class="vi">Nhóm <strong>In-Stock (Ready To Ship)</strong>; 112 trang sản phẩm</span><span class="zh">设有 <strong>现货（Ready To Ship）</strong> 专区；商品列表 112 页</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rule"></div>
+
+    <p>
+      <span class="vi">Hai store được trình bày gần như một bản sao: cùng bộ ảnh, cùng cách đặt tiêu đề, cùng dải giá, cùng chữ thương hiệu. Với một buyer đang so sánh, khác biệt duy nhất nhìn thấy được là tuổi tài khoản và bằng chứng giao dịch — và khác biệt đó đang chống lại store Việt Nam. Trong một cuộc so sánh song song, store 1 năm không có giao dịch thua ngay ở vòng loại, trừ khi nó bán đúng thứ store kia không bán được.</span>
+      <span class="zh">两家店铺的呈现几乎是复制：同一套图片、同一种标题写法、同一个价格带、同一个品牌字样。对正在比较的买家来说，唯一可见的差别是店铺年限与成交记录 —— 而这个差别对越南店铺不利。在并列比较中，一家只有一年、没有成交记录的店铺会在初筛就被淘汰，除非它卖的正是另一家卖不了的东西。</span>
+    </p>
+
+    <div class="callout c-vn">
+      <span class="ct"><span class="vi">Đọc ngược lại</span><span class="zh">反过来读</span></span>
+      <p>
+        <span class="vi">Nếu store Việt Nam là một pháp nhân một năm tuổi, không chứng chỉ, không giao dịch, thì thứ duy nhất nó đang bán được là <em>xuất xứ</em>. Mọi nội dung không nói về xuất xứ đều là nội dung dùng chung với store Trung Quốc — và sẽ thua trong cuộc so sánh đó.</span>
+        <span class="zh">如果越南店铺是一家仅一年、无认证、无成交的法人主体，那么它唯一能卖的就是<em>原产地</em>。任何不讲原产地的内容，都是与中国店铺共用的内容 —— 而在那种比较中它必然落败。</span>
+      </p>
+    </div>
+
+    <p class="footnote">
+      <span class="vi">Ghi chú phạm vi: nhóm còn vận hành hai gian Trung Quốc khác là <strong>essencegarment</strong> và <strong>glamourbaby</strong>, chuyên đồ nữ, trẻ em và sơ sinh. Mục này chỉ so sánh hai gian chính; mục 07 đặt toàn bộ danh mục của nhóm cạnh bên mô hình của EFS.</span>
+      <span class="zh">范围说明：集团另有两家中国店铺 <strong>essencegarment</strong> 与 <strong>glamourbaby</strong>，分别面向女装、童装与婴装。本节只比较两家主要店铺；第07节将集团整个店铺组合与 EFS 的模式并列比较。</span>
+    </p>
+  </div>
+</section>
+
+<section id="s3">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2><span class="vi">Vì sao buyer chọn bên này hay bên kia</span><span class="zh">买家为何选择这一边或那一边</span></h2></div>
+    <p class="kicker">
+      <span class="vi">Buyer đi qua năm cửa, theo thứ tự. Xuất xứ nằm ở cửa thứ tư — nhưng đó là cửa quyết định buyer có được phép mua hay không.</span>
+      <span class="zh">买家按顺序经过五道门。原产地在第四道 —— 但那道门决定了买家是否“有资格”采购。</span>
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <i>01</i>
+        <b><span class="vi">Làm được không</span><span class="zh">能不能做</span></b>
+        <span><span class="vi">Chất liệu, cấu trúc, in/thêu, dải cỡ, MOQ.</span><span class="zh">面料、结构、印花刺绣、尺码段、起订量。</span></span>
+      </div>
+      <div class="step">
+        <i>02</i>
+        <b><span class="vi">Đủ giấy tờ không</span><span class="zh">单证是否齐全</span></b>
+        <span><span class="vi">C/O, chứng chỉ vải, audit xã hội, an toàn trẻ em.</span><span class="zh">原产地证、面料认证、社会责任审核、儿童安全。</span></span>
+      </div>
+      <div class="step">
+        <i>03</i>
+        <b><span class="vi">Có dám đặt không</span><span class="zh">是否敢下单</span></b>
+        <span><span class="vi">Tuổi tài khoản, đã bán, đánh giá, tốc độ phản hồi.</span><span class="zh">店铺年限、成交量、评价、响应速度。</span></span>
+      </div>
+      <div class="step">
+        <i>04</i>
+        <b><span class="vi">Tổng chi phí về kho</span><span class="zh">到岸总成本</span></b>
+        <span><span class="vi">FOB + thuế + phí + thời gian. Xuất xứ xuất hiện ở đây.</span><span class="zh">FOB + 关税 + 杂费 + 时间。原产地在这里出现。</span></span>
+      </div>
+      <div class="step">
+        <i>05</i>
+        <b><span class="vi">Giữ được đơn không</span><span class="zh">能否长期供货</span></b>
+        <span><span class="vi">Mẫu, giá, công suất, nguồn dự phòng.</span><span class="zh">打样、价格、产能、备份来源。</span></span>
+      </div>
+    </div>
+
+    <figure>
+      <p class="fig-t"><span class="vi">Thuế nhập khẩu Mỹ, tháng 12/2026 — mốc tham chiếu áo thun dệt kim cotton (HTS 6109.10, MFN 16,5%)</span><span class="zh">美国进口关税，2026年12月 —— 以棉质针织T恤（HTS 6109.10，最惠国16.5%）为参考基准</span></p>
+      <p class="fig-s"><span class="vi">Ba lớp thuế xếp chồng. Cả hai xuất xứ cùng chịu thuế MFN và 12,5% Section 301 toàn cầu; chỉ Trung Quốc chịu thêm 7,5% List 4A.</span><span class="zh">三层关税叠加。两个原产地同样承担最惠国税率与12.5%的301全球关税；只有中国额外承担7.5%的清单4A。</span></p>
+
+      <svg viewBox="0 0 760 240" role="img" aria-labelledby="dutyT dutyD" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+        <title id="dutyT">Biểu đồ thuế nhập khẩu Mỹ: Trung Quốc 36,5%, Việt Nam 29% (12/2026)</title>
+        <desc id="dutyD">Trung Quốc gồm 16,5% MFN, 7,5% Section 301 List 4A và 12,5% Section 301 toàn cầu. Việt Nam gồm 16,5% MFN và 12,5% Section 301 toàn cầu.</desc>
+        <g stroke="#E6E1D6" stroke-width="1">
+          <line x1="190" y1="56" x2="190" y2="196"/>
+          <line x1="321" y1="56" x2="321" y2="196"/>
+          <line x1="453" y1="56" x2="453" y2="196"/>
+          <line x1="584" y1="56" x2="584" y2="196"/>
+          <line x1="715" y1="56" x2="715" y2="196"/>
+        </g>
+
+        <text class="vi" x="24" y="88" font-size="12" fill="#807A70">Trung Quốc</text>
+        <text class="zh" x="24" y="88" font-size="12" fill="#807A70">中国</text>
+        <text class="vi" x="24" y="109" font-size="15" font-weight="600" fill="#1B1A18">36,5%</text>
+        <text class="zh" x="24" y="109" font-size="15" font-weight="600" fill="#1B1A18">36.5%</text>
+
+        <rect x="190" y="70" width="217" height="42" fill="#EBF2F7" stroke="#2C5A78" stroke-width="1"/>
+        <text class="vi" x="298" y="91" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#2C5A78">16,5% MFN</text>
+        <text class="zh" x="298" y="91" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#2C5A78">16.5% 最惠国</text>
+
+        <rect x="407" y="70" width="98" height="42" fill="#F9ECE6" stroke="#A4482B" stroke-width="1"/>
+        <text class="vi" x="456" y="91" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#A4482B">7,5% 301</text>
+        <text class="zh" x="456" y="91" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#A4482B">7.5% 301</text>
+
+        <rect x="505" y="70" width="164" height="42" fill="#EDF2E8" stroke="#4E6A45" stroke-width="1"/>
+        <text class="vi" x="587" y="91" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#4E6A45">12,5% 301</text>
+        <text class="zh" x="587" y="91" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#4E6A45">12.5% 301</text>
+
+        <text class="vi" x="24" y="158" font-size="12" fill="#807A70">Việt Nam</text>
+        <text class="zh" x="24" y="158" font-size="12" fill="#807A70">越南</text>
+        <text x="24" y="179" font-size="15" font-weight="600" fill="#1B1A18">29%</text>
+
+        <rect x="190" y="140" width="217" height="42" fill="#EBF2F7" stroke="#2C5A78" stroke-width="1"/>
+        <text class="vi" x="298" y="161" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#2C5A78">16,5% MFN</text>
+        <text class="zh" x="298" y="161" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#2C5A78">16.5% 最惠国</text>
+
+        <rect x="407" y="140" width="164" height="42" fill="#EDF2E8" stroke="#4E6A45" stroke-width="1"/>
+        <text class="vi" x="489" y="161" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#4E6A45">12,5% 301</text>
+        <text class="zh" x="489" y="161" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#4E6A45">12.5% 301</text>
+
+        <g font-size="11.5" fill="#807A70" text-anchor="middle">
+          <text x="190" y="215">0</text>
+          <text x="321" y="215">10</text>
+          <text x="453" y="215">20</text>
+          <text x="584" y="215">30</text>
+          <text x="715" y="215">40%</text>
+        </g>
+      </svg>
+
+      <div class="legend">
+        <span><i class="sw-cn" style="opacity:.25;border:1px solid #2C5A78"></i><span class="vi">16,5% MFN — áp dụng cho cả hai</span><span class="zh">16.5% 最惠国 —— 两者相同</span></span>
+        <span><i class="sw-vn" style="opacity:.3;border:1px solid #A4482B"></i><span class="vi">7,5% Section 301 List 4A — chỉ Trung Quốc</span><span class="zh">7.5% 301清单4A —— 仅中国</span></span>
+        <span><i style="background:#EDF2E8;border:1px solid #4E6A45"></i><span class="vi">12,5% Section 301 toàn cầu — cả hai, từ 24/7/2026</span><span class="zh">12.5% 301全球关税 —— 双方，自2026年7月24日</span></span>
+      </div>
+
+      <figcaption>
+        <span class="vi">Nguồn: TariffWise, “Apparel &amp; Clothing Tariffs (December 2026)”, 17/12/2026; đối chiếu GingerControl, 26/11/2026, dẫn HTS Revision 23 và thông báo USTR (91 FR 47318). Mức thuế thay đổi theo mã HTS 10 số và theo ngày nhập hàng. Pajama thuộc nhóm HTS 6107/6108 với mức MFN riêng: phần chênh 7,5 điểm (hoặc 25 điểm nếu thuộc List 1–3) được cộng thêm vào MFN của từng dòng, nên mức tuyệt đối phải tra theo mã cụ thể.</span>
+        <span class="zh">来源：TariffWise《2026年12月服装关税》，2026年12月17日；并与 GingerControl（2026年11月26日）交叉核对，其引用 HTS 第23修订版与USTR公告（91 FR 47318）。税率随10位HS编码与进口日期变化。睡衣属 HTS 6107/6108，具有各自的最惠国税率：7.5个百分点（若属清单1–3则为25个百分点）的差额叠加在各税号最惠国税率之上，因此绝对税率须按具体税号查询。</span>
+      </figcaption>
+    </figure>
+
+    <p>
+      <span class="vi">Điều đáng chú ý không nằm ở thanh dài hơn, mà ở chỗ hai thanh gần như trùng nhau. Sau khi Tòa án Tối cao Mỹ bác thuế IEEPA ngày 20/02/2026 và lớp thuế Section 301 vì lao động cưỡng bức 12,5% có hiệu lực từ 24/7/2026 cho cả hai xuất xứ, phần khác biệt duy nhất còn lại là 7,5 điểm của Trung Quốc. Trên một bộ pajama FOB 14 USD, đó là 1,05 USD một bộ.</span>
+      <span class="zh">值得注意的不是哪根柱子更长，而是两根柱子几乎重合。自美国最高法院于2026年2月20日推翻IEEPA关税、且12.5%的“强迫劳动”301关税自2026年7月24日起对两个原产地同时生效后，唯一剩下的差别就是中国的7.5个百分点。在一套FOB 14美元的睡衣上，这只等于1.05美元。</span>
+    </p>
+
+    <div class="callout">
+      <span class="ct"><span class="vi">Hệ quả</span><span class="zh">推论</span></span>
+      <p>
+        <span class="vi">Nếu hai bên đặt giá FOB bằng nhau, hàng Việt Nam rẻ hơn 7,5% khi về tới kho Mỹ — đủ để thắng khi mọi thứ khác ngang nhau, nhưng không đủ để bù một xưởng Trung Quốc rẻ hơn 10%. Đây là lý do chiến lược đúng cho store Việt Nam không phải “bán rẻ hơn” mà là “bán phần thuế chênh ra thành lợi thế hiển thị được”: một bảng landed cost hai nguồn, cùng một hệ QC, cùng một đầu mối.</span>
+        <span class="zh">若两边FOB报价相同，越南货运抵美国仓库便宜7.5% —— 在其他条件相当时足以胜出，但不足以抵消一个便宜10%的中国工厂。这就是为什么越南店铺的正确策略不是“卖得更便宜”，而是“把关税差额变成可被看见的优势”：一张双原产地的到岸成本表、一套质检体系、一个对接人。</span>
+      </p>
+    </div>
+
+    <div class="two">
+      <div class="col">
+        <h3><span class="vi">Buyer chọn Trung Quốc khi…</span><span class="zh">买家选择中国，当……</span></h3>
+        <ul class="blist">
+          <li><strong><span class="vi">Cần kho vải và in/thêu</span><span class="zh">需要面料库与印花刺绣</span></strong><span class="vi">Bamboo, modal, jacquard, in, thêu, dựng mẫu cùng một chỗ. Với buyer EU — nơi thuế suất hai bên bằng nhau — đây là toàn bộ khác biệt.</span><span class="zh">竹纤维、莫代尔、提花、印花、刺绣、打样集中在一处。对关税相同的欧洲买家，这就是全部差别。</span></li>
+          <li><strong><span class="vi">Cần giá và công suất</span><span class="zh">需要价格与产能</span></strong><span class="vi">Đơn 1.000–5.000 pcs, giá FOB quan trọng hơn 7,5 điểm thuế. Độ ổn định chất lượng ở quy mô lớn vẫn là lợi thế Trung Quốc.</span><span class="zh">1,000–5,000件的订单，FOB价格比7.5个百分点关税更重要。规模化质量稳定性仍是中国优势。</span></li>
+          <li><strong><span class="vi">Cần đổi mẫu liên tục</span><span class="zh">需要频繁改款</span></strong><span class="vi">Sửa mẫu nhiều vòng, thay vải, thay cách in — chuỗi tại chỗ cho phép làm nhanh hơn.</span><span class="zh">多轮修改、换面料、换印花工艺 —— 在地供应链使其更快。</span></li>
+          <li><strong><span class="vi">Cần bằng chứng quá khứ</span><span class="zh">需要历史证据</span></strong><span class="vi">9 năm, hạng #2 ngành, 1.102 sản phẩm đã bán. Buyer mới mua sự an toàn trước khi mua giá.</span><span class="zh">9年、类目第2、已售1,102件。新买家先买安全感，再买价格。</span></li>
+          <li><strong><span class="vi">Thị trường không chênh thuế</span><span class="zh">目标市场无税差</span></strong><span class="vi">EU, Trung Đông, Nhật – Hàn: không có khoảng cách đủ lớn. Ở đó Việt Nam là lựa chọn thay thế, không phải lợi thế.</span><span class="zh">欧洲、中东、日韩：没有足够大的差距。在那里越南是替代选项，而非优势。</span></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3><span class="vi">Buyer chọn Việt Nam khi…</span><span class="zh">买家选择越南，当……</span></h3>
+        <ul class="blist">
+          <li><strong><span class="vi">Cần thuế Mỹ thấp hơn</span><span class="zh">需要更低的美国税率</span></strong><span class="vi">36,5% so với 29% với dệt kim cotton; với dòng thuộc List 1–3, chênh tới 25 điểm. Đủ để đảo chiều khi giá hai bên tương đương.</span><span class="zh">棉质针织36.5%对29%；若属清单1–3，差距可达25个百分点。两边报价接近时足以改变决定。</span></li>
+          <li><strong><span class="vi">Bị khách hàng yêu cầu</span><span class="zh">受客户要求驱动</span></strong><span class="vi">Nhà bán lẻ và brand Mỹ đang giảm tỷ trọng Trung Quốc; một phần đơn không được phép đặt ở Trung Quốc, bất kể giá.</span><span class="zh">美国零售商与品牌在降低中国比重；部分订单无论价格如何都不能下在中国。</span></li>
+          <li><strong><span class="vi">Cần xuất xứ ưu đãi</span><span class="zh">需要优惠原产地</span></strong><span class="vi">CPTPP và EVFTA: hàng Việt Nam có thể được hưởng thuế ưu đãi (tiến tới 0%) nếu đạt quy tắc xuất xứ về vải. Đây là lý do các nhóm Trung Quốc đầu tư lên dệt nhuộm tại Việt Nam.</span><span class="zh">CPTPP与EVFTA：若满足面料原产地规则，越南货可享优惠税率（逐步降至零）。这正是中国企业赴越投资织染的原因。</span></li>
+          <li><strong><span class="vi">Cần đơn nhỏ, hàng sẵn</span><span class="zh">需要小单与现货</span></strong><span class="vi">Nhóm In-Stock, MOQ 2–50 pcs — phục vụ test SKU, bán thử, hàng đứt.</span><span class="zh">现货专区，起订2–50件 —— 用于测款、试销、补货。</span></li>
+          <li><strong><span class="vi">Cần nguồn dự phòng</span><span class="zh">需要备份来源</span></strong><span class="vi">Buyer không mua Việt Nam để thay Trung Quốc; họ mua để có phương án hai khi kho hoặc chính sách thay đổi.</span><span class="zh">买家买越南不是为了替代中国，而是为了在库存或政策变化时有第二方案。</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout c-cn">
+      <span class="ct"><span class="vi">Nói gọn</span><span class="zh">一句话</span></span>
+      <p>
+        <span class="vi">Trung Quốc thắng khi đơn hàng cần <em>nhiều lựa chọn vật liệu</em>. Việt Nam thắng khi đơn hàng cần <em>một tờ giấy</em>. Và phần lớn buyer hiện nay mua cả hai — không phải vì họ chưa quyết định, mà vì danh mục nguồn của họ đang rộng ra.</span>
+        <span class="zh">中国胜在订单需要<em>多种材料选择</em>；越南胜在订单需要<em>一张纸</em>。而当下多数买家两边都买 —— 不是因为他们还没决定，而是因为他们采购来源的名单正在变长。</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="s4">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2><span class="vi">Số liệu: thị phần, sở hữu, chi phí</span><span class="zh">数据：份额、归属、成本</span></h2></div>
+    <p class="kicker">
+      <span class="vi">Ba biểu đồ dưới đây là nền của toàn bộ lập luận trong báo cáo.</span>
+      <span class="zh">以下图表构成全文论证的基础。</span>
+    </p>
+
+    <figure>
+      <p class="fig-t"><span class="vi">Thị phần nhập khẩu thời trang của Mỹ: Việt Nam dẫn đầu, Trung Quốc xuống thứ ba</span><span class="zh">美国时尚进口份额：越南领先，中国降至第三</span></p>
+      <p class="fig-s"><span class="vi">Đơn vị: % giá trị nhập khẩu thời trang vào Mỹ, tháng 1–5/2026 và cùng kỳ 2025.</span><span class="zh">单位：美国时尚进口额占比，2026年1–5月与2025年同期。</span></p>
+
+      <svg viewBox="0 0 760 300" role="img" aria-labelledby="shareT shareD" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+        <title id="shareT">Thị phần nhập khẩu thời trang Mỹ: Việt Nam 22,2%, Bangladesh 11,3%, Trung Quốc 9,7% (từ 16,7%)</title>
+        <desc id="shareD">Bốn cột: Việt Nam 22,2%, Bangladesh 11,3%, Trung Quốc năm 2025 là 16,7%, Trung Quốc năm 2026 là 9,7%.</desc>
+        <g stroke="#E6E1D6" stroke-width="1">
+          <line x1="90" y1="228" x2="690" y2="228"/>
+          <line x1="90" y1="164" x2="690" y2="164"/>
+          <line x1="90" y1="100" x2="690" y2="100"/>
+        </g>
+        <g font-size="11.5" fill="#807A70" text-anchor="end">
+          <text x="78" y="232">0</text>
+          <text x="78" y="168">10</text>
+          <text x="78" y="104">20</text>
+        </g>
+
+        <rect x="90" y="86" width="120" height="142" fill="#A4482B"/>
+        <text class="vi" x="150" y="76" font-size="14" font-weight="600" text-anchor="middle" fill="#A4482B">22,2%</text>
+        <text class="zh" x="150" y="76" font-size="14" font-weight="600" text-anchor="middle" fill="#A4482B">22.2%</text>
+
+        <rect x="250" y="156" width="120" height="72" fill="#C9C2B4"/>
+        <text class="vi" x="310" y="146" font-size="14" font-weight="600" text-anchor="middle" fill="#4B463F">11,3%</text>
+        <text class="zh" x="310" y="146" font-size="14" font-weight="600" text-anchor="middle" fill="#4B463F">11.3%</text>
+
+        <rect x="410" y="121" width="120" height="107" fill="#EBF2F7" stroke="#2C5A78" stroke-width="1"/>
+        <text class="vi" x="470" y="111" font-size="14" font-weight="600" text-anchor="middle" fill="#2C5A78">16,7%</text>
+        <text class="zh" x="470" y="111" font-size="14" font-weight="600" text-anchor="middle" fill="#2C5A78">16.7%</text>
+
+        <rect x="570" y="166" width="120" height="62" fill="#2C5A78"/>
+        <text class="vi" x="630" y="156" font-size="14" font-weight="600" text-anchor="middle" fill="#2C5A78">9,7%</text>
+        <text class="zh" x="630" y="156" font-size="14" font-weight="600" text-anchor="middle" fill="#2C5A78">9.7%</text>
+
+        <text class="vi" x="150" y="252" font-size="12.5" text-anchor="middle" fill="#1B1A18">Việt Nam</text>
+        <text class="zh" x="150" y="252" font-size="12.5" text-anchor="middle" fill="#1B1A18">越南</text>
+        <text class="vi" x="310" y="252" font-size="12.5" text-anchor="middle" fill="#1B1A18">Bangladesh</text>
+        <text class="zh" x="310" y="252" font-size="12.5" text-anchor="middle" fill="#1B1A18">孟加拉</text>
+        <text class="vi" x="470" y="252" font-size="12.5" text-anchor="middle" fill="#1B1A18">Trung Quốc</text>
+        <text class="zh" x="470" y="252" font-size="12.5" text-anchor="middle" fill="#1B1A18">中国</text>
+        <text class="vi" x="630" y="252" font-size="12.5" text-anchor="middle" fill="#1B1A18">Trung Quốc</text>
+        <text class="zh" x="630" y="252" font-size="12.5" text-anchor="middle" fill="#1B1A18">中国</text>
+
+        <text class="vi" x="150" y="271" font-size="11.5" text-anchor="middle" fill="#807A70">T1–5/2026</text>
+        <text class="zh" x="150" y="271" font-size="11.5" text-anchor="middle" fill="#807A70">2026年1–5月</text>
+        <text class="vi" x="310" y="271" font-size="11.5" text-anchor="middle" fill="#807A70">T1–5/2026</text>
+        <text class="zh" x="310" y="271" font-size="11.5" text-anchor="middle" fill="#807A70">2026年1–5月</text>
+        <text class="vi" x="470" y="271" font-size="11.5" text-anchor="middle" fill="#807A70">T1–5/2025</text>
+        <text class="zh" x="470" y="271" font-size="11.5" text-anchor="middle" fill="#807A70">2025年1–5月</text>
+        <text class="vi" x="630" y="271" font-size="11.5" text-anchor="middle" fill="#807A70">T1–5/2026</text>
+        <text class="zh" x="630" y="271" font-size="11.5" text-anchor="middle" fill="#807A70">2026年1–5月</text>
+      </svg>
+
+      <figcaption>
+        <span class="vi">Nguồn: USFIA – University of Delaware, “2026 Fashion Industry Benchmarking Study”, công bố qua Modaes ngày 06/08/2026. Cột 2025 của Trung Quốc là mốc so sánh cùng kỳ.</span>
+        <span class="zh">来源：美国时尚产业协会（USFIA）与特拉华大学《2026年时尚产业基准研究》，经 Modaes 于2026年8月6日发布。中国的2025年柱为同期对比基准。</span>
+      </figcaption>
+    </figure>
+
+    <p>
+      <span class="vi">Trung Quốc giảm từ 16,7% xuống 9,7% giá trị nhập khẩu thời trang vào Mỹ, rơi xuống sau cả Việt Nam (22,2%) và Bangladesh (11,3%) — lần đầu sau nhiều thập kỷ. Nhưng phát hiện quan trọng hơn nằm ở chỗ buyer <em>không</em> thay Trung Quốc bằng một nước duy nhất. Tỷ lệ công ty mua hơn 30% hàng từ Trung Quốc giảm còn 12% (từ 19% năm 2025 và 22% năm 2024); đồng thời tỷ lệ công ty mua hơn 10% từ Việt Nam cũng giảm từ 76% xuống 58%, Bangladesh từ 56% xuống 47%. Các công ty khảo sát đang mua từ 49 quốc gia (một năm trước là 46), và 65% công ty lớn mua từ 10 thị trường trở lên.</span>
+      <span class="zh">中国在美时尚进口中的份额从16.7%降至9.7%，落到越南（22.2%）和孟加拉（11.3%）之后 —— 为数十年来首次。但更重要的发现是：买家并没有把中国换成某一个国家。采购30%以上来自中国的企业比例降至12%（2025年19%、2024年22%）；同时，采购10%以上来自越南的企业比例也从76%降至58%，孟加拉从56%降至47%。受访企业在49个国家采购（一年前为46个），65%的大型企业从10个以上市场采购。</span>
+    </p>
+
+    <div class="callout c-vn">
+      <span class="ct"><span class="vi">Điểm quan trọng nhất với store Việt Nam</span><span class="zh">对越南店铺最关键的一点</span></span>
+      <p>
+        <span class="vi">Buyer không thay Trung Quốc bằng Việt Nam — họ thay bằng một danh mục. Nghĩa là store Việt Nam không chỉ cạnh tranh với store Trung Quốc; nó cạnh tranh với Bangladesh, Campuchia, Ấn Độ, Guatemala, Ai Cập và Jordan trong cùng một danh mục. Một store một năm tuổi, không chứng chỉ, không có lợi thế nào ngoài xuất xứ, sẽ nằm ở cuối danh mục đó.</span>
+        <span class="zh">买家不是用越南替换中国，而是用一份“名单”替换中国。这意味着越南店铺不只是在与中国店铺竞争，它还在同一份名单里与孟加拉、柬埔寨、印度、危地马拉、埃及、约旦竞争。一家仅一年、无认证、除原产地外别无优势的店铺，会排在这份名单的末尾。</span>
+      </p>
+    </div>
+
+    <figure>
+      <p class="fig-t"><span class="vi">Ai thực sự bán hàng Việt Nam sang Mỹ: cấu trúc sở hữu đang đổi chiều</span><span class="zh">谁在真正把“越南制造”卖到美国：所有权结构正在反转</span></p>
+      <p class="fig-s"><span class="vi">Tỷ trọng giá trị hàng Việt Nam xuất sang Mỹ theo sở hữu doanh nghiệp, số liệu đã loại hàng quá cảnh.</span><span class="zh">越南对美出口额中按企业所有权划分的占比，数据已剔除过境转运货物。</span></p>
+
+      <svg viewBox="0 0 760 280" role="img" aria-labelledby="ownT ownD" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+        <title id="ownT">Doanh nghiệp có vốn Trung Quốc tăng từ 11% lên 25%; doanh nghiệp Việt giảm từ 33% xuống 23%</title>
+        <desc id="ownD">Biểu đồ cột nhóm hai giai đoạn 2018–2019 và 2020–2023: doanh nghiệp vốn Trung Quốc 11% rồi 25%; doanh nghiệp Việt Nam 33% rồi 23%.</desc>
+        <g stroke="#E6E1D6" stroke-width="1">
+          <line x1="180" y1="230" x2="620" y2="230"/>
+          <line x1="180" y1="187" x2="620" y2="187"/>
+          <line x1="180" y1="144" x2="620" y2="144"/>
+          <line x1="180" y1="101" x2="620" y2="101"/>
+        </g>
+        <g font-size="11.5" fill="#807A70" text-anchor="end">
+          <text x="168" y="234">0</text>
+          <text x="168" y="191">10</text>
+          <text x="168" y="148">20</text>
+          <text x="168" y="105">30</text>
+        </g>
+
+        <rect x="180" y="183" width="92" height="47" fill="#2C5A78"/>
+        <text x="226" y="173" font-size="13.5" font-weight="600" text-anchor="middle" fill="#2C5A78">11%</text>
+
+        <rect x="288" y="89" width="92" height="141" fill="#A4482B"/>
+        <text x="334" y="79" font-size="13.5" font-weight="600" text-anchor="middle" fill="#A4482B">33%</text>
+
+        <rect x="420" y="123" width="92" height="107" fill="#2C5A78"/>
+        <text x="466" y="113" font-size="13.5" font-weight="600" text-anchor="middle" fill="#2C5A78">25%</text>
+
+        <rect x="528" y="131" width="92" height="99" fill="#A4482B"/>
+        <text x="574" y="121" font-size="13.5" font-weight="600" text-anchor="middle" fill="#A4482B">23%</text>
+
+        <text x="280" y="252" font-size="12.5" text-anchor="middle" fill="#1B1A18">2018–2019</text>
+        <text x="520" y="252" font-size="12.5" text-anchor="middle" fill="#1B1A18">2020–2023</text>
+      </svg>
+
+      <div class="legend">
+        <span><i class="sw-cn"></i><span class="vi">Doanh nghiệp có vốn Trung Quốc</span><span class="zh">有中国资本的企业</span></span>
+        <span><i class="sw-vn"></i><span class="vi">Doanh nghiệp Việt Nam</span><span class="zh">越南本土企业</span></span>
+      </div>
+
+      <figcaption>
+        <span class="vi">Nguồn: nghiên cứu của Cục Dự trữ Liên bang Mỹ (7/2026), dẫn qua The Investor ngày 29/09/2026. Nghiên cứu loại các giao dịch nhập hàng Trung Quốc rồi xuất lại Mỹ trong cùng quý để tránh tính hàng chỉ quá cảnh.</span>
+        <span class="zh">来源：美联储研究（2026年7月），经 The Investor 于2026年9月29日报道。该研究剔除了同季度内自中国进口再转出口至美国的交易，以避免把纯过境货物计入。</span>
+      </figcaption>
+    </figure>
+
+    <p>
+      <span class="vi">Đọc hai biểu đồ cùng nhau: thị phần của Việt Nam tại Mỹ tăng, nhưng phần lớn mức tăng không nằm ở doanh nghiệp Việt. Đây chính là cơ chế “kéo dài chuỗi” — vải, in, thêu, mẫu, dụng cụ vẫn ở Trung Quốc; công đoạn cuối ở Việt Nam; tờ khai hải quan ghi Việt Nam. Nghiên cứu của Fed cũng cho thấy các doanh nghiệp FDI mới thành lập tại Việt Nam sau 2018 phụ thuộc vào thị trường Mỹ nhiều hơn và sử dụng nhiều hàng trung gian từ Trung Quốc hơn các doanh nghiệp đã hoạt động trước đó.</span>
+      <span class="zh">把两张图放在一起看：越南在美国的份额在上升，但增量的大部分并不属于越南本土企业。这正是“链条延长”的机制 —— 面料、印花、刺绣、样板、模具仍在中国；最后一道工序在越南；报关单写的是越南。美联储的研究还表明，2018年后在越南新设的外资企业更依赖美国市场，且使用更多来自中国的中间投入品。</span>
+    </p>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">05</span><h2><span class="vi">Cơ chế: một xưởng, hai hộ chiếu</span><span class="zh">机制：一家工厂，两本护照</span></h2></div>
+    <p class="kicker">
+      <span class="vi">Trong ngành may, thứ quyết định thuế suất không phải nơi đặt nhà máy, mà là nơi hàng được coi là có xuất xứ. Đây là toàn bộ lý do tồn tại của một pháp nhân thứ hai.</span>
+      <span class="zh">在服装行业，决定税率的不是工厂设在哪里，而是货物被认定原产于哪里。这就是第二家法人主体存在的全部理由。</span>
+    </p>
+
+    <figure>
+      <svg viewBox="0 0 760 370" role="img" aria-labelledby="flowT flowD" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+        <title id="flowT">Một nhà máy, hai hộ chiếu xuất xứ</title>
+        <desc id="flowD">Vải, in, thêu và mẫu từ Trung Quốc chuyển sang công đoạn cắt may tại Việt Nam, tạo ra C/O Việt Nam; từ đó hàng vào Mỹ chịu 29% thay vì 36,5%, và vào EU được hưởng ưu đãi EVFTA nếu vải đạt quy tắc xuất xứ.</desc>
+        <defs>
+          <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,1 L9,5 L0,9 z" fill="#9A948A"/>
+          </marker>
+        </defs>
+
+        <rect x="40" y="60" width="300" height="64" rx="3" fill="#EBF2F7" stroke="#2C5A78" stroke-width="1"/>
+        <text class="vi" x="58" y="86" font-size="13.5" font-weight="600" fill="#2C5A78">Trung Quốc: vải, in, thêu, mẫu</text>
+        <text class="zh" x="58" y="86" font-size="13.5" font-weight="600" fill="#2C5A78">中国：面料、印花、刺绣、样板</text>
+        <text class="vi" x="58" y="107" font-size="12" fill="#2C5A78">Qingdao · 9.988 m² · 8 năm ngành</text>
+        <text class="zh" x="58" y="107" font-size="12" fill="#2C5A78">青岛 · 9,988 ㎡ · 行业8年</text>
+
+        <path d="M190,128 V164" fill="none" stroke="#9A948A" stroke-width="1.5" marker-end="url(#arw)"/>
+
+        <rect x="40" y="170" width="300" height="64" rx="3" fill="#F9ECE6" stroke="#A4482B" stroke-width="1"/>
+        <text class="vi" x="58" y="196" font-size="13.5" font-weight="600" fill="#A4482B">Việt Nam: cắt – may – hoàn thiện</text>
+        <text class="zh" x="58" y="196" font-size="13.5" font-weight="600" fill="#A4482B">越南：裁剪 — 缝制 — 后整</text>
+        <text class="vi" x="58" y="217" font-size="12" fill="#A4482B">TP.HCM · 1 năm trên Alibaba</text>
+        <text class="zh" x="58" y="217" font-size="12" fill="#A4482B">胡志明市 · Alibaba 店铺1年</text>
+
+        <path d="M340,202 H386" fill="none" stroke="#9A948A" stroke-width="1.5" marker-end="url(#arw)"/>
+
+        <rect x="392" y="170" width="328" height="64" rx="3" fill="#F4F1EA" stroke="#C9C2B4" stroke-width="1"/>
+        <text class="vi" x="410" y="196" font-size="13.5" font-weight="600" fill="#1B1A18">Hộ chiếu: C/O Việt Nam</text>
+        <text class="zh" x="410" y="196" font-size="13.5" font-weight="600" fill="#1B1A18">护照：越南原产地证</text>
+        <text class="vi" x="410" y="217" font-size="12" fill="#4B463F">Chứng minh cắt may thật tại Việt Nam</text>
+        <text class="zh" x="410" y="217" font-size="12" fill="#4B463F">须证明在越南有真实裁剪缝制</text>
+
+        <path d="M556,238 V250 H195 V262" fill="none" stroke="#9A948A" stroke-width="1.5" marker-end="url(#arw)"/>
+        <path d="M560,250 V262" fill="none" stroke="#9A948A" stroke-width="1.5" marker-end="url(#arw)"/>
+
+        <rect x="40" y="266" width="310" height="64" rx="3" fill="#EDF2E8" stroke="#4E6A45" stroke-width="1"/>
+        <text class="vi" x="58" y="292" font-size="13.5" font-weight="600" fill="#4E6A45">Mỹ: 29% thay vì 36,5%</text>
+        <text class="zh" x="58" y="292" font-size="13.5" font-weight="600" fill="#4E6A45">美国：29%，而非36.5%</text>
+        <text class="vi" x="58" y="313" font-size="12" fill="#4E6A45">Chênh 7,5 điểm % giá trị lô</text>
+        <text class="zh" x="58" y="313" font-size="12" fill="#4E6A45">差额7.5个百分点</text>
+
+        <rect x="400" y="266" width="320" height="64" rx="3" fill="#FFFFFF" stroke="#C9C2B4" stroke-width="1" stroke-dasharray="5 5"/>
+        <text class="vi" x="418" y="292" font-size="13.5" font-weight="600" fill="#4B463F">EU: ưu đãi nếu vải đạt xuất xứ</text>
+        <text class="zh" x="418" y="292" font-size="13.5" font-weight="600" fill="#4B463F">欧盟：面料达标方可享优惠</text>
+        <text class="vi" x="418" y="313" font-size="12" fill="#4B463F">Vải Trung Quốc → vẫn khoảng 12% MFN</text>
+        <text class="zh" x="418" y="313" font-size="12" fill="#4B463F">若用中国面料 → 仍约12%最惠国</text>
+      </svg>
+      <figcaption>
+        <span class="vi">Sơ đồ khái niệm, không phải hồ sơ pháp lý. Xuất xứ do cơ quan hải quan nước nhập khẩu xác định theo quy tắc chuyển biến cơ bản và quy tắc xuất xứ của từng hiệp định.</span>
+        <span class="zh">示意图，非法律意见。原产地由进口国海关依据实质性改变规则及各协定原产地规则认定。</span>
+      </figcaption>
+    </figure>
+
+    <h3><span class="vi">Vì sao hàng đi Mỹ dễ hơn hàng đi EU</span><span class="zh">为何去美国比去欧盟容易</span></h3>
+    <p>
+      <span class="vi">Với Mỹ, quy tắc xuất xứ dựa trên “chuyển biến cơ bản”: cắt và may tại Việt Nam thường đủ để hàng trở thành hàng Việt Nam, kể cả khi vải mua từ Trung Quốc. Đó là lý do về mặt kỹ thuật, một xưởng may ở Việt Nam là đủ để mở cửa Mỹ. Với EU, câu chuyện khác: Việt Nam đã rời GSP từ 01/01/2023 nên mặc định chịu MFN khoảng 12%; mức ưu đãi của EVFTA chỉ đến nếu đáp ứng quy tắc xuất xứ về vải (dệt trong nước hoặc trong EU) — điều mà phần lớn vải nhập từ Trung Quốc không đáp ứng. CPTPP cũng theo logic tương tự: ưu đãi gắn với nguyên liệu trong khu vực.</span>
+      <span class="zh">对美国而言，原产地规则基于“实质性改变”：在越南裁剪与缝制通常足以使货物成为越南货，即使面料购自中国。这就是在技术上，一个越南缝制厂即可打开美国市场的原因。欧盟不同：越南自2023年1月1日起退出GSP，默认承担约12%的最惠国税率；EVFTA的优惠只在满足面料原产地规则（在境内或欧盟织造）时才适用 —— 而大部分从中国进口的面料不满足。CPTPP同理：优惠与本地区原料挂钩。</span>
+    </p>
+
+    <h3><span class="vi">Và vì sao “made in Vietnam” không làm sạch mọi lớp thuế</span><span class="zh">以及为何“越南制造”不能洗清所有关税层</span></h3>
+    <p>
+      <span class="vi">Từ 24/7/2026, hàng của cả Trung Quốc và Việt Nam đều chịu 12,5% Section 301 trong nhóm biện pháp về lao động cưỡng bức, áp cho 60 nền kinh tế. Nghĩa là xuất xứ Việt Nam không giúp né lớp thuế này. Thứ duy nhất giải quyết được nó là truy xuất nguồn gốc bông, vải và danh sách nhà cung cấp — không phải địa chỉ nhà máy.</span>
+      <span class="zh">自2026年7月24日起，中国与越南的货物同样承担12.5%的“强迫劳动”类301关税，适用范围涵盖60个经济体。也就是说，越南原产地无法规避这一层关税。唯一能解决它的是棉花、面料的可追溯性与供应商名单 —— 而不是工厂地址。</span>
+    </p>
+
+    <p>
+      <span class="vi">Điều này cũng giải thích trình tự đầu tư của các nhóm Trung Quốc tại Việt Nam: may trước để mở cửa Mỹ, rồi dệt nhuộm và truy xuất để mở cửa EU/CPTPP và để chống rủi ro bị soi nguồn gốc. Từ năm 2019, giới phân tích đã nhận định dòng vốn Trung Quốc vào dệt may Việt Nam tập trung đúng vào khâu Việt Nam còn thiếu — dệt, nhuộm, nguyên liệu — với kỳ vọng đáp ứng quy tắc xuất xứ của CPTPP và EVFTA.</span>
+      <span class="zh">这也解释了中国企业在越南的投资顺序：先做缝制以打开美国市场，再做织染与追溯以打开欧盟/CPTPP，并防范原产地审查风险。早在2019年，分析人士就指出，中国资本进入越南纺织服装业时，正集中于越南最短缺的环节 —— 织造、染整、原料 —— 以对接CPTPP与EVFTA的原产地规则。</span>
+    </p>
+  </div>
+</section>
+
+<section id="s6">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">06</span><h2><span class="vi">Vì sao các nhóm Trung Quốc đầu tư mạnh, không mở cho có</span><span class="zh">中国企业为何重资产投入，而非只是挂名开店</span></h2></div>
+    <p class="kicker">
+      <span class="vi">Năm lý do, xếp theo mức độ quyết định. Cả năm đều dẫn tới cùng một kết luận: đầu tư vào Việt Nam là mua tư cách xuất xứ và quyền chọn chính sách, nên bắt buộc phải làm thật.</span>
+      <span class="zh">五个原因，按决定性排序。五条都指向同一结论：投资越南是购买原产地资格与政策期权，因此必须真做。</span>
+    </p>
+
+    <h3><span class="vi">1 · Hộ chiếu chỉ có giá trị khi có sản xuất thật</span><span class="zh">1 · 护照只有在真实生产的前提下才有价值</span></h3>
+    <p>
+      <span class="vi">Một công ty Trung Quốc muốn bán hàng gốc Việt Nam cần bốn thứ: pháp nhân Việt Nam, nhà máy cắt may thật, hóa đơn FOB phát hành từ Việt Nam, và C/O kèm hồ sơ sản xuất. Buyer lớn và hải quan nước nhập khẩu đều kiểm tra đúng bộ bốn thứ đó. Tiền lệ đã có trong ngành năng lượng mặt trời: trong cùng một đợt điều tra chống lẩn tránh thuế, một nhà máy ở Bắc Ninh bị kết luận lẩn tránh vì chỉ gia công hạn chế, còn một nhà máy khác cùng tỉnh thì không — khác nhau ở mức độ sản xuất thực và nguồn đầu vào. Và theo quy định hiện hành của Mỹ, hàng bị xác định chuyển tải để né thuế có thể chịu thêm 40%.</span>
+      <span class="zh">一家中国企业若要销售越南原产货物，需要四样东西：越南法人主体、真实的裁剪缝制工厂、从越南开出的FOB发票、以及附带生产记录的原产地证。大型买家与进口国海关检查的正是这四项。能源行业已有先例：在同一轮反规避调查中，北宁省一家工厂因加工环节有限被认定规避关税，同省另一家则未被认定 —— 差别在于实际生产程度与投入品来源。而按美国现行规定，被认定为规避关税的转运货物可能被加征40%。</span>
+    </p>
+
+    <h3><span class="vi">2 · Khách hàng yêu cầu, không phải nhà máy muốn</span><span class="zh">2 · 是客户要求，而不是工厂主动</span></h3>
+    <p>
+      <span class="vi">Đã có doanh nghiệp Trung Quốc cho biết phải phân bổ một phần năng lực sang Việt Nam sau khi khách hàng trong chuỗi yêu cầu phải có năng lực sản xuất tại Việt Nam để đáp ứng yêu cầu xuất xứ. Với ngành may, đây thường là điều kiện thầu: không có nguồn ngoài Trung Quốc thì mất cả đơn, chứ không phải mất một phần lợi nhuận. Đây là lý do khiến đầu tư ở lại lâu dài: nó không phải một lựa chọn tối ưu hóa chi phí, mà là điều kiện để giữ khách.</span>
+      <span class="zh">已有中国企业表示，在供应链客户要求其必须具备越南产能以满足原产地要求后，将部分产能分配至越南。对服装业来说，这往往是投标资格：没有中国以外的来源，失去的是整张订单，而不是部分利润。这也是这类投资会长期留下的原因：它不是成本优化选择，而是保住客户的资格。</span>
+    </p>
+
+    <h3><span class="vi">3 · Chi phí lao động — nhưng lợi thế đang hẹp lại</span><span class="zh">3 · 劳动力成本 —— 但优势正在收窄</span></h3>
+
+    <figure>
+      <p class="fig-t"><span class="vi">Lương cơ bản của công nhân nhà máy, 2025</span><span class="zh">工厂工人基本工资，2025年</span></p>
+      <p class="fig-s"><span class="vi">Đơn vị: USD/tháng. Công nhân sản xuất có khoảng 3 năm kinh nghiệm tại các công ty Nhật Bản, cùng tháng 8/2025 — so sánh tương đối theo cùng loại hình doanh nghiệp.</span><span class="zh">单位：美元/月。日资企业约3年经验的生产工人，同为2025年8月 —— 相同类型雇主的相对比较。</span></p>
+
+      <svg viewBox="0 0 760 250" role="img" aria-labelledby="wageT wageD" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+        <title id="wageT">Lương công nhân nhà máy: Trung Quốc 629 USD, Việt Nam 302 USD mỗi tháng (2025)</title>
+        <desc id="wageD">Hai cột: Trung Quốc 629 USD/tháng, Việt Nam 302 USD/tháng.</desc>
+        <g stroke="#E6E1D6" stroke-width="1">
+          <line x1="205" y1="196" x2="705" y2="196"/>
+          <line x1="205" y1="153" x2="705" y2="153"/>
+          <line x1="205" y1="110" x2="705" y2="110"/>
+          <line x1="205" y1="67" x2="705" y2="67"/>
+        </g>
+        <g font-size="11.5" fill="#807A70" text-anchor="end">
+          <text x="193" y="200">0</text>
+          <text x="193" y="157">200</text>
+          <text x="193" y="114">400</text>
+          <text x="193" y="71">600</text>
+        </g>
+        <rect x="205" y="61" width="150" height="135" fill="#EBF2F7" stroke="#2C5A78" stroke-width="1"/>
+        <text x="280" y="51" font-size="16" font-weight="600" text-anchor="middle" fill="#2C5A78">629</text>
+        <rect x="405" y="131" width="150" height="65" fill="#F9ECE6" stroke="#A4482B" stroke-width="1"/>
+        <text x="480" y="121" font-size="16" font-weight="600" text-anchor="middle" fill="#A4482B">302</text>
+        <text class="vi" x="280" y="222" font-size="13" text-anchor="middle" fill="#1B1A18">Trung Quốc</text>
+        <text class="zh" x="280" y="222" font-size="13" text-anchor="middle" fill="#1B1A18">中国</text>
+        <text class="vi" x="480" y="222" font-size="13" text-anchor="middle" fill="#1B1A18">Việt Nam</text>
+        <text class="zh" x="480" y="222" font-size="13" text-anchor="middle" fill="#1B1A18">越南</text>
+      </svg>
+
+      <figcaption>
+        <span class="vi">Nguồn: JETRO, “FY2025 Survey on Business Conditions of Japanese Companies Operating Overseas (Asia and Oceania)”, dẫn qua Stratburg Research, 25/11/2026. Đây là lương cơ bản, chưa gồm phụ cấp, thưởng và bảo hiểm xã hội; doanh nghiệp Nhật thường trả cao hơn mức trung bình địa phương.</span>
+        <span class="zh">来源：JETRO《2025年度驻外日资企业营业状况调查（亚洲和大洋洲）》，经 Stratburg Research 于2026年11月25日引用。此为基本工资，未含津贴、奖金与社会保险；日资企业通常高于当地平均水平。</span>
+      </figcaption>
+    </figure>
+
+    <p>
+      <span class="vi">Con số 629 so với 302 giải thích vì sao công đoạn cuối của một sản phẩm thâm dụng lao động như pajama chuyển sang Việt Nam. Nhưng ba chi tiết làm bức tranh phức tạp hơn. Thứ nhất, lương Việt Nam tăng khoảng 5,5%/năm (2025 và dự kiến 2026) trong khi Trung Quốc khoảng 3%, nên chênh lệch thu hẹp dần — theo tốc độ này, khoảng mười năm nữa công nhân Việt Nam vẫn rẻ hơn khoảng 40%. Thứ hai, năng suất lao động Việt Nam tăng khoảng 20% giai đoạn 2022–2025, nhanh nhất trong 12 nền kinh tế được so sánh, nên chi phí trên một đơn vị sản lượng không xấu đi. Thứ ba, thiếu lao động trong năm 2026 đang đẩy lương lên nhanh hơn khảo sát, có nhà sản xuất tăng 25–30% vẫn khó tuyển — và một số brand bắt đầu tìm “Việt Nam + 1” cho những mặt hàng may đơn giản nhất, đúng nhóm sản phẩm pajama cơ bản.</span>
+      <span class="zh">629 对 302 解释了为何像睡衣这样劳动密集型产品的最后一道工序会转向越南。但有三个细节让图景更复杂。第一，越南工资年增约5.5%（2025年及2026年预期），中国约3%，差距在缩小；按此速度，十年后越南工人仍便宜约40%。第二，2022–2025年越南人均产出增长约20%，为12个比较经济体中最快，因此单位产出的劳动成本并未恶化。第三，2026年的劳动力短缺正把工资推高到超过调查水平，有制造商加薪25–30%仍难招工 —— 而部分品牌已开始为最简单的服装（正是基础款睡衣）寻找“越南+1”。</span>
+    </p>
+
+    <h3><span class="vi">4 · Margin nằm ở thượng nguồn, và phần lớn ở lại Trung Quốc</span><span class="zh">4 · 利润在产业链上游，且大部分留在中国</span></h3>
+    <p>
+      <span class="vi">Chuyển công đoạn cuối không có nghĩa là chuyển giá trị. Vải, in, thêu, dựng mẫu là phần giá trị cao; may là phần thấp. Trung Quốc hiện cung cấp hơn một nửa nguyên liệu đầu vào cho ngành dệt may Việt Nam. Mô hình phổ biến của các nhóm này là: xưởng Việt Nam nhận gia công, mua vải từ chính nhà máy Trung Quốc của nhóm, còn margin thiết kế – vật liệu – thương hiệu nằm ở thượng nguồn. Nhờ vậy một đơn hàng “made in Vietnam” vẫn nuôi chuỗi Trung Quốc — và đây là lý do mô hình này lan nhanh chứ không phải một làn sóng rời Trung Quốc.</span>
+      <span class="zh">转移最后一道工序不等于转移价值。面料、印花、刺绣、打样是高价值环节，缝制是低价值环节。中国目前供应越南纺织业一半以上的投入原料。这类集团的常见模式是：越南工厂承接加工，从集团自有的中国工厂采购面料，而设计、材料与品牌利润留在上游。于是“越南制造”的订单仍在滋养中国供应链 —— 这也是该模式扩散迅猛的原因，它并非“离开中国”的浪潮。</span>
+    </p>
+
+    <h3><span class="vi">5 · Mua quyền chọn chính sách</span><span class="zh">5 · 购买政策期权</span></h3>
+    <p>
+      <span class="vi">Chính sách của Mỹ với cả Trung Quốc và Việt Nam đều đang mở. Doanh nghiệp vì vậy không chọn một nước — họ nắm nhiều cửa. Số liệu bảy tháng đầu 2026 cho thấy đúng cách làm đó: vốn đăng ký của nhà đầu tư Trung Quốc đại lục đạt 3,69 tỷ USD, tăng 31,5% so với cùng kỳ, đứng thứ tư về vốn nhưng đứng đầu về số dự án mới (849 dự án, chiếm 35% tổng số dự án FDI mới) và đứng đầu về giao dịch góp vốn, mua cổ phần (494 giao dịch). Nhiều dự án, vốn vừa phải: rải năng lực theo từng công đoạn, đúng kiểu mua quyền chọn — thay vì dồn vào một nhà máy khổng lồ.</span>
+      <span class="zh">美国对中越两国的政策都处于开放状态。因此企业并不“选一个国家”，而是握住多个入口。2026年前7个月的数据正体现了这种做法：中国大陆投资者注册资金36.9亿美元，同比增长31.5%，金额排名第四，但新增项目数第一（849个，占全部新增外资项目的35%），出资与并购交易数第一（494笔）。项目多、单笔规模适中：按工序分散布局，正是买期权的做法 —— 而不是押注一座巨型工厂。</span>
+    </p>
+
+    <div class="callout c-vn">
+      <span class="ct"><span class="vi">Điều này có nghĩa gì với store Việt Nam</span><span class="zh">这对越南店铺意味着什么</span></span>
+      <p>
+        <span class="vi">Store Việt Nam là mặt tiền của một quyết định công nghiệp, không phải một chiến dịch marketing. Nếu phía sau nó chỉ có một bộ ảnh dùng chung và một tài khoản một năm tuổi, thì store đang thu hút đúng loại inquiry mà nhóm không thể chuyển thành đơn — và mỗi inquiry như vậy là một lần buyer nhìn thấy khoảng trống giữa lời chào hàng và năng lực thật.</span>
+        <span class="zh">越南店铺是一项产业决策的门面，而不是一场营销活动。如果它背后只有一套共用图片和一个一年的账号，那么它吸引来的恰好是集团无法转成订单的那类询盘 —— 而每一次这样的询盘，都是买家看见“报价”与“真实产能”之间落差的机会。</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="s7">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">07</span><h2><span class="vi">Case study: EFS Furniture — chân Việt Nam lớn hơn chân Trung Quốc</span><span class="zh">案例：EFS 家具 —— 越南支点比中国支点更大</span></h2></div>
+    <p class="kicker">
+      <span class="vi">Một nhà xuất khẩu Trung Quốc 20 năm tuổi đã làm đúng việc mà Glamour đang cân nhắc: dựng năng lực ở Việt Nam trước khi bị buộc, rồi để chân Việt Nam lớn hơn chân Trung Quốc. Số liệu dưới đây lấy từ storefront công khai, hồ sơ công ty và dữ liệu vận đơn hải quan Mỹ, truy cập ngày 24/12/2026.</span>
+      <span class="zh">一家有20年历史的中国出口商已经做了 Glamour 正在权衡的事：在被强制之前就建立越南产能，并让越南支点超过中国支点。以下数据取自公开店铺、公司简介与美国海关提单数据，访问日期为2026年12月24日。</span>
+    </p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%"><span class="vi">Hạng mục</span><span class="zh">项目</span></th>
+            <th style="width:38%"><span class="vi">EFS — Trung Quốc</span><span class="zh">EFS —— 中国</span></th>
+            <th style="width:44%"><span class="vi">EFS — Việt Nam</span><span class="zh">EFS —— 越南</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rl"><span class="vi">Gian hàng</span><span class="zh">店铺</span></td>
+            <td><span class="vi"><strong>efs.en</strong> — 20 năm, Quảng Đông, Custom Manufacturer; cùng pháp nhân còn gian <strong>efsfurniture.en</strong></span><span class="zh"><strong>efs.en</strong> —— 20年，广东，定制制造商；同一法人另有 <strong>efsfurniture.en</strong></span></td>
+            <td><span class="vi"><strong>efsvietnam</strong> (NEFS, 4 năm, TP.HCM), <strong>efsstairparts</strong> (AFS, 2 năm, Đồng Nai); nhóm cho biết tổng cộng 4 gian</span><span class="zh"><strong>efsvietnam</strong>（NEFS，4年，胡志明市）、<strong>efsstairparts</strong>（AFS，2年，同奈）；据集团说明共4家</span></td>
+          </tr>
+          <tr>
+            <td class="rl"><span class="vi">Pháp nhân</span><span class="zh">法人主体</span></td>
+            <td><span class="vi">EFS Furniture Co., Ltd. — thành lập 2003 tại Đông Quản</span><span class="zh">EFS Furniture Co., Ltd. —— 2003年创立于东莞</span></td>
+            <td><span class="vi">NEFS Furniture Viet Nam Co., Ltd và AFS Furniture Co., Ltd</span><span class="zh">NEFS Furniture Viet Nam Co., Ltd 与 AFS Furniture Co., Ltd（越南法人）</span></td>
+          </tr>
+          <tr>
+            <td class="rl"><span class="vi">Chứng cứ kiểm định</span><span class="zh">验证与认证</span></td>
+            <td><span class="vi">SGS kiểm tra thực địa <strong>14/07/2026</strong>; design-based customization; on-site material inspection; finished product inspection; 3 lần dự hội chợ</span><span class="zh">SGS 现场审核 <strong>2026年7月14日</strong>；设计定制；现场材料检验；成品检验；3次线下展会</span></td>
+            <td><span class="vi">SGS kiểm tra thực địa <strong>07/04/2026</strong> (AFS); 15 thiết bị kiểm tra; ODM &amp; full customization; 21 năm kinh nghiệm ngành</span><span class="zh">SGS 现场审核 <strong>2026年4月7日</strong>（AFS）；15台检测设备；ODM 与全定制；行业21年</span></td>
+          </tr>
+          <tr>
+            <td class="rl"><span class="vi">Xuất khẩu sang Mỹ</span><span class="zh">对美出口记录</span></td>
+            <td><span class="vi">Không nêu trong hồ sơ gian hàng</span><span class="zh">店铺资料中未列</span></td>
+            <td><span class="vi"><strong>1.569 vận đơn</strong> (30/04/2014–17/12/2026); 213 vận đơn trong 12 tháng; 30 trong 30 ngày; cảng chính: Vũng Tàu 956, Long Beach 446, Los Angeles 363</span><span class="zh"><strong>1,569 份提单</strong>（2014年4月30日–2026年12月17日）；近12个月213份；近30天30份；主要港口：头顿956、长滩446、洛杉矶363</span></td>
+          </tr>
+          <tr>
+            <td class="rl"><span class="vi">Sản phẩm &amp; giá</span><span class="zh">产品与价格</span></td>
+            <td><span class="vi">Wood components, cầu thang, tủ bếp, phụ kiện kiến trúc</span><span class="zh">木制部件、楼梯件、橱柜、建筑装饰件</span></td>
+            <td><span class="vi">Chân gỗ 0,48–3,99 USD (MOQ 100–1.000 pcs); khung sofa từ 2 bộ; bậu và trụ cầu thang 0,76–45,30 USD (MOQ 200); phào chỉ MOQ 50</span><span class="zh">木脚 0.48–3.99 美元（起订100–1,000件）；沙发框2套起；楼梯栏杆柱 0.76–45.30 美元（起订200）；线条起订50</span></td>
+          </tr>
+          <tr>
+            <td class="rl"><span class="vi">Cách bán xuất xứ</span><span class="zh">原产地的卖法</span></td>
+            <td><span class="vi">Sản phẩm chủ lực ghi <strong>“Manufactured in Vietnam for Global Markets”</strong> ngay trên gian Trung Quốc</span><span class="zh">主推产品直接写 <strong>“越南制造，面向全球市场”</strong>，就放在中国店铺上</span></td>
+            <td><span class="vi">Tiêu đề ghi “Made in Vietnam”, “EFS Vietnam Factory”, “Vietnam Factory Directly”</span><span class="zh">标题写明“越南制造”“EFS 越南工厂”“越南工厂直供”</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="margin-top:22px">
+      <span class="vi">Quy mô nhóm theo hồ sơ: 6 nhà máy tại Trung Quốc, Việt Nam và Campuchia; doanh số thường niên hơn 50 triệu USD; giá trị sản xuất hơn 80 triệu USD; tới 2.000 công nhân lành nghề; 27 dây sản xuất linh hoạt cho lô nhỏ; và hơn 50 thợ điêu khắc làm việc tại Việt Nam.</span>
+      <span class="zh">据公司资料：在中国、越南、柬埔寨共有6家工厂；年销售额超过5,000万美元；年产值超过8,000万美元；最多2,000名熟练工人；27条可承接小批量订单的柔性生产线；并有50余名雕刻师在越南工作。</span>
+    </p>
+
+        <div class="callout">
+      <span class="ct"><span class="vi">Ngành nội thất đi trước, ngành may theo sau</span><span class="zh">家具业先行，服装业跟随</span></span>
+      <p>
+        <span class="vi">Năm 2025, Việt Nam vượt Trung Quốc trở thành nguồn cung nội thất lớn nhất vào Mỹ với 14,48 tỷ USD, trong khi tổng nhập khẩu nội thất của Mỹ giảm 8,2% còn 52,01 tỷ USD và Trung Quốc vẫn chiếm khoảng 34% sản lượng toàn cầu. Nội thất cần 7 năm kể từ mốc thuế 2018 để đổi ngôi; hàng may đang ở những năm đầu của cùng quỹ đạo — tỷ trọng Trung Quốc trong nhập khẩu thời trang Mỹ đã giảm từ 16,7% xuống 9,7% trong khi Việt Nam lên 22,2%.</span>
+        <span class="zh">2025年，越南以144.8亿美元超过中国，成为美国最大的家具供应国；同期美国家具进口总额下降8.2%至520.1亿美元，中国仍占全球产量约34%。家具业从2018年关税起点算起用了7年才完成换位；服装业正处在同一轨迹的头几年 —— 中国在美国时尚进口中的份额已从16.7%降至9.7%，越南升至22.2%。</span>
+      </p>
+    </div>
+
+<figure>
+      <p class="fig-t"><span class="vi">EFS mở rộng năng lực thế nào: 18 năm, từ một xưởng 8.000 m² ở Đông Quản đến nhà máy 85.000 m² ở Việt Nam</span><span class="zh">EFS 的产能扩张路径：18年间，从东莞8,000㎡的车间到越南85,000㎡的工厂</span></p>
+      <p class="fig-s"><span class="vi">Công suất theo tháng của từng mốc mở rộng, theo hồ sơ công ty. Đường nét đứt là mốc thuế Mỹ bắt đầu áp với hàng Trung Quốc.</span><span class="zh">各扩张节点的月产能，依据公司资料。虚线为美国开始对中国商品加征关税的时间点。</span></p>
+
+      <svg viewBox="0 0 760 310" role="img" aria-labelledby="efsT efsD" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+        <title id="efsT">Năng lực sản xuất của EFS theo năm: 2003 Trung Quốc 0,3; 2008 Việt Nam 1,8; 2014 Campuchia 1,0; 2016 Việt Nam 1,2; 2019 Việt Nam 1,3; 2021 Việt Nam 7,0 triệu USD mỗi tháng</title>
+        <desc id="efsD">Biểu đồ cột: công suất tháng theo từng mốc mở rộng của EFS, đơn vị triệu USD. Các cột màu xanh là Trung Quốc, mầu đỏ là Việt Nam, mầu xanh lá là Campuchia.</desc>
+        <g stroke="#E6E1D6" stroke-width="1">
+          <line x1="94" y1="228" x2="712" y2="228"/>
+          <line x1="94" y1="188" x2="712" y2="188"/>
+          <line x1="94" y1="148" x2="712" y2="148"/>
+          <line x1="94" y1="108" x2="712" y2="108"/>
+        </g>
+        <g font-size="11.5" fill="#807A70" text-anchor="end">
+          <text x="82" y="232">0</text>
+          <text x="82" y="192">2</text>
+          <text x="82" y="152">4</text>
+          <text x="82" y="112">6</text>
+        </g>
+        <text class="vi" x="94" y="52" font-size="11.5" fill="#807A70">triệu USD mỗi tháng, theo hồ sơ công ty</text>
+        <text class="zh" x="94" y="52" font-size="11.5" fill="#807A70">百万美元/月（依据公司资料）</text>
+        <line x1="515" y1="72" x2="515" y2="234" stroke="#C9C2B4" stroke-width="1" stroke-dasharray="4 4"/>
+        <text class="vi" x="515" y="64" font-size="10.5" fill="#807A70" text-anchor="middle">thuế Mỹ 2018</text>
+        <text class="zh" x="515" y="64" font-size="10.5" fill="#807A70" text-anchor="middle">美国关税 2018</text>
+
+        <rect x="100" y="222" width="60" height="6" fill="#2C5A78"/>
+        <text class="vi" x="130" y="212" font-size="12.5" font-weight="600" text-anchor="middle" fill="#2C5A78">0,3</text>
+        <text class="zh" x="130" y="212" font-size="12.5" font-weight="600" text-anchor="middle" fill="#2C5A78">0.3</text>
+        <text x="130" y="252" font-size="12" text-anchor="middle" fill="#1B1A18">2003</text>
+        <text class="vi" x="130" y="270" font-size="11" text-anchor="middle" fill="#807A70">TQ</text>
+        <text class="zh" x="130" y="270" font-size="11" text-anchor="middle" fill="#807A70">中国</text>
+
+        <rect x="210" y="192" width="60" height="36" fill="#A4482B"/>
+        <text class="vi" x="240" y="182" font-size="12.5" font-weight="600" text-anchor="middle" fill="#A4482B">1,8</text>
+        <text class="zh" x="240" y="182" font-size="12.5" font-weight="600" text-anchor="middle" fill="#A4482B">1.8</text>
+        <text x="240" y="252" font-size="12" text-anchor="middle" fill="#1B1A18">2008</text>
+        <text class="vi" x="240" y="270" font-size="11" text-anchor="middle" fill="#807A70">VN</text>
+        <text class="zh" x="240" y="270" font-size="11" text-anchor="middle" fill="#807A70">越南</text>
+
+        <rect x="320" y="208" width="60" height="20" fill="#4E6A45"/>
+        <text class="vi" x="350" y="198" font-size="12.5" font-weight="600" text-anchor="middle" fill="#4E6A45">1,0</text>
+        <text class="zh" x="350" y="198" font-size="12.5" font-weight="600" text-anchor="middle" fill="#4E6A45">1.0</text>
+        <text x="350" y="252" font-size="12" text-anchor="middle" fill="#1B1A18">2014</text>
+        <text class="vi" x="350" y="270" font-size="11" text-anchor="middle" fill="#807A70">KH</text>
+        <text class="zh" x="350" y="270" font-size="11" text-anchor="middle" fill="#807A70">柬埔寨</text>
+
+        <rect x="430" y="204" width="60" height="24" fill="#A4482B"/>
+        <text class="vi" x="460" y="194" font-size="12.5" font-weight="600" text-anchor="middle" fill="#A4482B">1,2</text>
+        <text class="zh" x="460" y="194" font-size="12.5" font-weight="600" text-anchor="middle" fill="#A4482B">1.2</text>
+        <text x="460" y="252" font-size="12" text-anchor="middle" fill="#1B1A18">2016</text>
+        <text class="vi" x="460" y="270" font-size="11" text-anchor="middle" fill="#807A70">VN</text>
+        <text class="zh" x="460" y="270" font-size="11" text-anchor="middle" fill="#807A70">越南</text>
+
+        <rect x="540" y="202" width="60" height="26" fill="#A4482B"/>
+        <text class="vi" x="570" y="192" font-size="12.5" font-weight="600" text-anchor="middle" fill="#A4482B">1,3</text>
+        <text class="zh" x="570" y="192" font-size="12.5" font-weight="600" text-anchor="middle" fill="#A4482B">1.3</text>
+        <text x="570" y="252" font-size="12" text-anchor="middle" fill="#1B1A18">2019</text>
+        <text class="vi" x="570" y="270" font-size="11" text-anchor="middle" fill="#807A70">VN</text>
+        <text class="zh" x="570" y="270" font-size="11" text-anchor="middle" fill="#807A70">越南</text>
+
+        <rect x="650" y="88" width="60" height="140" fill="#A4482B"/>
+        <text class="vi" x="680" y="78" font-size="12.5" font-weight="600" text-anchor="middle" fill="#A4482B">7,0</text>
+        <text class="zh" x="680" y="78" font-size="12.5" font-weight="600" text-anchor="middle" fill="#A4482B">7.0</text>
+        <text x="680" y="252" font-size="12" text-anchor="middle" fill="#1B1A18">2021</text>
+        <text class="vi" x="680" y="270" font-size="11" text-anchor="middle" fill="#807A70">VN</text>
+        <text class="zh" x="680" y="270" font-size="11" text-anchor="middle" fill="#807A70">越南</text>
+      </svg>
+
+      <div class="legend">
+        <span><i class="sw-cn"></i><span class="vi">Trung Quốc — 2003</span><span class="zh">中国 —— 2003</span></span>
+        <span><i class="sw-vn"></i><span class="vi">Việt Nam — 2008, 2016, 2019, 2021</span><span class="zh">越南 —— 2008、2016、2019、2021</span></span>
+        <span><i style="background:#4E6A45"></i><span class="vi">Campuchia — 2014</span><span class="zh">柬埔寨 —— 2014</span></span>
+      </div>
+
+      <figcaption>
+        <span class="vi">Nguồn: hồ sơ công ty EFS trên Alibaba.com, truy cập 24/12/2026. Đây là các mốc mở rộng do công ty công bố; một số số liệu không khớp nhau (ví dụ 2019 ghi 40.000 m² nhưng chỉ 320 công nhân; 2021 ghi “hoàn thành nhưng chưa khai trương”), nên đọc như định hướng đầu tư chứ không phải số liệu kiểm toán.</span>
+        <span class="zh">来源：EFS 在 Alibaba.com 的公司资料，访问日期2026年12月24日。这些是公司自行公布的扩张节点；其中部分数据彼此不一致（例如2019年写 40,000㎡ 但仅320名工人；2021年写“已完工但尚未开业”），因此应作为投资方向来读，而非审计数据。</span>
+      </figcaption>
+    </figure>
+
+    <h3><span class="vi">Năm thói quen rút ra từ EFS</span><span class="zh">从 EFS 提炼的五条做法</span></h3>
+    <ul class="blist">
+      <li>
+        <strong><span class="vi">Đi trước thuế, không chạy theo thuế</span><span class="zh">先于关税，而不是追着关税</span></strong>
+        <span class="vi">Mốc Việt Nam đầu tiên trong hồ sơ là 2008 — 10 năm trước khi thuế Mỹ áp lên hàng Trung Quốc. Đến 2018, EFS đã có nhà máy, mẫu, chứng nhận và cả khách hàng cũ (Flexsteel, La-Z-Boy, AICO, Magnussen). Khi buyer hỏi “có nguồn ngoài Trung Quốc không?”, câu trả lời đã có sẵn hồ sơ.</span>
+        <span class="zh">资料中最早的越南节点是2008年 —— 比美国对中国商品加税早10年。到2018年，EFS 已有工厂、样板、认证，甚至连老客户都已就位（Flexsteel、La-Z-Boy、AICO、Magnussen）。当买家问“有没有中国以外的来源”，答案早已带着文件。</span>
+      </li>
+      <li>
+        <strong><span class="vi">Đặt tên khác cho gian Việt Nam</span><span class="zh">给越南店铺起不同的名字</span></strong>
+        <span class="vi">NEFS và AFS — không phải “EFS Vietnam”. Mỗi gian là một thương hiệu, một kệ từ khóa riêng, không phải bản sao. Glamour đang làm ngược lại: gian Việt Nam dùng chung ảnh, tiêu đề và catalog của ba gian Trung Quốc. Dưới mắt buyer, đó là bản sao; dưới mắt thuật toán, đó là nội dung trùng.</span>
+        <span class="zh">NEFS 与 AFS —— 不是“EFS 越南”。每家店铺都是一个独立品牌、一个独立的搜索货架，而不是复制品。Glamour 正相反：越南店铺共用三家中国店铺的图片、标题与目录。在买家眼里这是“仿版”，在算法眼里这是重复内容。</span>
+      </li>
+      <li>
+        <strong><span class="vi">Mở cửa bằng đơn nhỏ</span><span class="zh">用小单打开局面</span></strong>
+        <span class="vi">Gian Việt Nam của EFS có mức tối thiểu 2 bộ, 10 bộ, 50 đến 100 cái, giá từ 0,48 USD. Đó là cách một nguồn mới có đơn đầu tiên và tích lũy đánh giá. Gian Việt Nam của Glamour đang chào MOQ 100 cho toàn bộ catalog — tức là đòi buyer cam kết như với một nhà cung cấp 9 năm.</span>
+        <span class="zh">EFS 的越南店铺起订量为2套、10套、50至100件，价格从0.48美元起。这是一个新来源拿到第一张订单并累积评价的方式。Glamour 的越南店铺对整套目录都报起订100件 —— 相当于要求买家像对待一家9年供应商那样下承诺。</span>
+      </li>
+      <li>
+        <strong><span class="vi">Mang kỹ năng lõi sang, không chỉ mang lao động</span><span class="zh">搬的是核心技能，不只是劳动力</span></strong>
+        <span class="vi">Hơn 50 thợ điêu khắc tại Việt Nam, 15 thiết bị kiểm tra, ODM và full customization. Cái họ chuyển sang Việt Nam là phần khó. Glamour muốn chứng minh tay nghề Việt Nam thì phải chuyển đúng thứ làm nên khác biệt của ba gian Trung Quốc: in, thêu, gấp, kiểm AQL 1,5 — không chỉ chuyền may.</span>
+        <span class="zh">50余名雕刻师常驻越南、15台检测设备、ODM 与全定制。他们搬到越南的是难的部分。Glamour 若想证明越南的工艺，就要搬三家中国店铺真正的差异点：印花、刺绣、折叠、AQL 1.5 检验 —— 而不只是缝制线。</span>
+      </li>
+      <li>
+        <strong><span class="vi">Bán xuất xứ Việt Nam ngay trên gian Trung Quốc</span><span class="zh">在中国店铺上直接卖越南原产地</span></strong>
+        <span class="vi">Sản phẩm chủ lực của efs.en ghi rõ “Manufactured in Vietnam for Global Markets”. Nghĩa là EFS dùng lưu lượng 20 năm của gian Trung Quốc để dẫn khách sang nguồn Việt Nam, thay vì bắt buyer tự đi lọc theo quốc gia. Đây là thứ Glamour đang bỏ trống: ba gian Trung Quốc không hề nhắc rằng nhóm có nguồn Việt Nam.</span>
+        <span class="zh">efs.en 的主推产品清楚写着“越南制造，面向全球市场”。也就是说，EFS 用中国店铺20年积累的流量把客户引向越南来源，而不是让买家自己去按国家筛选。这正是 Glamour 空着的地方：三家中国店铺从不提集团在越南有产能。</span>
+      </li>
+    </ul>
+
+    <h3><span class="vi">Vì sao Việt Nam — và phải nói đúng số</span><span class="zh">为什么是越南 —— 但数字必须说准</span></h3>
+    <p>
+      <span class="vi">Nói đúng trước khi nói hay: Việt Nam <strong>không</strong> phải nước có lương thấp nhất trong nhóm. Bangladesh rẻ bằng một phần ba (94 USD/tháng), Campuchia khoảng 247 USD. Cái Việt Nam có là vị trí giữa: rẻ hơn Ấn Độ (329) và Indonesia (385), bằng khoảng một nửa Trung Quốc (629), trong khi năng suất trên mỗi lao động cao hơn Bangladesh 32%, Ấn Độ 13%, Philippines 14% và Campuchia 122% — và là nền kinh tế tăng năng suất nhanh nhất trong 12 nước được so sánh: khoảng 20% chỉ trong ba năm 2022–2025.</span>
+      <span class="zh">先说准，再说好：越南<strong>不是</strong>该组里工资最低的国家。孟加拉只需三分之一（94美元/月），柬埔寨约247美元。越南的位置在中间：比印度（329）和印尼（385）便宜，约为中国（629）的一半；同时人均产出比孟加拉高32%、比印度高13%、比菲律宾高14%、比柬埔寨高122% —— 并且是12个比较经济体中生产率提升最快的：2022–2025三年间约提升20%。</span>
+    </p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:30%"><span class="vi">Chỉ tiêu</span><span class="zh">指标</span></th>
+            <th><span class="vi">Việt Nam</span><span class="zh">越南</span></th>
+            <th><span class="vi">Trung Quốc</span><span class="zh">中国</span></th>
+            <th><span class="vi">Ấn Độ</span><span class="zh">印度</span></th>
+            <th><span class="vi">Indonesia</span><span class="zh">印尼</span></th>
+            <th><span class="vi">Bangladesh</span><span class="zh">孟加拉</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rl"><span class="vi">Lương công nhân</span><span class="zh">工人工资</span></td>
+            <td><strong class="cell-vn">302</strong></td>
+            <td>629</td>
+            <td>329</td>
+            <td>385</td>
+            <td>94</td>
+          </tr>
+          <tr>
+            <td class="rl"><span class="vi">Năng suất/lao động</span><span class="zh">人均产出</span></td>
+            <td><strong class="cell-vn"><span class="vi">28.000</span><span class="zh">28,000</span></strong></td>
+            <td><span class="vi">48.100</span><span class="zh">48,100</span></td>
+            <td><span class="vi">24.800</span><span class="zh">24,800</span></td>
+            <td><span class="vi">30.300</span><span class="zh">30,300</span></td>
+            <td><span class="vi">21.200</span><span class="zh">21,200</span></td>
+          </tr>
+          <tr>
+            <td class="rl"><span class="vi">Tăng 2022–2025</span><span class="zh">2022–2025增幅</span></td>
+            <td><strong class="cell-vn">+20%</strong></td>
+            <td>+16%</td>
+            <td>+13%</td>
+            <td>+10%</td>
+            <td>+13%</td>
+          </tr>
+          <tr>
+            <td class="rl"><span class="vi">Tăng lương 2026</span><span class="zh">2026涨薪</span></td>
+            <td><span class="vi">5,5%</span><span class="zh">5.5%</span></td>
+            <td><span class="vi">3,1%</span><span class="zh">3.1%</span></td>
+            <td><span class="vi">9,2%</span><span class="zh">9.2%</span></td>
+            <td><span class="vi">5,1%</span><span class="zh">5.1%</span></td>
+            <td><span class="vi">8,0%</span><span class="zh">8.0%</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote" style="margin-top:12px">
+      <span class="vi">Đơn vị: lương công nhân sản xuất tại công ty Nhật, USD/tháng, tháng 8/2025 (JETRO). Năng suất: GDP/người có việc làm, PPP 2021, 2025 (World Bank, dữ liệu cập nhật 11/11/2026). Tăng lương: mức tăng do công ty Nhật báo cáo, dự báo 2026. Tổng hợp: Stratburg Research, 25/11/2026.</span>
+      <span class="zh">单位：日资企业生产工人工资，美元/月，2025年8月（JETRO）。生产率：就业者人均GDP，2021年PPP，2025年（世界银行，数据更新于2026年11月11日）。涨薪：日资企业报告的加薪幅度，2026年为预测。汇总：Stratburg Research，2026年11月25日。</span>
+    </p>
+
+    <p>
+      <span class="vi">Vì sao buyer vẫn mua Việt Nam 22,2% thị phần hàng thời trang Mỹ trong khi Bangladesh chỉ 11,3%? Vì hàng may không mua bằng lương tháng, mà mua bằng khả năng giao đúng hàng, đúng hạn, đúng hồ sơ. Với đồ ngủ có in, thêu, bộ nhiều mảnh, bao bì bán lẻ và yêu cầu an toàn trẻ em, chênh lệch 200 USD lương tháng không bù được một lô hàng phải làm lại — và khoảng cách địa lý với chuỗi nguyên phụ liệu Trung Quốc thì Bangladesh gần như không có.</span>
+      <span class="zh">为什么买家仍把22.2%的美国时尚进口份额给了越南，而孟加拉只有11.3%？因为服装不是用月薪买的，而是用“按时、按质、按单证交货”的能力买的。对于带印花、刺绣、多件套、零售包装与儿童安全要求的睡衣，每月200美元的工资差补不回一批要重做的货 —— 而与中国面辅料供应链的距离，孟加拉几乎没有。</span>
+    </p>
+
+    <p>
+      <span class="vi">Và cần nhớ điều này khi trình bày với buyer: sau phán quyết ngày 20/02/2026, lớp thuế đối ứng IEEPA bị bác; phần còn lại là MFN cộng 12,5% Section 301 áp cho 60 nền kinh tế. Với các nước cùng thuộc diện đó, thuế không còn phân biệt Việt Nam với Bangladesh hay Ấn Độ — chỉ Trung Quốc còn chịu thêm 7,5 điểm (hoặc 25 điểm với dòng thuộc List 1–3). Nghĩa là lợi thế của Việt Nam buộc phải chứng minh bằng năng suất, tay nghề, độ ổn định và hồ sơ — đúng những thứ phải đầu tư mới có.</span>
+      <span class="zh">向买家陈述时还要记住：2026年2月20日裁决之后，IEEPA 对等关税被推翻；剩下的是最惠国税率加面向60个经济体的12.5%的301关税。对同样适用该层的国家而言，关税已不再区分越南与孟加拉或印度 —— 只有中国额外承担7.5个百分点（若属清单1–3则为25个百分点）。也就是说，越南的优势必须用生产率、工艺、稳定性与单证来证明 —— 而这些恰恰需要投入才能拥有。</span>
+    </p>
+
+    <h3><span class="vi">Bốn thứ Glamour copy được ngay trong quý này</span><span class="zh">Glamour 本季度就能照做的四件事</span></h3>
+    <ul class="blist">
+      <li>
+        <strong><span class="vi">Tách tên, tách kệ</span><span class="zh">分开品牌，分开货架</span></strong>
+        <span class="vi">Một gian Việt Nam mang thương hiệu riêng, catalog riêng, dải giá riêng — không dùng lại ảnh và tiêu đề của ba gian Trung Quốc.</span>
+        <span class="zh">越南店铺使用独立品牌、独立目录、独立价格带 —— 不再复用三家中国店铺的图片与标题。</span>
+      </li>
+      <li>
+        <strong><span class="vi">Mở cửa bằng MOQ nhỏ</span><span class="zh">用低起订量打开局面</span></strong>
+        <span class="vi">Dùng nhóm hàng sẵn và các mức 2–50 pcs làm cửa vào để có đơn thật và đánh giá thật, thay vì chào 100 pcs cho toàn bộ catalog.</span>
+        <span class="zh">用现货组与2–50件的起订量作为入口，拿到真实订单与真实评价，而不是对整套目录都报100件起订。</span>
+      </li>
+      <li>
+        <strong><span class="vi">Công bố chứng cứ ở mặt tiền</span><span class="zh">把证据摆在门面上</span></strong>
+        <span class="vi">Ngày kiểm định thực địa, địa chỉ xưởng, chứng chỉ vải, mẫu C/O — đặt ngay trên store, như EFS để ngày SGS 14/07/2026 trên gian chính và 07/04/2026 trên gian cầu thang.</span>
+        <span class="zh">现场审核日期、工厂地址、面料认证、原产地证样本 —— 直接放在店铺上，正如 EFS 把 SGS 的2026年7月14日和2026年4月7日分别放在主店与楼梯件店上。</span>
+      </li>
+      <li>
+        <strong><span class="vi">Bán xuất xứ Việt Nam trên gian Trung Quốc</span><span class="zh">在中国店铺上卖越南原产地</span></strong>
+        <span class="vi">Dùng lưu lượng của ba gian đã có 9, 8 và 3 năm để dẫn khách sang nguồn Việt Nam — thay vì để buyer tự tìm, hoặc tìm thấy đối thủ.</span>
+        <span class="zh">用已积累9年、8年、3年流量的三家店铺把客户引向越南来源 —— 而不是让买家自己去找，或者找到竞争对手。</span>
+      </li>
+    </ul>
+
+    <div class="callout c-vn">
+      <span class="ct"><span class="vi">Tỷ lệ đảo chiều</span><span class="zh">比例已经倒过来了</span></span>
+      <p>
+        <span class="vi">EFS: 4 gian Việt Nam trên 1–2 gian Trung Quốc. Glamour: 1 gian Việt Nam trên 3 gian Trung Quốc. Và trong khi EFS Việt Nam có 1.569 vận đơn vào Mỹ cùng hai lần SGS kiểm tra thực địa, gian Việt Nam của Glamour chưa có số đã bán, chưa có chứng chỉ, chưa có ngày kiểm định nào trên trang — trong khi ba gian Trung Quốc thì có đủ.</span>
+        <span class="zh">EFS：4家越南店铺对1–2家中国店铺。Glamour：1家越南店铺对3家中国店铺。当 EFS 越南拥有1,569份对美提单和两次 SGS 现场审核时，Glamour 的越南店铺页面上没有成交量、没有认证、没有审核日期 —— 而三家中国店铺样样都有。</span>
+      </p>
+    </div>
+
+    <p>
+      <span class="vi">EFS mất 18 năm để có chân Việt Nam lớn hơn chân Trung Quốc, và 10 năm trong số đó là trước khi có thuế. Glamour không cần 18 năm để copy bốn thứ ở trên. Nhưng để có 18 năm vào năm 2044 thì phải bắt đầu năm nay: cái không mua được là thời gian, cái mua được là cách làm.</span>
+      <span class="zh">EFS 用了18年才让越南支点超过中国支点，其中前10年还没有关税。Glamour 不需要18年才能照做上面四件事。但要在2044年拥有18年，就必须从今年开始：买不到的是时间，买得到的是做法。</span>
+    </p>
+  </div>
+</section>
+<section id="s8">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">08</span><h2><span class="vi">Rủi ro 2027: lợi thế có thể đổi chủ</span><span class="zh">2027年的风险：优势可能易主</span></h2></div>
+    <p class="kicker">
+      <span class="vi">Lợi thế xuất xứ của Việt Nam là kết quả của đàm phán, không phải một hằng số. Sáu mốc dưới đây là những gì cần theo dõi.</span>
+      <span class="zh">越南的原产地优势是谈判的结果，而非恒量。以下六个节点需要持续跟踪。</span>
+    </p>
+
+    <ol class="tl">
+      <li class="past">
+        <span class="d">20 · 02 · 2026</span>
+        <span class="e"><span class="vi">Tòa án Tối cao Mỹ bác thuế IEEPA (đối ứng và fentanyl). Các mức thuế 2025 biến mất, để lại khoảng trống được lấp bằng Section 301.</span><span class="zh">美国最高法院推翻IEEPA关税（对等与芬太尼）。2025年的税率消失，空缺由301条款填补。</span></span>
+      </li>
+      <li class="past">
+        <span class="d">24 · 07 · 2026</span>
+        <span class="e"><span class="vi">Section 301 về lao động cưỡng bức có hiệu lực: 12,5% cho cả Trung Quốc và Việt Nam, trong nhóm 60 nền kinh tế.</span><span class="zh">“强迫劳动”301关税生效：中国与越南同为12.5%，属60个经济体之列。</span></span>
+      </li>
+      <li class="past">
+        <span class="d">25 · 11 · 2026</span>
+        <span class="e"><span class="vi">USTR công bố kết luận điều tra “năng lực sản xuất dư thừa” và đề xuất thuế: tới 35% với Việt Nam (20% nếu có thỏa thuận thương mại), tới 20% với Trung Quốc.</span><span class="zh">USTR公布“产能过剩”调查结论并提出税率：越南最高35%（若达成贸易协定可降至20%），中国最高20%。</span></span>
+      </li>
+      <li class="past">
+        <span class="d">03 · 12 · 2026</span>
+        <span class="e"><span class="vi">Đăng công báo liên bang, thời hạn bình luận 05/01/2027. Đây vẫn là đề xuất, chưa có hiệu lực.</span><span class="zh">刊登于联邦公报，意见征询截止2027年1月5日。仍属提案，尚未生效。</span></span>
+      </li>
+      <li class="future">
+        <span class="d">09 · 01 · 2027</span>
+        <span class="e"><span class="vi">178 miễn trừ Section 301 của Trung Quốc hết hạn, trừ khi được gia hạn lần nữa. Nếu hết, khoảng cách thuế giữa hai xuất xứ mở rộng trở lại ở các dòng này.</span><span class="zh">中国178项301豁免到期，除非再次延长。若到期，这些税号上的中越税差会重新扩大。</span></span>
+      </li>
+      <li class="future">
+        <span class="d">28 · 02 · 2027</span>
+        <span class="e"><span class="vi">Thời hạn quyết định trong điều tra Section 301 về sở hữu trí tuệ của Việt Nam. Đây là rủi ro riêng của Việt Nam, không liên quan Trung Quốc.</span><span class="zh">美国对越南知识产权301调查的裁定截止日。这是越南自身的风险，与中国无关。</span></span>
+      </li>
+    </ol>
+
+    <h3><span class="vi">Nếu mức 35% được ban hành</span><span class="zh">如果35%真的落地</span></h3>
+    <p>
+      <span class="vi">Theo ước tính của Global Trade Alert (dẫn qua ODI), dưới phương án chính, vị thế thuế của Việt Nam so với các nguồn cung cùng sản phẩm sẽ xấu đi khoảng 5,8 điểm %. Ở chiều ngược lại, nếu Việt Nam, Ấn Độ và Singapore cùng đạt mức thấp hơn theo thỏa thuận, Việt Nam lại được khoảng 1,1 điểm, trong khi Bangladesh, Campuchia và Indonesia mất lần lượt khoảng 3,4; 1,9 và 1,6 điểm. Nghĩa là toàn bộ lợi thế hiện tại nằm trong một khoảng cách mỏng và có thể đổi dấu trong một thông báo.</span>
+      <span class="zh">据 Global Trade Alert 的估算（经 ODI 引用），在主方案下，越南相对同类产品其他供应国的税率地位将恶化约5.8个百分点。反向情形是：若越南、印度与新加坡都按协议获得较低税率，越南反而改善约1.1个百分点，而孟加拉、柬埔寨、印尼分别损失约3.4、1.9、1.6个百分点。也就是说，当前整个优势都落在一个薄薄的区间里，可能因一份公告而变号。</span>
+    </p>
+
+    <h3><span class="vi">Rủi ro chuyển tải</span><span class="zh">转运风险</span></h3>
+    <p>
+      <span class="vi">Hàng bị xác định chuyển tải để né thuế có thể chịu thêm 40%. Tiền lệ ngành năng lượng mặt trời cho thấy kết luận phụ thuộc vào nguồn đầu vào và mức độ chế biến thực, không phụ thuộc vào địa chỉ nhà máy. Với một xưởng chỉ cắt may từ vải nhập nguyên bộ và không có chứng từ truy xuất, rủi ro xuất hiện ở cả hai phía: mất đơn vì buyer lo ngại, hoặc mất tiền vì hải quan kết luận.</span>
+      <span class="zh">被认定规避关税的转运货物可能被加征40%。太阳能行业的先例表明，结论取决于投入品来源与实际加工程度，而非工厂地址。对于仅用整套进口面料做缝制、又缺乏追溯凭证的工厂，风险是双向的：要么因买家担忧而丢单，要么因海关认定而损失。</span>
+    </p>
+
+    <h3><span class="vi">Rủi ro chi phí và rủi ro nhận thức</span><span class="zh">成本风险与认知风险</span></h3>
+    <p>
+      <span class="vi">Ba rủi ro trùng nhau. Lương Việt Nam tăng khoảng 5,5%/năm và thiếu lao động trong 2026 đang đẩy chi phí tuyển dụng lên nhanh hơn khảo sát. Hàng may đơn giản nhất — đúng nhóm pajama cơ bản — đã bắt đầu được tìm nguồn thay thế ở Indonesia và Campuchia. Và theo USFIA, động lực tách khỏi Trung Quốc ngày càng ít do kinh tế mà do địa chính trị, quy định và tuân thủ, với lo ngại về lao động cưỡng bức là một trong các yếu tố chính. Với người bán, hệ quả là: lợi thế cạnh tranh đang chuyển từ “giá” sang “khả năng đáp ứng hồ sơ”.</span>
+      <span class="zh">三重风险叠加。越南工资年增约5.5%，2026年的劳动力短缺使招聘成本上升快于调查水平。最简单的服装 —— 正是基础款睡衣 —— 已开始在印尼、柬埔寨寻找替代来源。而据 USFIA，脱离中国的动力越来越少来自经济因素，而更多来自地缘政治、法规与合规，其中强迫劳动担忧是主要因素之一。对卖家的含义是：竞争优势正从“价格”转向“单证响应能力”。</span>
+    </p>
+
+    <div class="callout">
+      <span class="ct"><span class="vi">Chiến lược đúng không phải chuyển hẳn</span><span class="zh">正确策略不是彻底转移</span></span>
+      <p>
+        <span class="vi">Giữ năng lực phát triển mẫu và vật liệu ở Trung Quốc; giữ năng lực may và hồ sơ xuất xứ ở Việt Nam; và chuẩn bị một phương án thứ ba cho hàng cơ bản. Đây là cấu trúc mà chính các nhóm Trung Quốc đang dựng — và cũng là cấu trúc mà một buyer Mỹ muốn thấy khi hỏi “nếu tháng 3 năm sau thuế đổi thì sao?”. Câu trả lời tốt nhất không phải “chúng tôi sẽ giảm giá”, mà là “chúng tôi có thể chuyển một phần đơn sang nguồn khác mà không đổi mẫu, không đổi QC”.</span>
+        <span class="zh">把打样与材料能力留在中国；把缝制与原产地单证能力留在越南；并为基础款准备第三方案。这正是中国企业自身在搭建的结构 —— 也是美国买家问“如果明年3月税率变了怎么办”时想看到的答案。最好的回答不是“我们会降价”，而是“我们可以在不改款、不改质检体系的前提下，把部分订单转到另一个来源”。</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="s9">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">09</span><h2><span class="vi">Ma trận phân khúc: ai mua của store nào</span><span class="zh">细分矩阵：谁从哪家店铺买</span></h2></div>
+    <p class="kicker">
+      <span class="vi">Sáu phân khúc buyer theo lý do ra quyết định. Đây là giả thuyết phân khúc suy ra từ dữ liệu công khai và số liệu thị trường — cần đối chiếu với CRM thực tế.</span>
+      <span class="zh">按决策动因划分的六类买家。该细分为基于公开数据与市场数据的假设，需与真实CRM核对。</span>
+    </p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%"><span class="vi">Phân khúc</span><span class="zh">细分</span></th>
+            <th style="width:30%"><span class="vi">Đặc điểm quyết định</span><span class="zh">决策特征</span></th>
+            <th style="width:14%"><span class="vi">Nguồn thắng</span><span class="zh">胜出来源</span></th>
+            <th style="width:32%"><span class="vi">Lý do cốt lõi</span><span class="zh">核心原因</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong><span class="vi">Brand Mỹ đang chuyển dịch</span><span class="zh">正在转移的美国品牌</span></strong></td>
+            <td><span class="vi">Bị nhà bán lẻ yêu cầu đa nguồn gốc; đơn 5.000–50.000 pcs/năm</span><span class="zh">受零售商要求多元原产地；年订单5,000–50,000件</span></td>
+            <td><span class="tag tag-vn">Việt Nam</span></td>
+            <td><span class="vi">Thuế thấp hơn, điều kiện thầu, hồ sơ xuất xứ</span><span class="zh">税率更低、投标资格、原产地单证</span></td>
+          </tr>
+          <tr>
+            <td><strong><span class="vi">Brand EU / Anh ngành ngủ</span><span class="zh">欧洲/英国睡衣品牌</span></strong></td>
+            <td><span class="vi">Đơn trung bình; cần kho vải, in/thêu; thuế hai bên tương đương</span><span class="zh">中等订单；需要面料库、印花刺绣；两边关税相当</span></td>
+            <td><span class="tag tag-cn">Trung Quốc</span></td>
+            <td><span class="vi">MFN tương đương, lựa chọn vật liệu và độ chín của mẫu</span><span class="zh">最惠国税率相当，材料选择与打样成熟度</span></td>
+          </tr>
+          <tr>
+            <td><strong><span class="vi">DTC / nhà bán trên Amazon</span><span class="zh">DTC / 亚马逊卖家</span></strong></td>
+            <td><span class="vi">Test SKU, đơn 50–300 pcs, cần hàng nhanh</span><span class="zh">测款，订单50–300件，需要快反</span></td>
+            <td><span class="tag tag-vn">Việt Nam</span> <span class="tag tag-nt">RTS</span></td>
+            <td><span class="vi">MOQ thấp, hàng có sẵn, thời gian ngắn</span><span class="zh">起订量低、现货、交期短</span></td>
+          </tr>
+          <tr>
+            <td><strong><span class="vi">Nhà nhập khẩu nhạy giá, đơn lớn</span><span class="zh">价格敏感的大型进口商</span></strong></td>
+            <td><span class="vi">1.000–5.000 pcs; đấu thầu giá; ít yêu cầu về xuất xứ</span><span class="zh">1,000–5,000件；比价招标；对原产地要求少</span></td>
+            <td><span class="tag tag-cn">Trung Quốc</span></td>
+            <td><span class="vi">FOB, công suất, độ ổn định chất lượng</span><span class="zh">FOB价格、产能、质量稳定性</span></td>
+          </tr>
+          <tr>
+            <td><strong><span class="vi">Buyer đa nguồn (dual-origin)</span><span class="zh">多来源买家（双原产地）</span></strong></td>
+            <td><span class="vi">Cùng SKU, hai quốc gia, một hệ QC, một đầu mối</span><span class="zh">同一款式、两个国家、一套质检、一个对接人</span></td>
+            <td><span class="tag tag-nt">Cả hai</span></td>
+            <td><span class="vi">Liên tục cung ứng; phòng rủi ro chính sách</span><span class="zh">供货连续性；防范政策风险</span></td>
+          </tr>
+          <tr>
+            <td><strong><span class="vi">Baby / maternity / trẻ em</span><span class="zh">婴儿 / 孕产 / 童装</span></strong></td>
+            <td><span class="vi">Yêu cầu an toàn trẻ em và chứng chỉ; hồ sơ dày</span><span class="zh">儿童安全与认证要求；单证繁重</span></td>
+            <td><span class="tag tag-cn">Trung Quốc</span></td>
+            <td><span class="vi">Compliance — nhóm này cần hồ sơ, không cần giá</span><span class="zh">合规 —— 这个细分要的是单证，不是价格</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rule"></div>
+    <p class="footnote">
+      <span class="vi">Cách dùng: đối chiếu từng hàng với dữ liệu CRM (quốc gia buyer, quy mô đơn, lý do thắng/thua, sản phẩm đầu tiên). Nếu một phân khúc không xuất hiện trong CRM, đó có thể là phân khúc store đang bỏ sót — hoặc là phân khúc không tồn tại với nhóm sản phẩm này. Cả hai kết luận đều có giá trị.</span>
+      <span class="zh">用法：将每一行与CRM数据（买家国家、订单规模、赢单/丢单原因、首单产品）逐一比对。若某细分在CRM中没有出现，可能是店铺遗漏的机会 —— 也可能该细分在本品类中并不存在。两个结论都同样有价值。</span>
+    </p>
+  </div>
+</section>
+
+<section id="s10">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">10</span><h2><span class="vi">Sáu việc nên làm</span><span class="zh">六项行动建议</span></h2></div>
+    <p class="kicker">
+      <span class="vi">Xếp theo thứ tự ưu tiên thực tế: việc rẻ và nhanh trước, việc cần đầu tư sau.</span>
+      <span class="zh">按实际优先级排序：先做便宜且快的，再做需要投入的。</span>
+    </p>
+
+    <ol class="actions">
+      <li>
+        <b><span class="vi">Đặt tên cho từng store bằng một lợi thế khác nhau</span><span class="zh">让每家店铺只讲一个优势</span></b>
+        <p>
+          <span class="vi">Store Trung Quốc bán <strong>năng lực</strong>: 9 năm, ODM, kho vải, in/thêu, đơn lớn, mẫu nhanh. Store Việt Nam bán <strong>xuất xứ</strong>: made in Vietnam, cắt may tại Việt Nam, C/O Việt Nam, hàng sẵn, MOQ thấp. Việc đầu tiên và rẻ nhất là tách bộ ảnh, tiêu đề và dải giá để hai store không còn là bản sao của nhau. Nếu không tách, buyer sẽ luôn so sánh và luôn chọn bên có lịch sử.</span>
+          <span class="zh">中国店铺卖<strong>能力</strong>：9年、ODM、面料库、印花刺绣、大单、快打样。越南店铺卖<strong>原产地</strong>：越南制造、在越裁剪缝制、越南原产地证、现货、低起订量。第一件、也最便宜的事，是拆开图片、标题与价格带，让两家店铺不再是彼此的复制品。如果不拆，买家就会一直比较，并一直选择有历史的那一家。</span>
+        </p>
+        <span class="chip"><span class="vi">Chi phí thấp</span><span class="zh">低成本</span></span><span class="chip"><span class="vi">Tuần 1</span><span class="zh">第1周</span></span>
+      </li>
+
+      <li>
+        <b><span class="vi">Vá tín nhiệm của store Việt Nam — rào cản lớn nhất không phải giá</span><span class="zh">补齐越南店铺的信任 —— 最大的障碍不是价格</span></b>
+        <p>
+          <span class="vi">Bốn thứ buyer kiểm tra, theo thứ tự: địa chỉ nhà máy và giấy phép doanh nghiệp; ai cắt may; mẫu C/O và điều kiện xuất xứ; chứng nhận và audit (BSCI/Sedex, OEKO-TEX, GOTS, và CPSC nếu là đồ ngủ trẻ em). Mỗi thứ một dòng trên store, kèm ảnh xưởng và video quy trình. Đó là toàn bộ cách một tài khoản một năm rút ngắn khoảng cách với một tài khoản chín năm.</span>
+          <span class="zh">买家会按顺序检查四件事：工厂地址与营业执照；由谁裁剪缝制；原产地证样本与原产地条件；认证与审核（BSCI/Sedex、OEKO-TEX、GOTS，童睡衣另需CPSC）。每一项在店铺上写一行，配工厂照片与流程视频。这就是一个一年账号缩短与九年账号差距的全部方法。</span>
+        </p>
+        <span class="chip"><span class="vi">Ưu tiên cao</span><span class="zh">高优先</span></span><span class="chip"><span class="vi">Tháng 1–2</span><span class="zh">第1–2月</span></span>
+      </li>
+
+      <li>
+        <b><span class="vi">Chọn một chính sách giá — đừng để buyer tự tính</span><span class="zh">明确价格策略 —— 不要让买家自己算</span></b>
+        <p>
+          <span class="vi">Hai store đang niêm yết gần như cùng giá, nghĩa là nhóm đang giữ lại 7,5 điểm thuế. Có hai lựa chọn hợp lý: (a) giảm giá store Việt Nam khoảng 3–5% để đổi lấy đơn và tích lũy giao dịch; (b) giữ giá và bán bằng bảng landed cost hai nguồn. Điều không nên là giữ giá, không giải thích, rồi để buyer Mỹ tự phát hiện khoản chênh — họ sẽ đòi lại phần đó ở lần đàm phán sau.</span>
+          <span class="zh">两家店铺报价几乎相同，意味着集团把7.5个百分点的关税留在了自己手里。两个合理选项：(a) 越南店铺降价约3–5%，换取订单与成交记录；(b) 维持价格，但用双原产地到岸成本表来卖。不可取的是：维持价格、不作解释，让美国买家自己发现差额 —— 他们会在下一轮谈判中把这部分要回去。</span>
+        </p>
+        <span class="chip"><span class="vi">Quyết định</span><span class="zh">需决策</span></span>
+      </li>
+
+      <li>
+        <b><span class="vi">Phân luồng theo thị trường, và bán “dual-origin” như một sản phẩm</span><span class="zh">按市场分流，并把“双原产地”当作产品来卖</span></b>
+        <p>
+          <span class="vi">Mỹ → store Việt Nam. EU và các thị trường không chênh thuế → store Trung Quốc. CPTPP/EVFTA → chỉ store Việt Nam, và chỉ khi vải đạt xuất xứ. Với buyer lớn, gửi một bảng landed cost hai nguồn trong cùng một báo giá, kèm cam kết một hệ QC, một đầu mối, một lịch sản xuất. Đây là cách biến sự trùng lặp từ điểm trừ thành điểm cộng.</span>
+          <span class="zh">美国 → 越南店铺。欧洲及无税差市场 → 中国店铺。CPTPP/EVFTA → 只有越南店铺，且须面料达标。对大买家，在同一份报价里给出双原产地到岸成本表，并承诺一套质检、一个对接人、一份生产排期。这是把“重叠”从缺点变成优点的方法。</span>
+        </p>
+        <span class="chip"><span class="vi">Bán hàng</span><span class="zh">销售</span></span>
+      </li>
+
+      <li>
+        <b><span class="vi">Một đầu mối, một bảng giá, một quy tắc trong CRM</span><span class="zh">一个对接人、一份价格表、一条CRM规则</span></b>
+        <p>
+          <span class="vi">Gắn cờ buyer xuất hiện ở cả hai store; quy tắc “first contact wins”; một bộ giá dùng chung; không để hai sale báo hai giá cho cùng một buyer. Đây là việc rẻ nhất và mất ít nhất nếu làm ngay. Nếu để lâu, buyer sẽ biết nhiều hơn nhóm về chính bảng giá của nhóm.</span>
+          <span class="zh">给同时出现在两家店铺的买家打标；“先接触者归属”规则；共用一套价格；不允许两位业务对同一买家报两个价格。这是最便宜、且越早做损失越小的事。拖得越久，买家对集团价格表的了解就越超过集团自己。</span>
+        </p>
+        <span class="chip"><span class="vi">Vận hành</span><span class="zh">运营</span></span>
+      </li>
+
+      <li>
+        <b><span class="vi">Dựng sẵn kịch bản cho 2027 và cho nhóm hàng cơ bản</span><span class="zh">为2027年与基础款预备情景方案</span></b>
+        <p>
+          <span class="vi">Chuẩn bị ba bảng tính: (i) nếu mức 35% được ban hành; (ii) nếu 178 miễn trừ Trung Quốc hết hạn ngày 09/01/2027; (iii) nếu lương vùng tại Việt Nam tăng và thiếu lao động tiếp tục. Đồng thời xác định một phương án thứ ba cho pajama cơ bản, vì đó là nhóm hàng dễ rời Việt Nam nhất khi chi phí lao động tăng.</span>
+          <span class="zh">准备三张计算表：(i) 若35%落地；(ii) 若中国178项豁免于2027年1月9日到期；(iii) 若越南地区最低工资上调且劳动力短缺持续。同时为基础款睡衣确定第三方案，因为在劳动力成本上升时，它是最容易离开越南的品类。</span>
+        </p>
+        <span class="chip"><span class="vi">Chuẩn bị</span><span class="zh">前置准备</span></span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="s11">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">11</span><h2><span class="vi">Phương pháp, giới hạn và nguồn</span><span class="zh">方法、局限与来源</span></h2></div>
+
+    <h3><span class="vi">Phương pháp</span><span class="zh">方法</span></h3>
+    <p>
+      <span class="vi">Báo cáo dựa trên hai lớp dữ liệu. Lớp thứ nhất là quan sát trực tiếp hai storefront công khai của Glamour Garment trên Alibaba.com ngày 24/12/2026 (tuổi tài khoản, nhãn, danh mục, giá, MOQ, bằng chứng giao dịch). Lớp thứ hai là số liệu ngành và chính sách công bố trong 2025–2026: phân tích thuế của TariffWise và GingerControl dựa trên HTS Revision 23 và thông báo USTR; báo cáo của ODI (12/2026); nghiên cứu của Cục Dự trữ Liên bang Mỹ dẫn qua The Investor (09/2026); khảo sát của USFIA – University of Delaware (08/2026); khảo sát tiền lương của JETRO dẫn qua Stratburg (11/2026); dữ liệu thị trường của Fibre2Fashion (03/2026); phân tích phụ thuộc nguyên liệu của b-company (11/2025); và ghi nhận của Trung tâm WTO Việt Nam về dòng vốn Trung Quốc vào ngành dệt may (2019).</span>
+      <span class="zh">本报告基于两层数据。第一层是2026年12月24日对 Glamour Garment 在 Alibaba.com 两家公开店铺的直接观察（店铺年限、标签、品类、价格、起订量、成交记录）。第二层是2025–2026年公布的行业与政策数据：TariffWise 与 GingerControl 基于 HTS 第23修订版及 USTR 公告的关税分析；ODI 报告（2026年12月）；美联储研究（经 The Investor，2026年9月）；USFIA 与特拉华大学调查（2026年8月）；JETRO 工资调查（经 Stratburg，2026年11月）；Fibre2Fashion 市场数据（2026年3月）；b-company 原料依赖分析（2025年11月）；以及越南WTO中心对中国资本进入纺织服装业的记录（2019年）。</span>
+    </p>
+
+    <h3><span class="vi">Giới hạn</span><span class="zh">局限</span></h3>
+    <p>
+      <span class="vi">(i) Không có dữ liệu CRM, đơn hàng hay doanh thu nội bộ, nên phần phân khúc là giả thuyết cần đối chiếu. (ii) Thuế suất thay đổi theo mã HTS 10 số, theo ngày nhập hàng và theo quyết định hành chính; các con số trong báo cáo chỉ đúng tại thời điểm ghi. (iii) Một số mục năm 2027 là đề xuất, chưa có hiệu lực, và đã được ghi rõ trong văn bản. (iv) Hai mức thuế 2025 (~54% và ~36,5%) là số ước tính lấy từ bảng ví dụ của nguồn, không phải số liệu chính thức theo từng dòng thuế. (v) Báo cáo không phải tư vấn pháp lý hay thuế; trước khi quyết định nguồn, cần tính theo đúng mã HTS và ngày dự kiến nhập hàng.</span>
+      <span class="zh">(i) 无CRM、订单或内部营收数据，细分部分属待核对的假设。(ii) 税率随10位HS编码、进口日期与行政决定变化；文中数字仅代表记录时点。(iii) 2027年的部分事项为提案、尚未生效，文中已明确标注。(iv) 2025年的两个税率（约54%与约36.5%）取自来源的示例表，属估算，非逐税号的官方数据。(v) 本报告不构成法律或税务意见；决策前应按实际HS编码与预计进口日期重新测算。</span>
+    </p>
+
+    <h3><span class="vi">Nguồn</span><span class="zh">来源</span></h3>
+    <ol class="src">
+      <li><span class="n">01</span>TariffWise — <a href="https://tariffwise.co/news/apparel-tariffs-2026/" target="_blank" rel="noopener">Apparel &amp; Clothing Tariffs (December 2026)</a>, 17/12/2026.</li>
+      <li><span class="n">02</span>GingerControl — <a href="https://gingercontrol.com/blog/vietnam-vs-china-import-tariff" target="_blank" rel="noopener">Vietnam vs China Tariffs: Current U.S. Import Rates Side by Side</a>, 26/11/2026.</li>
+      <li><span class="n">03</span>ODI — <a href="https://odi.org/en/insights/the-end-of-the-china1-loophole-assessing-trumps-latest-tariff-offensive-in-asia/" target="_blank" rel="noopener">The end of the “China+1” loophole?</a>, 07/12/2026.</li>
+      <li><span class="n">04</span>The Investor — <a href="https://theinvestor.vn/how-chinese-capital-is-flowing-into-vietnam-amid-tariff-pressure-d20114.html" target="_blank" rel="noopener">How Chinese capital is flowing into Vietnam amid tariff pressure</a>, 29/09/2026.</li>
+      <li><span class="n">05</span>USFIA / University of Delaware — <a href="https://www.usfashionindustry.com/press/usfia-in-the-news/modaes-u-s-restructures-sourcing-chinas-share-drops-to-9-7-slips-to-third-place" target="_blank" rel="noopener">2026 Fashion Industry Benchmarking Study</a>, công bố qua Modaes 06/08/2026.</li>
+      <li><span class="n">06</span>Stratburg Research — <a href="https://stratburg.com/insights/global-manufacturing-wage-comparison/" target="_blank" rel="noopener">Global manufacturing wage comparison</a>, 25/11/2026 (dữ liệu JETRO FY2025).</li>
+      <li><span class="n">07</span>Fibre2Fashion — <a href="https://www.fibre2fashion.com/news/prime-content/textile-news/vietnam-wins-garments-but-china-still-runs-the-supply-chain-308916-newsdetails.htm" target="_blank" rel="noopener">Vietnam wins garments, but China still runs the supply chain</a>, 10/03/2026.</li>
+      <li><span class="n">08</span>b-company — <a href="https://b-company.jp/risk-analysis-of-vietnams-dependence-on-imported-raw-materials-case-of-cotton-and-fabric-imported-from-china-and-strategies-to-diversify-supply-sources/" target="_blank" rel="noopener">Risk analysis of Vietnam's dependence on imported raw materials</a>, 19/11/2025.</li>
+      <li><span class="n">09</span>TradeEconomics — <a href="https://tradeeconomics.com/viet-nam-the-end-of-trading-under-the-european-unions-generalised-scheme-of-preferences-for-viet-nam/" target="_blank" rel="noopener">Viet Nam: The End of Trading under the European Union's GSP</a>, 01/2023.</li>
+      <li><span class="n">10</span>Trung tâm WTO và Hội nhập — <a href="https://trungtamwto.vn/tin-tuc/13694-trung-quoc-dau-tu-manh-vao-nganh-det-may-viet-nam-la-dieu-hien-nhien" target="_blank" rel="noopener">Trung Quốc đầu tư mạnh vào ngành dệt may Việt Nam là điều hiển nhiên</a>, 31/07/2019.</li>
+      <li><span class="n">11</span>Alibaba Seller Blog — <a href="https://seller.alibaba.com/blogs/2026/southeast-asia/apparel/low-moq-sourcing-strategies-alibaba-b2b" target="_blank" rel="noopener">Low MOQ Apparel Sourcing on Alibaba.com</a>, 2026.</li>
+      <li><span class="n">12</span>Glamour Garment — storefront công khai: <a href="https://glamourgarment.en.alibaba.com/" target="_blank" rel="noopener">glamourgarment.en.alibaba.com</a> và <a href="https://glamourgarmentvn.trustpass.alibaba.com/" target="_blank" rel="noopener">glamourgarmentvn.trustpass.alibaba.com</a>, quan sát 24/12/2026.</li>
+      <li><span class="n">13</span>EFS Furniture — <a href="https://efs.en.alibaba.com/" target="_blank" rel="noopener">storefront chính (20 năm, Quảng Đông)</a> và hồ sơ công ty, truy cập 24/12/2026.</li>
+      <li><span class="n">14</span>NEFS Furniture Viet Nam — <a href="https://efsvietnam.trustpass.alibaba.com/" target="_blank" rel="noopener">efsvietnam.trustpass.alibaba.com</a>, truy cập 24/12/2026.</li>
+      <li><span class="n">15</span>AFS Furniture (Đồng Nai) — <a href="https://efsstairparts.trustpass.alibaba.com/" target="_blank" rel="noopener">efsstairparts.trustpass.alibaba.com</a>, truy cập 24/12/2026.</li>
+      <li><span class="n">16</span>ImportInfo — <a href="https://www.importinfo.com/efs-furniture-vietnam-co-ltd" target="_blank" rel="noopener">EFS Furniture Vietnam Co., Ltd — bills of lading</a>, truy cập 24/12/2026.</li>
+      <li><span class="n">17</span>Fanwuli — <a href="https://fanwuli.com/foshan-vs-vietnam-furniture-sourcing-2026/" target="_blank" rel="noopener">Foshan vs Vietnam furniture sourcing 2026</a>, 26/08/2026.</li>
+    </ol>
+    <p class="footnote" style="margin-top:14px">
+      <span class="vi">Tất cả liên kết truy cập ngày 24/12/2026.</span>
+      <span class="zh">所有链接访问日期为2026年12月24日。</span>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="fmark">Glamour Garment · <span class="vi">Hai nguồn, một hệ QC</span><span class="zh">两个来源，一套质检</span></span>
+    <span class="vi">Báo cáo nội bộ phục vụ trao đổi chiến lược. Không phải tư vấn pháp lý, thuế hoặc hải quan. Số liệu thị trường có thể được điều chỉnh; quy định thuế thay đổi theo từng thông báo hành chính.</span>
+    <span class="zh">内部报告，供战略讨论使用。不构成法律、税务或海关意见。市场数据可能被修订；关税规定随每一份行政公告变化。</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var btns = document.querySelectorAll('[data-set-lang]');
+  function apply(lang){
+    var i, b, cls;
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang === 'zh' ? 'zh-Hans' : 'vi');
+    for(i = 0; i < btns.length; i++){
+      b = btns[i];
+      cls = b.className.replace(/\s*active/g, '');
+      if(b.getAttribute('data-set-lang') === lang){
+        b.className = cls + ' active';
+        b.setAttribute('aria-pressed', 'true');
+      } else {
+        b.className = cls;
+        b.setAttribute('aria-pressed', 'false');
+      }
+    }
+    try { localStorage.setItem('gg-lang', lang); } catch(e){}
+  }
+  for(var i = 0; i < btns.length; i++){
+    btns[i].onclick = function(){ apply(this.getAttribute('data-set-lang')); };
+  }
+  try {
+    var saved = localStorage.getItem('gg-lang');
+    if(saved === 'vi' || saved === 'zh'){ apply(saved); }
+  } catch(e){}
+
+  var pb = document.getElementById('printBtn');
+  if(pb){ pb.onclick = function(){ window.print(); }; }
+
+  var links = document.querySelectorAll('.nav a');
+  var items = [];
+  var j;
+  for(j = 0; j < links.length; j++){
+    var href = links[j].getAttribute('href');
+    if(href && href.charAt(0) === '#'){
+      var el = document.getElementById(href.slice(1));
+      if(el){ items.push({ link: links[j], el: el }); }
+    }
+  }
+  function spy(){
+    var y = (window.pageYOffset || document.documentElement.scrollTop) + 150;
+    var k, cur = null;
+    for(k = 0; k < items.length; k++){
+      if(items[k].el.offsetTop <= y){ cur = items[k]; }
+    }
+    for(k = 0; k < items.length; k++){
+      items[k].link.className = (items[k] === cur) ? 'nav-link active' : 'nav-link';
+    }
+  }
+  if(window.addEventListener){
+    window.addEventListener('scroll', spy);
+    window.addEventListener('resize', spy);
+    spy();
+  }
+})();
+</script>
+</body>
+</html>
